@@ -45,8 +45,8 @@ function ProductPurchasePanel({
   const priceInfo = getProductPriceInfo(product.price, activePromo)
 
   return (
-    <aside className="lg:sticky lg:top-28">
-      <div className="border border-black/10 bg-white p-5 sm:p-6">
+    <aside className="lg:sticky lg:top-28 lg:h-full">
+      <div className="flex h-full flex-col border border-black/10 bg-white p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             {getProductCategoryName(product)}
@@ -159,7 +159,7 @@ function ProductPurchasePanel({
         ) : null}
 
         {canBuy ? (
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-auto grid gap-3 pt-6 sm:grid-cols-2">
             <button
               className="inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isOutOfStock}

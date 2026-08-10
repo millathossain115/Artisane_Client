@@ -340,7 +340,7 @@ function ProductDetails() {
             onRetry={() => navigate('/products')}
           />
         ) : (
-          <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
             <ProductGallery
               images={galleryImages}
               mainImage={galleryImages[activeImageIndex]}
@@ -354,7 +354,7 @@ function ProductDetails() {
               productName={product.name}
             />
 
-            <div>
+            <div className="lg:h-full">
               <ProductPurchasePanel
                 isOutOfStock={product.stock <= 0}
                 isWishlisted={isWishlisted}
