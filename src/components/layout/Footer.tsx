@@ -51,23 +51,23 @@ const paymentMethods = [
 
 function Footer() {
   return (
-    <footer className="bg-[#f8f3ea] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 border-t border-black/10 pt-8 md:grid-cols-[1.15fr_0.75fr_0.85fr_1fr_0.95fr]">
+    <footer className="bg-[#181512] px-4 py-10 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 border-t border-white/10 pt-8 md:grid-cols-[1.15fr_0.75fr_0.85fr_1fr_0.95fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center bg-[#181512] text-base font-bold text-white">
+            <span className="grid h-10 w-10 place-items-center bg-[#fffaf2] text-base font-bold text-[#181512]">
               A
             </span>
             <span className="font-display text-2xl font-bold">Artisane</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-[#6b5f53]">
+          <p className="mt-4 max-w-sm text-sm leading-6 text-white/60">
             A curated marketplace for useful, beautiful craft made by small
             studios.
           </p>
 
           <div className="mt-5">
             <h2 className="font-bold">Delivery partner</h2>
-            <div className="mt-2 inline-flex h-10 items-center justify-center border border-black/10 bg-white px-3 py-1 shadow-sm">
+            <div className="mt-2 inline-flex h-10 items-center justify-center border border-white/10 bg-white px-3 py-1 shadow-sm">
               <img
                 alt="SteadFast Courier"
                 className="max-h-7 max-w-full object-contain"
@@ -80,19 +80,19 @@ function Footer() {
 
         <div>
           <h2 className="font-bold">Shop</h2>
-          <ul className="mt-4 space-y-3 text-sm text-[#6b5f53]">
+          <ul className="mt-4 space-y-3 text-sm text-white/60">
             <li>
-              <Link className="hover:text-[#181512]" to="/products">
+              <Link className="hover:text-white" to="/products">
                 Products
               </Link>
             </li>
             <li>
-              <Link className="hover:text-[#181512]" to="/categories">
+              <Link className="hover:text-white" to="/categories">
                 Categories
               </Link>
             </li>
             <li>
-              <Link className="hover:text-[#181512]" to="/about">
+              <Link className="hover:text-white" to="/about">
                 About
               </Link>
             </li>
@@ -101,19 +101,19 @@ function Footer() {
 
         <div>
           <h2 className="font-bold">Support</h2>
-          <ul className="mt-4 space-y-3 text-sm text-[#6b5f53]">
+          <ul className="mt-4 space-y-3 text-sm text-white/60">
             <li>
-              <Link className="hover:text-[#181512]" to="/shipping-returns">
+              <Link className="hover:text-white" to="/shipping-returns">
                 Shipping / Returns
               </Link>
             </li>
             <li>
-              <Link className="hover:text-[#181512]" to="/faq">
+              <Link className="hover:text-white" to="/faq">
                 FAQ
               </Link>
             </li>
             <li>
-              <Link className="hover:text-[#181512]" to="/terms">
+              <Link className="hover:text-white" to="/terms">
                 Terms
               </Link>
             </li>
@@ -122,30 +122,30 @@ function Footer() {
 
         <div>
           <h2 className="font-bold">Contact</h2>
-          <div className="mt-4 grid gap-3 text-sm text-[#6b5f53]">
+          <div className="mt-4 grid gap-3 text-sm text-white/60">
             <a
-              className="flex items-center gap-2 hover:text-[#181512]"
+              className="flex items-center gap-2 hover:text-white"
               href="tel:+8801700000000"
             >
-              <Phone className="h-4 w-4 text-[#7a3f1d]" />
+              <Phone className="h-4 w-4 text-[#f1c9a6]" />
               +880 1700 000 000
             </a>
             <a
-              className="flex items-center gap-2 hover:text-[#181512]"
+              className="flex items-center gap-2 hover:text-white"
               href="mailto:support@artisane.com"
             >
-              <Mail className="h-4 w-4 text-[#7a3f1d]" />
+              <Mail className="h-4 w-4 text-[#f1c9a6]" />
               support@artisane.com
             </a>
             <p className="flex items-start gap-2 leading-6">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7a3f1d]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f1c9a6]" />
               18 Craft Lane, Dhaka, Bangladesh
             </p>
             <p>Support: Sat-Thu, 10:00 AM-7:00 PM</p>
             <div className="flex flex-wrap gap-2 font-bold">
               <a
                 aria-label="Facebook"
-                className="grid h-9 w-9 place-items-center border border-black/10 bg-white/60 text-[#7a3f1d] transition hover:border-[#181512] hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
                 href="https://facebook.com"
                 rel="noreferrer"
                 target="_blank"
@@ -154,7 +154,7 @@ function Footer() {
               </a>
               <a
                 aria-label="Instagram"
-                className="grid h-9 w-9 place-items-center border border-black/10 bg-white/60 text-[#7a3f1d] transition hover:border-[#181512] hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
                 href="https://instagram.com"
                 rel="noreferrer"
                 target="_blank"
@@ -163,7 +163,7 @@ function Footer() {
               </a>
               <a
                 aria-label="WhatsApp"
-                className="grid h-9 w-9 place-items-center border border-black/10 bg-white/60 text-[#7a3f1d] transition hover:border-[#181512] hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
                 href="https://wa.me/8801700000000"
                 rel="noreferrer"
                 target="_blank"
@@ -179,7 +179,7 @@ function Footer() {
           <div className="mt-4 grid grid-cols-2 gap-1.5">
             {paymentMethods.map((method) => (
               <div
-                className="flex h-10 flex-col items-center justify-center border border-black/10 bg-white px-2 py-1 shadow-sm"
+                className="flex h-10 flex-col items-center justify-center border border-white/10 bg-white px-2 py-1 shadow-sm"
                 key={method.label}
               >
                 {method.label === 'SSLCommerz' ? (
@@ -202,21 +202,21 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-3 border-t border-black/10 pt-5 text-sm text-[#6b5f53] sm:flex-row">
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 pt-5 text-sm text-white/60 sm:flex-row">
         <p>© 2026 Artisane. All rights reserved.</p>
         <div className="flex gap-5">
           <Link
-            className="inline-flex items-center gap-1.5 transition hover:text-[#181512]"
+            className="inline-flex items-center gap-1.5 transition hover:text-white"
             to="/privacy"
           >
-            <Lock className="h-3.5 w-3.5 text-[#7a3f1d]" />
+            <Lock className="h-3.5 w-3.5 text-[#f1c9a6]" />
             Privacy
           </Link>
           <Link
-            className="inline-flex items-center gap-1.5 transition hover:text-[#181512]"
+            className="inline-flex items-center gap-1.5 transition hover:text-white"
             to="/terms"
           >
-            <FileText className="h-3.5 w-3.5 text-[#7a3f1d]" />
+            <FileText className="h-3.5 w-3.5 text-[#f1c9a6]" />
             Terms
           </Link>
         </div>

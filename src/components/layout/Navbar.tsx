@@ -20,7 +20,7 @@ function Navbar({ fullWidth = false }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f8f3ea]/95 shadow-[0_10px_30px_rgba(24,21,18,0.06)] backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#fffaf2]/92 shadow-[0_10px_30px_rgba(24,21,18,0.06)] backdrop-blur">
         <div className={containerClass}>
           <button
             aria-controls="mobile-navigation"

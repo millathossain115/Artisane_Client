@@ -16,8 +16,8 @@ function HomeNewsletter() {
   }
 
   return (
-    <section className="px-4 py-14 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 border-y border-black/10 py-10 md:grid-cols-[1fr_0.9fr] md:items-center">
+    <section className="bg-[#efe3d1] px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 border-y border-[#8f3f1d]/20 py-10 md:grid-cols-[1fr_0.9fr] md:items-center">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
             Studio list
@@ -31,7 +31,7 @@ function HomeNewsletter() {
           onSubmit={handleSubmit}
         >
           <input
-            className="min-h-12 flex-1 border border-black/10 bg-white px-4 text-sm outline-none placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-12 flex-1 border border-black/10 bg-[#fffaf2] px-4 text-sm outline-none placeholder:text-[#8a7d71] focus:border-[#181512]"
             placeholder="Email address"
             type="email"
             value={email}
