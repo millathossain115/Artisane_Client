@@ -26,10 +26,10 @@ function DashboardMetricGrid({ metrics }: DashboardMetricGridProps) {
             key={metric.label}
           >
             <div className="flex min-w-0 items-center justify-between gap-4">
-              <span className="min-w-0 truncate text-sm font-bold text-[#6b5f53]">
+              <span className="min-w-0 truncate text-sm font-bold text-muted">
                 {metric.label}
               </span>
-              <span className="grid h-8 w-8 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-8 w-8 place-items-center bg-surface-muted text-clay-deep">
                 <Icon className="h-4 w-4" />
               </span>
             </div>
@@ -39,7 +39,7 @@ function DashboardMetricGrid({ metrics }: DashboardMetricGridProps) {
             >
               {metric.value}
             </p>
-            <p className="mt-1 truncate text-xs font-semibold text-[#6b5f53]">
+            <p className="mt-1 truncate text-xs font-semibold text-muted">
               {metric.detail}
             </p>
           </article>

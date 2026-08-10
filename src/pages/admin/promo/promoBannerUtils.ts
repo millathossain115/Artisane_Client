@@ -33,7 +33,7 @@ export const PRESET_REDIRECT_OPTIONS = [
 ]
 
 export const fieldClass =
-  'w-full border border-black/10 bg-[#fbf8f3] px-3.5 py-2.5 text-sm font-medium transition focus:border-[#8f3f1d] focus:bg-white focus:outline-none'
+  'w-full border border-black/10 bg-surface px-3.5 py-2.5 text-sm font-medium transition focus:border-clay focus:bg-white focus:outline-none'
 
 export function getDefaultEndDate() {
   return new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)

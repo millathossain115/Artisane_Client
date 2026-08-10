@@ -31,7 +31,7 @@ function OrdersDesktopTable({
   return (
     <div className="hidden overflow-hidden lg:block">
       <table className="w-full table-fixed border-collapse text-left text-sm">
-        <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+        <thead className="bg-surface-muted text-xs uppercase text-muted">
           <tr>
             <th className="w-[12%] px-3 py-3 2xl:px-5">Order</th>
             <th className="w-[17%] px-3 py-3 2xl:px-5">Customer</th>
@@ -48,17 +48,17 @@ function OrdersDesktopTable({
         <tbody>
           {orders.map((order) => (
             <tr
-              className="border-t border-black/10 transition hover:bg-[#f8f3ea]"
+              className="border-t border-black/10 transition hover:bg-surface-muted"
               key={order._id}
             >
               <td className="min-w-0 px-3 py-4 font-bold 2xl:px-5">
                 <Link
-                  className="block truncate text-[#7a3f1d] hover:underline"
+                  className="block truncate text-clay-deep hover:underline"
                   to={getDetailUrl(order)}
                 >
                   {formatOrderId(order._id)}
                 </Link>
-                <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+                <p className="mt-1 text-xs font-semibold text-muted">
                   {formatOrderDate(order.createdAt)}
                 </p>
               </td>
@@ -67,15 +67,15 @@ function OrdersDesktopTable({
                   {getOrderCustomer(order)}
                 </p>
                 <p
-                  className="mt-1 truncate text-xs text-[#6b5f53]"
+                  className="mt-1 truncate text-xs text-muted"
                   title={getOrderCustomerEmail(order) || order.contactPhone}
                 >
                   {getOrderCustomerEmail(order) || order.contactPhone}
                 </p>
               </td>
-              <td className="min-w-0 px-3 py-4 text-[#6b5f53] 2xl:px-5">
+              <td className="min-w-0 px-3 py-4 text-muted 2xl:px-5">
                 <Link
-                  className="block truncate hover:text-[#181512] hover:underline"
+                  className="block truncate hover:text-ink hover:underline"
                   title={getOrderPrimaryItem(order)}
                   to={getDetailUrl(order)}
                 >
@@ -85,14 +85,14 @@ function OrdersDesktopTable({
               <td className="px-3 py-4 2xl:px-5">
                 <div className="grid gap-1.5">
                   <span
-                    className="block truncate bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]"
+                    className="block truncate bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep"
                     title={`Order: ${formatOrderStatus(order.orderStatus)}`}
                   >
                     <span className="hidden 2xl:inline">Order: </span>
                     {formatOrderStatus(order.orderStatus)}
                   </span>
                   <span
-                    className="block truncate bg-[#effaf3] px-2 py-1 text-xs font-bold text-[#1f6b43]"
+                    className="block truncate bg-success-soft px-2 py-1 text-xs font-bold text-success"
                     title={`Payment: ${formatOrderStatus(order.paymentStatus)}`}
                   >
                     <span className="hidden 2xl:inline">Payment: </span>
@@ -106,13 +106,13 @@ function OrdersDesktopTable({
               <td className="min-w-0 px-2 py-4 2xl:px-4">
                 {order.courierProvider || order.trackingCode ? (
                   <div className="grid gap-1">
-                    <span className="block truncate bg-[#eef3ff] px-2 py-1 text-xs font-bold text-[#27408b]">
+                    <span className="block truncate bg-info-soft px-2 py-1 text-xs font-bold text-info">
                       {formatOrderStatus(
                         order.courierStatus ?? 'shipment_created',
                       )}
                     </span>
                     <span
-                      className="block truncate text-xs font-semibold text-[#6b5f53]"
+                      className="block truncate text-xs font-semibold text-muted"
                       title={`${formatCourierProvider(order.courierProvider)}${order.trackingCode ? ` - ${order.trackingCode}` : ''}`}
                     >
                       {formatCourierProvider(order.courierProvider)}
@@ -120,7 +120,7 @@ function OrdersDesktopTable({
                     </span>
                   </div>
                 ) : (
-                  <span className="bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#6b5f53]">
+                  <span className="bg-surface-muted px-2 py-1 text-xs font-bold text-muted">
                     Not created
                   </span>
                 )}
@@ -129,7 +129,7 @@ function OrdersDesktopTable({
                 <div className="flex justify-center">
                   <button
                     aria-label={`Download invoice for ${formatOrderId(order._id)}`}
-                    className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                    className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink hover:bg-surface-muted"
                     onClick={() => downloadOrderInvoice(order)}
                     type="button"
                   >

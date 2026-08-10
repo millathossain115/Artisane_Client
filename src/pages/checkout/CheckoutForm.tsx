@@ -82,21 +82,21 @@ function CheckoutForm({
     >
       <div className="flex min-w-0 items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             Checkout
           </p>
           <h1 className="mt-3 text-3xl font-bold break-words sm:text-5xl">
             Delivery details
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6b5f53]">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
             Confirm recipient, delivery zone, and payment method before placing order.
           </p>
         </div>
       </div>
 
       {savedAddresses.length > 0 ? (
-        <div className="mt-6 min-w-0 border border-black/10 bg-[#f8f3ea]/30 p-3 sm:p-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#7a3f1d]">
+        <div className="mt-6 min-w-0 border border-black/10 bg-surface-muted/30 p-3 sm:p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-clay-deep">
             Select Saved Address
           </p>
           <div className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2">
@@ -109,24 +109,24 @@ function CheckoutForm({
                   onClick={() => onSelectAddress?.(addr)}
                   className={`min-w-0 overflow-hidden border p-3 text-left transition ${
                     isSelected
-                      ? 'border-[#7a3f1d] bg-white ring-1 ring-[#7a3f1d]'
-                      : 'border-black/10 bg-white hover:border-[#181512]'
+                      ? 'border-clay-deep bg-white ring-1 ring-clay-deep'
+                      : 'border-black/10 bg-white hover:border-ink'
                   }`}
                 >
                   <div className="flex min-w-0 items-center justify-between gap-2 text-xs font-bold">
-                    <span className="min-w-0 truncate text-[#7a3f1d]">
+                    <span className="min-w-0 truncate text-clay-deep">
                       {addr.label}
                     </span>
                     {addr.isDefault && (
-                      <span className="text-[10px] bg-[#7a3f1d] text-white px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] bg-clay-deep text-white px-1.5 py-0.5 rounded">
                         Default
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 truncate text-xs font-bold text-[#181512]">
+                  <p className="mt-1 truncate text-xs font-bold text-ink">
                     {addr.recipientName} ({addr.phone})
                   </p>
-                  <p className="mt-0.5 text-xs text-[#6b5f53] truncate">
+                  <p className="mt-0.5 text-xs text-muted truncate">
                     {addr.streetAddress}, {addr.city}
                   </p>
                 </button>
@@ -140,11 +140,11 @@ function CheckoutForm({
         <div className="grid min-w-0 gap-5 md:grid-cols-2">
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-2 text-sm font-bold">
-              <UserRound className="h-4 w-4 text-[#7a3f1d]" />
+              <UserRound className="h-4 w-4 text-clay-deep" />
               Recipient name
             </span>
             <input
-              className="min-h-12 w-full min-w-0 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-12 w-full min-w-0 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) => onRecipientNameChange(event.target.value)}
               placeholder="Milla"
               value={recipientName}
@@ -153,11 +153,11 @@ function CheckoutForm({
 
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-2 text-sm font-bold">
-              <Phone className="h-4 w-4 text-[#7a3f1d]" />
+              <Phone className="h-4 w-4 text-clay-deep" />
               Recipient phone
             </span>
             <input
-              className="min-h-12 w-full min-w-0 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-12 w-full min-w-0 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) => onRecipientPhoneChange(event.target.value)}
               placeholder="01700000000"
               type="tel"
@@ -167,11 +167,11 @@ function CheckoutForm({
 
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-2 text-sm font-bold">
-              <MapPin className="h-4 w-4 text-[#7a3f1d]" />
+              <MapPin className="h-4 w-4 text-clay-deep" />
               District
             </span>
             <select
-              className="min-h-12 w-full min-w-0 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition focus:border-[#181512]"
+              className="min-h-12 w-full min-w-0 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition focus:border-ink"
               disabled={isDistrictsLoading}
               onChange={(event) => onDistrictChange(event.target.value)}
               value={selectedDistrictId}
@@ -189,11 +189,11 @@ function CheckoutForm({
 
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-2 text-sm font-bold">
-              <MapPinned className="h-4 w-4 text-[#7a3f1d]" />
+              <MapPinned className="h-4 w-4 text-clay-deep" />
               Zone / area
             </span>
             <select
-              className="min-h-12 w-full min-w-0 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition focus:border-[#181512] disabled:bg-[#f8f3ea]"
+              className="min-h-12 w-full min-w-0 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition focus:border-ink disabled:bg-surface-muted"
               disabled={!selectedDistrictId || isZonesLoading}
               onChange={(event) => onZoneChange(event.target.value)}
               value={selectedZoneId}
@@ -216,11 +216,11 @@ function CheckoutForm({
 
         <label className="grid min-w-0 gap-2">
           <span className="flex items-center gap-2 text-sm font-bold">
-            <MapPin className="h-4 w-4 text-[#7a3f1d]" />
+            <MapPin className="h-4 w-4 text-clay-deep" />
             Full address
           </span>
           <textarea
-            className="min-h-32 w-full min-w-0 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-32 w-full min-w-0 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-muted-light focus:border-ink"
             onChange={(event) => onFullAddressChange(event.target.value)}
             placeholder="House, road, landmark, floor"
             value={fullAddress}
@@ -229,7 +229,7 @@ function CheckoutForm({
 
         <div className="grid gap-2">
           <span className="flex items-center gap-2 text-sm font-bold">
-            <CreditCard className="h-4 w-4 text-[#7a3f1d]" />
+            <CreditCard className="h-4 w-4 text-clay-deep" />
             Payment method
           </span>
           <div className="grid min-w-0 gap-3 sm:grid-cols-2">
@@ -237,8 +237,8 @@ function CheckoutForm({
               <label
                 className={`group min-w-0 cursor-pointer border p-3 transition sm:p-4 ${
                   paymentMethod === option.value
-                    ? 'border-[#181512] bg-[#f8f3ea] shadow-[0_14px_28px_rgba(24,21,18,0.08)]'
-                    : 'border-black/10 bg-white hover:border-[#7a3f1d]'
+                    ? 'border-ink bg-surface-muted shadow-[0_14px_28px_rgba(24,21,18,0.08)]'
+                    : 'border-black/10 bg-white hover:border-clay-deep'
                 }`}
                 key={option.value}
               >
@@ -270,15 +270,15 @@ function CheckoutForm({
                     <span className="block text-sm font-bold">
                       {option.label}
                     </span>
-                    <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+                    <span className="mt-1 block text-xs font-semibold text-muted">
                       {option.detail}
                     </span>
                   </span>
                   <span
                     className={`grid h-9 w-9 shrink-0 place-items-center border transition ${
                       paymentMethod === option.value
-                        ? 'border-[#181512] bg-[#181512] text-white'
-                        : 'border-black/10 text-[#7a3f1d] group-hover:border-[#7a3f1d]'
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-black/10 text-clay-deep group-hover:border-clay-deep'
                     }`}
                   >
                     <option.icon className="h-4 w-4" />
@@ -292,7 +292,7 @@ function CheckoutForm({
         <label className="grid min-w-0 gap-2">
           <span className="text-sm font-bold">Order notes</span>
           <textarea
-            className="min-h-24 w-full min-w-0 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-24 w-full min-w-0 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-muted-light focus:border-ink"
             onChange={(event) => onNotesChange(event.target.value)}
             placeholder="Optional note"
             value={notes}
@@ -301,7 +301,7 @@ function CheckoutForm({
       </div>
 
       <button
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
         disabled={isConfirmingOrder || !hasCartItems}
         type="submit"
       >

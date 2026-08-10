@@ -11,7 +11,7 @@ export const paymentOptions: {
   value: PaymentMethod
 }[] = [
   {
-    accentClass: 'bg-[#181512] text-white',
+    accentClass: 'bg-ink text-white',
     detail: 'Pay when product arrives',
     icon: Banknote,
     label: 'Cash on delivery',

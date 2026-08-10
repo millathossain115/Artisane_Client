@@ -18,18 +18,18 @@ function VoucherBannerSection({
   setFormState,
 }: VoucherBannerSectionProps) {
   return (
-    <div className="border border-black/10 bg-[#f8f3ea]/40 p-5 sm:p-6">
+    <div className="border border-black/10 bg-surface-muted/40 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
         <div className="flex items-center gap-2.5">
-          <Ticket className="h-5 w-5 text-[#7a3f1d]" />
-          <h3 className="text-base font-bold text-[#7a3f1d]">
+          <Ticket className="h-5 w-5 text-clay-deep" />
+          <h3 className="text-base font-bold text-clay-deep">
             2. Voucher / Coupon Card Customization
           </h3>
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-[#181512]">
+        <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-ink">
           <input
             checked={formState.enableVoucher}
-            className="h-4 w-4 accent-[#7a3f1d]"
+            className="h-4 w-4 accent-clay-deep"
             onChange={(e) =>
               setFormState({
                 ...formState,
@@ -43,7 +43,7 @@ function VoucherBannerSection({
       </div>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Voucher Card Headline / Title *
           <input
             className={fieldClass}
@@ -60,7 +60,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Voucher Sub-Headline / Description
           <input
             className={fieldClass}
@@ -76,7 +76,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Coupon Code (e.g. ARTISANE10) *
           <input
             className={fieldClass}
@@ -93,7 +93,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Voucher Discount (% OFF)
           <input
             className={fieldClass}
@@ -111,7 +111,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Voucher Expiration Date *
           <input
             className={fieldClass}
@@ -127,7 +127,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Voucher Button Label
           <input
             className={fieldClass}
@@ -143,7 +143,7 @@ function VoucherBannerSection({
           />
         </label>
 
-        <div className="grid gap-1.5 text-xs font-bold text-[#181512] sm:col-span-2">
+        <div className="grid gap-1.5 text-xs font-bold text-ink sm:col-span-2">
           <label>Voucher Button Target Destination</label>
           <select
             className={fieldClass}
@@ -190,32 +190,32 @@ function VoucherBannerSection({
       </div>
 
       <div className="mt-6 border border-dashed border-black/20 bg-white p-4">
-        <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7a3f1d]">
+        <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-clay-deep">
           <Sparkles className="h-4 w-4" /> Live Preview: Voucher Card
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border border-[#7a3f1d]/20 bg-[#f8f3ea] p-5 text-xs text-[#181512] shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-clay-deep/20 bg-surface-muted p-5 text-xs text-ink shadow-sm sm:p-6">
           <div className="flex items-center gap-3">
-            <span className="border border-[#7a3f1d] bg-[#7a3f1d] px-2.5 py-1 font-mono text-xs font-bold tracking-widest text-white">
+            <span className="border border-clay-deep bg-clay-deep px-2.5 py-1 font-mono text-xs font-bold tracking-widest text-white">
               CODE: {formState.voucherCode || 'ARTISANE10'}
             </span>
             <div>
-              <h4 className="text-sm font-bold text-[#181512]">
+              <h4 className="text-sm font-bold text-ink">
                 {formState.voucherTitle || 'Voucher Title'} (
                 {formState.voucherDiscountPercent}% OFF)
               </h4>
               {formState.voucherDescription && (
-                <p className="mt-0.5 text-xs text-[#6b5f53]">
+                <p className="mt-0.5 text-xs text-muted">
                   {formState.voucherDescription}
                 </p>
               )}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="border border-black/10 bg-white px-3 py-1.5 font-mono text-xs font-bold text-[#7a3f1d]">
+            <div className="border border-black/10 bg-white px-3 py-1.5 font-mono text-xs font-bold text-clay-deep">
               Expires: {formState.voucherEndsAt || 'Not set'}
             </div>
             {formState.voucherButtonText && (
-              <span className="bg-[#181512] px-4 py-1.5 text-xs font-bold text-white">
+              <span className="bg-ink px-4 py-1.5 text-xs font-bold text-white">
                 {formState.voucherButtonText} →
               </span>
             )}

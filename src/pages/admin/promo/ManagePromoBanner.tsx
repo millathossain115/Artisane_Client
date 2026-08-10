@@ -102,7 +102,7 @@ function ManagePromoBanner() {
           {message ? <PromoBannerMessage message={message} /> : null}
 
           {isLoading ? (
-            <p className="py-10 text-center text-sm font-bold text-[#6b5f53]">
+            <p className="py-10 text-center text-sm font-bold text-muted">
               Loading promo banner settings...
             </p>
           ) : (
@@ -121,7 +121,7 @@ function ManagePromoBanner() {
 
               <div className="flex justify-end border-t border-black/10 pt-5">
                 <button
-                  className="inline-flex items-center gap-2 bg-[#8f3f1d] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#181512] disabled:opacity-50"
+                  className="inline-flex items-center gap-2 bg-clay px-7 py-3 text-sm font-bold text-white transition hover:bg-ink disabled:opacity-50"
                   disabled={isSaving}
                   type="submit"
                 >

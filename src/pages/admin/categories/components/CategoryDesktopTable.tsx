@@ -31,7 +31,7 @@ function CategoryDesktopTable({
   return (
     <div className="hidden overflow-hidden lg:block">
       <table className="w-full table-fixed border-collapse text-left text-sm">
-        <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+        <thead className="bg-surface-muted text-xs uppercase text-muted">
           <tr>
             <th className="w-[44%] px-3 py-3 2xl:px-5">Category</th>
             <th className="w-[14%] px-2 py-3 text-center 2xl:px-4">Products</th>
@@ -48,13 +48,13 @@ function CategoryDesktopTable({
 
               return (
                 <tr
-                  className="border-t border-black/10 transition hover:bg-[#f8f3ea]"
+                  className="border-t border-black/10 transition hover:bg-surface-muted"
                   key={category._id}
                 >
                   <td className="min-w-0 px-3 py-4 2xl:px-5">
                     <div className="flex min-w-0 items-center gap-3">
                       <Link
-                        className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d] transition hover:opacity-80"
+                        className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden bg-surface-muted text-clay-deep transition hover:opacity-80"
                         to={getCategoryProductsUrl(category)}
                       >
                         {imageUrl ? (
@@ -76,7 +76,7 @@ function CategoryDesktopTable({
                           {category.name}
                         </Link>
                         <span
-                          className="mt-1 block truncate text-xs font-semibold text-[#6b5f53]"
+                          className="mt-1 block truncate text-xs font-semibold text-muted"
                           title={category.description || ''}
                         >
                           {category.description
@@ -90,7 +90,7 @@ function CategoryDesktopTable({
                     <CategoryProductCount categoryId={category._id} />
                   </td>
                   <td
-                    className="truncate px-2 py-4 text-center text-[#6b5f53] 2xl:px-4"
+                    className="truncate px-2 py-4 text-center text-muted 2xl:px-4"
                     title={formatDate(category.createdAt)}
                   >
                     {formatDate(category.createdAt)}
@@ -99,8 +99,8 @@ function CategoryDesktopTable({
                     <button
                       className={`inline-flex max-w-full min-h-9 items-center justify-center gap-2 border px-2 text-xs font-bold transition 2xl:px-3 ${
                         categoryIsActive
-                          ? 'border-[#7a3f1d]/15 bg-[#f8f3ea] text-[#7a3f1d] hover:border-[#7a3f1d]'
-                          : 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d] hover:border-[#8f3f1d]'
+                          ? 'border-clay-deep/15 bg-surface-muted text-clay-deep hover:border-clay-deep'
+                          : 'border-copper/30 bg-clay-soft text-clay hover:border-clay'
                       } disabled:cursor-not-allowed disabled:opacity-60`}
                       disabled={isUpdating}
                       onClick={() => onToggleStatus(category)}
@@ -119,7 +119,7 @@ function CategoryDesktopTable({
                   <td className="px-2 py-4 text-center 2xl:px-4">
                     <div className="flex items-center justify-center gap-2">
                       <button
-                        className="inline-flex h-9 w-9 items-center justify-center border border-black/10 text-[#181512] transition hover:border-[#181512] hover:bg-white"
+                        className="inline-flex h-9 w-9 items-center justify-center border border-black/10 text-ink transition hover:border-ink hover:bg-white"
                         aria-label={`Update ${category.name}`}
                         onClick={() => onEdit(category)}
                         type="button"
@@ -127,7 +127,7 @@ function CategoryDesktopTable({
                         <Pencil className="h-4 w-4" />
                       </button>
                       <button
-                        className="inline-flex h-9 w-9 items-center justify-center border border-[#c85f2f]/25 text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef]"
+                        className="inline-flex h-9 w-9 items-center justify-center border border-copper/25 text-clay transition hover:border-clay hover:bg-clay-soft"
                         aria-label={`Delete ${category.name}`}
                         onClick={() => onDelete(category)}
                         type="button"
@@ -142,7 +142,7 @@ function CategoryDesktopTable({
           ) : (
             <tr className="border-t border-black/10">
               <td
-                className="px-5 py-6 text-center font-semibold text-[#6b5f53]"
+                className="px-5 py-6 text-center font-semibold text-muted"
                 colSpan={5}
               >
                 {totalCategories

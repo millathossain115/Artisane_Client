@@ -18,9 +18,9 @@ function MyOrdersHeaderTabs({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold">My Orders</h2>
-          <p className="mt-1 text-sm text-[#6b5f53]">{orderCount} orders found.</p>
+          <p className="mt-1 text-sm text-muted">{orderCount} orders found.</p>
         </div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
           Order history
         </p>
       </div>
@@ -38,8 +38,8 @@ function MyOrdersHeaderTabs({
               aria-selected={isActive}
               className={`relative min-h-11 shrink-0 snap-start px-4 text-sm font-bold transition ${
                 isActive
-                  ? 'bg-[#f8f3ea] text-[#7a3f1d]'
-                  : 'text-[#6b5f53] hover:bg-[#f8f3ea] hover:text-[#181512]'
+                  ? 'bg-surface-muted text-clay-deep'
+                  : 'text-muted hover:bg-surface-muted hover:text-ink'
               }`}
               key={tab.key}
               onClick={() => onTabChange(tab.key)}
@@ -48,7 +48,7 @@ function MyOrdersHeaderTabs({
             >
               {tab.label}
               {isActive ? (
-                <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#7a3f1d]" />
+                <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-clay-deep" />
               ) : null}
             </button>
           )

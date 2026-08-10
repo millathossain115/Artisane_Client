@@ -49,20 +49,20 @@ function FlashDealBanner() {
   }
 
   return (
-    <section className="border-y border-black/10 bg-[#181512] px-4 py-6 sm:py-8 text-white sm:px-6 lg:px-8">
+    <section className="border-y border-black/10 bg-ink px-4 py-6 sm:py-8 text-white sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
         {/* Left: Icon + Title */}
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#8f3f1d] text-white">
+          <span className="grid h-9 w-9 shrink-0 place-items-center bg-clay text-white">
             <Flame className="h-5 w-5" />
           </span>
           <div>
             <div className="flex items-center justify-center gap-2 md:justify-start">
-              <span className="bg-[#8f3f1d] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="bg-clay px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                 Flash Deal
               </span>
               {promo.description && (
-                <span className="hidden text-xs text-[#f1c9a6] sm:inline">
+                <span className="hidden text-xs text-peach sm:inline">
                   {promo.description}
                 </span>
               )}
@@ -77,19 +77,19 @@ function FlashDealBanner() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           {/* Project styled Timer */}
           <div className="flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold">
-            <span className="text-[#f1c9a6]">
+            <span className="text-peach">
               {String(timeLeft.days).padStart(2, '0')}d
             </span>
             <span className="text-white/40">:</span>
-            <span className="text-[#f1c9a6]">
+            <span className="text-peach">
               {String(timeLeft.hours).padStart(2, '0')}h
             </span>
             <span className="text-white/40">:</span>
-            <span className="text-[#f1c9a6]">
+            <span className="text-peach">
               {String(timeLeft.minutes).padStart(2, '0')}m
             </span>
             <span className="text-white/40">:</span>
-            <span className="text-[#f1c9a6]">
+            <span className="text-peach">
               {String(timeLeft.seconds).padStart(2, '0')}s
             </span>
           </div>
@@ -99,7 +99,7 @@ function FlashDealBanner() {
           {/* CTA Link */}
           {promo.buttonLink && (
             <Link
-              className="inline-flex items-center gap-1.5 bg-[#8f3f1d] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#a64b23]"
+              className="inline-flex items-center gap-1.5 bg-clay px-4 py-1.5 text-xs font-bold text-white transition hover:bg-clay"
               to={promo.buttonLink}
             >
               {promo.buttonText || 'Shop offer'}

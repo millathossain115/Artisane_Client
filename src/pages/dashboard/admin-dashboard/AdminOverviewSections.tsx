@@ -191,11 +191,11 @@ function AdminOverviewSections({
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold">Needs action</h2>
-              <p className="mt-1 text-sm text-[#6b5f53]">
+              <p className="mt-1 text-sm text-muted">
                 Short queue for work that should move today.
               </p>
             </div>
-            <span className="grid h-10 w-10 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+            <span className="grid h-10 w-10 place-items-center bg-clay-soft text-clay">
               <CircleAlert className="h-5 w-5" />
             </span>
           </div>
@@ -203,13 +203,13 @@ function AdminOverviewSections({
           <div className="mt-5 divide-y divide-black/10">
             {attentionItems.map((item) => (
               <Link
-                className="grid gap-3 py-4 transition hover:bg-[#f8f3ea] sm:grid-cols-[72px_1fr_auto] sm:items-center sm:px-2"
+                className="grid gap-3 py-4 transition hover:bg-surface-muted sm:grid-cols-[72px_1fr_auto] sm:items-center sm:px-2"
                 key={item.label}
                 to={item.href}
               >
                 <span
                   className={`text-3xl font-bold ${
-                    item.tone === 'urgent' ? 'text-[#8f3f1d]' : 'text-[#181512]'
+                    item.tone === 'urgent' ? 'text-clay' : 'text-ink'
                   }`}
                 >
                   {item.value}
@@ -218,11 +218,11 @@ function AdminOverviewSections({
                   <span className="block truncate text-sm font-bold">
                     {item.label}
                   </span>
-                  <span className="mt-1 block truncate text-xs font-semibold text-[#6b5f53]">
+                  <span className="mt-1 block truncate text-xs font-semibold text-muted">
                     {item.detail}
                   </span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#7a3f1d]" />
+                <ArrowUpRight className="h-4 w-4 text-clay-deep" />
               </Link>
             ))}
           </div>
@@ -232,12 +232,12 @@ function AdminOverviewSections({
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold">Recent activity</h2>
-              <p className="mt-1 text-sm text-[#6b5f53]">
+              <p className="mt-1 text-sm text-muted">
                 Latest orders and review signals, limited to five rows.
               </p>
             </div>
             <Link
-              className="inline-flex items-center gap-2 border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+              className="inline-flex items-center gap-2 border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
               to="/dashboard/admin/activity-logs"
             >
               Full log
@@ -249,8 +249,8 @@ function AdminOverviewSections({
             <div
               className={`mt-4 border border-black/10 px-4 py-3 text-sm font-semibold ${
                 hasOrdersError
-                  ? 'bg-[#fff5ef] text-[#8f3f1d]'
-                  : 'bg-[#f8f3ea] text-[#6b5f53]'
+                  ? 'bg-clay-soft text-clay'
+                  : 'bg-surface-muted text-muted'
               }`}
             >
               {hasOrdersError
@@ -266,18 +266,18 @@ function AdminOverviewSections({
 
                 return (
                   <Link
-                    className="flex gap-4 transition hover:bg-[#f8f3ea]"
+                    className="flex gap-4 transition hover:bg-surface-muted"
                     key={`${item.label}-${item.detail}`}
                     to={item.href}
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center bg-surface-muted text-clay-deep">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate font-bold">
                         {item.label}
                       </span>
-                      <span className="mt-1 block truncate text-sm text-[#6b5f53]">
+                      <span className="mt-1 block truncate text-sm text-muted">
                         {item.detail}
                       </span>
                     </span>
@@ -285,7 +285,7 @@ function AdminOverviewSections({
                 )
               })
             ) : (
-              <p className="border-t border-black/10 pt-4 text-sm font-semibold text-[#6b5f53]">
+              <p className="border-t border-black/10 pt-4 text-sm font-semibold text-muted">
                 No recent activity found.
               </p>
             )}
@@ -294,10 +294,10 @@ function AdminOverviewSections({
       </div>
 
       <div className="lg:self-stretch">
-        <aside className="flex h-fit flex-col border border-black/10 bg-[#181512] p-5 text-white lg:sticky lg:top-28">
+        <aside className="flex h-fit flex-col border border-black/10 bg-ink p-5 text-white lg:sticky lg:top-28">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center bg-white text-[#181512]">
+              <span className="grid h-10 w-10 place-items-center bg-white text-ink">
                 <Palette className="h-5 w-5" />
               </span>
               <div>
@@ -314,22 +314,22 @@ function AdminOverviewSections({
 
                 return (
                   <Link
-                    className="flex min-h-12 items-center justify-between border border-white/10 px-4 text-sm font-bold transition hover:border-[#f1c9a6] hover:bg-white/10"
+                    className="flex min-h-12 items-center justify-between border border-white/10 px-4 text-sm font-bold transition hover:border-peach hover:bg-white/10"
                     key={action.href}
                     to={action.href}
                   >
                     <span className="inline-flex min-w-0 items-center gap-2">
-                      <Icon className="h-4 w-4 text-[#f1c9a6]" />
+                      <Icon className="h-4 w-4 text-peach" />
                       <span className="truncate">{action.label}</span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#f1c9a6]" />
+                    <ArrowUpRight className="h-4 w-4 text-peach" />
                   </Link>
                 )
               })}
             </div>
 
             <div className="mt-6 border-t border-white/10 pt-5">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#f1c9a6]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-peach">
                 More admin links
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -338,11 +338,11 @@ function AdminOverviewSections({
 
                   return (
                     <Link
-                      className="grid min-h-20 content-between border border-white/10 p-3 text-xs font-bold transition hover:border-[#f1c9a6] hover:bg-white/10"
+                      className="grid min-h-20 content-between border border-white/10 p-3 text-xs font-bold transition hover:border-peach hover:bg-white/10"
                       key={action.href}
                       to={action.href}
                     >
-                      <Icon className="h-4 w-4 text-[#f1c9a6]" />
+                      <Icon className="h-4 w-4 text-peach" />
                       <span className="truncate">{action.label}</span>
                     </Link>
                   )
@@ -353,7 +353,7 @@ function AdminOverviewSections({
 
           <div className="mt-auto border-t border-white/10 pt-5">
             <div className="flex items-start gap-3">
-              <MessageSquareText className="mt-0.5 h-5 w-5 text-[#f1c9a6]" />
+              <MessageSquareText className="mt-0.5 h-5 w-5 text-peach" />
               <p className="text-sm leading-6 text-white/72">
                 Keep this page for orientation. Use sidebar pages for full
                 tables, edits, and audit detail.

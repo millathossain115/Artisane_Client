@@ -57,13 +57,13 @@ function CartButton() {
   return (
     <>
       <button
-        className="relative grid h-10 w-10 place-items-center bg-[#181512] text-white transition hover:bg-[#7a3f1d]"
+        className="relative grid h-10 w-10 place-items-center bg-ink text-white transition hover:bg-clay-deep"
         aria-label="Open cart"
         onClick={() => setIsCartOpen(true)}
         type="button"
       >
         <ShoppingBag className="h-5 w-5" />
-        <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center bg-[#c85f2f] px-1 text-xs font-bold">
+        <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center bg-copper px-1 text-xs font-bold">
           {cartQuantity}
         </span>
       </button>
@@ -72,7 +72,7 @@ function CartButton() {
         <div className="fixed inset-0 z-[100]" role="presentation">
           <button
             aria-label="Close cart"
-            className="absolute inset-0 h-full w-full bg-[#181512]/65"
+            className="absolute inset-0 h-full w-full bg-ink/65"
             onClick={() => setIsCartOpen(false)}
             type="button"
           />
@@ -83,14 +83,14 @@ function CartButton() {
           >
             <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-clay-deep">
                   Cart
                 </p>
                 <h2 className="text-2xl font-bold">Your craft box</h2>
               </div>
               <button
                 aria-label="Close cart"
-                className="grid h-10 w-10 place-items-center border border-black/10 transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                className="grid h-10 w-10 place-items-center border border-black/10 transition hover:border-ink hover:bg-surface-muted"
                 onClick={() => setIsCartOpen(false)}
                 type="button"
               >
@@ -113,7 +113,7 @@ function CartButton() {
                         key={item.id}
                       >
                         <Link
-                          className="block overflow-hidden bg-[#f8f3ea]"
+                          className="block overflow-hidden bg-surface-muted"
                           onClick={() => setIsCartOpen(false)}
                           to={productUrl}
                         >
@@ -124,7 +124,7 @@ function CartButton() {
                               src={imageUrl}
                             />
                           ) : (
-                            <span className="grid h-24 place-items-center text-[#7a3f1d]">
+                            <span className="grid h-24 place-items-center text-clay-deep">
                               <ShoppingBag className="h-5 w-5" />
                             </span>
                           )}
@@ -132,20 +132,20 @@ function CartButton() {
 
                         <div className="min-w-0">
                           <Link
-                            className="line-clamp-2 font-bold leading-snug transition hover:text-[#7a3f1d]"
+                            className="line-clamp-2 font-bold leading-snug transition hover:text-clay-deep"
                             onClick={() => setIsCartOpen(false)}
                             to={productUrl}
                           >
                             {item.name}
                           </Link>
-                          <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+                          <p className="mt-1 text-xs font-semibold text-muted">
                             {item.categoryName}
                           </p>
                           <div className="mt-3 flex items-center justify-between gap-3">
                             <div className="inline-grid grid-cols-[32px_40px_32px] overflow-hidden border border-black/10">
                               <button
                                 aria-label={`Decrease ${item.name}`}
-                                className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                                className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                                 disabled={item.quantity <= 1}
                                 onClick={() =>
                                   dispatch(decreaseCartItem(item.id))
@@ -159,7 +159,7 @@ function CartButton() {
                               </span>
                               <button
                                 aria-label={`Increase ${item.name}`}
-                                className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                                className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                                 disabled={item.quantity >= item.stock}
                                 onClick={() =>
                                   dispatch(increaseCartItem(item.id))
@@ -172,7 +172,7 @@ function CartButton() {
 
                             <button
                               aria-label={`Remove ${item.name}`}
-                              className="grid h-8 w-8 place-items-center border border-black/10 text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef]"
+                              className="grid h-8 w-8 place-items-center border border-black/10 text-clay transition hover:border-clay hover:bg-clay-soft"
                               onClick={() => dispatch(removeFromCart(item.id))}
                               type="button"
                             >
@@ -190,11 +190,11 @@ function CartButton() {
               ) : (
                 <div className="grid min-h-72 place-items-center text-center">
                   <div>
-                    <span className="mx-auto grid h-14 w-14 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+                    <span className="mx-auto grid h-14 w-14 place-items-center bg-surface-muted text-clay-deep">
                       <ShoppingBag className="h-6 w-6" />
                     </span>
                     <p className="mt-4 text-lg font-bold">Cart is empty.</p>
-                    <p className="mt-2 text-sm text-[#6b5f53]">
+                    <p className="mt-2 text-sm text-muted">
                       Add products from home or product detail page.
                     </p>
                   </div>
@@ -208,7 +208,7 @@ function CartButton() {
                 <span className="text-xl">{formatPrice(cartSubtotal)}</span>
               </div>
               <button
-                className="mt-4 min-h-12 w-full bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-45"
+                className="mt-4 min-h-12 w-full bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={!cartItems.length}
                 onClick={() => {
                   setIsCartOpen(false)
@@ -219,7 +219,7 @@ function CartButton() {
                 Checkout
               </button>
               <button
-                className="mt-3 min-h-11 w-full border border-black/10 px-5 text-sm font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                className="mt-3 min-h-11 w-full border border-black/10 px-5 text-sm font-bold transition hover:border-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={!cartItems.length}
                 onClick={() => dispatch(clearCart())}
                 type="button"
@@ -236,17 +236,17 @@ function CartButton() {
           <div
             className={`border-l-4 px-4 py-3 ${
               cartFeedback.type === 'warning'
-                ? 'border-[#c85f2f]'
-                : 'border-[#1f6b43]'
+                ? 'border-copper'
+                : 'border-success'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-sm font-bold text-[#181512]">
+              <p className="text-sm font-bold text-ink">
                 {cartFeedback.message}
               </p>
               <button
                 aria-label="Close cart message"
-                className="grid h-7 w-7 shrink-0 place-items-center border border-black/10 transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                className="grid h-7 w-7 shrink-0 place-items-center border border-black/10 transition hover:border-ink hover:bg-surface-muted"
                 onClick={() => dispatch(clearCartFeedback())}
                 type="button"
               >

@@ -17,7 +17,7 @@ function DeleteUserModal({
 }: DeleteUserModalProps) {
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
       role="presentation"
     >
       <div
@@ -26,16 +26,16 @@ function DeleteUserModal({
         role="dialog"
       >
         <div className="flex items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center bg-clay-soft text-clay">
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#8f3f1d]">Delete user</p>
+            <p className="text-sm font-bold text-clay">Delete user</p>
             <h2 className="mt-2 text-2xl font-bold">Delete {user.name}?</h2>
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-6 text-[#6b5f53]">
+        <p className="mt-4 text-sm leading-6 text-muted">
           This will remove the account from the user database.
         </p>
 

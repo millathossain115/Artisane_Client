@@ -212,23 +212,23 @@ function CreateCategory() {
             <label className="grid gap-2 text-sm font-bold">
               Category name
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 onChange={(event) => handleNameChange(event.target.value)}
                 placeholder="Jewelry"
                 required
                 type="text"
                 value={name}
               />
-              <span className="text-xs font-semibold text-[#6b5f53]">
+              <span className="text-xs font-semibold text-muted">
                 Slug: {slug || 'jewelry'}
               </span>
             </label>
           </div>
 
-          <label className="mt-5 flex items-center justify-between gap-4 border border-black/10 bg-[#f8f3ea] px-4 py-3 text-sm font-bold">
+          <label className="mt-5 flex items-center justify-between gap-4 border border-black/10 bg-surface-muted px-4 py-3 text-sm font-bold">
             <span>
               <span className="block">Category status</span>
-              <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+              <span className="mt-1 block text-xs font-semibold text-muted">
                 {isActive
                   ? 'Visible in marketplace'
                   : 'Hidden from marketplace'}
@@ -236,7 +236,7 @@ function CreateCategory() {
             </span>
             <input
               checked={isActive}
-              className="h-5 w-5 accent-[#181512]"
+              className="h-5 w-5 accent-ink"
               onChange={(event) => setIsActive(event.target.checked)}
               type="checkbox"
             />
@@ -245,14 +245,14 @@ function CreateCategory() {
           <label className="mt-5 grid gap-2 text-sm font-bold">
             <div className="flex items-center justify-between">
               <span>Category image</span>
-              <span className="text-xs font-semibold text-[#7a3f1d]">
+              <span className="text-xs font-semibold text-clay-deep">
                 Max size: {formatFileSize(MAX_IMAGE_SIZE)}
               </span>
             </div>
-            <div className="border border-dashed border-black/20 bg-[#f8f3ea] p-4 transition focus-within:border-[#181512]">
+            <div className="border border-dashed border-black/20 bg-surface-muted p-4 transition focus-within:border-ink">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center bg-white text-[#7a3f1d]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center bg-white text-clay-deep">
                     {imagePreviewUrl ? (
                       <img
                         alt=""
@@ -272,7 +272,7 @@ function CreateCategory() {
                         ? truncateFileName(imageFile.name, 22)
                         : 'Upload category image'}
                     </span>
-                    <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+                    <span className="mt-1 block text-xs font-semibold text-muted">
                       {imageFile
                         ? `${imageFile.type} - ${formatFileSize(imageFile.size)}`
                         : `Optional. Max size: ${formatFileSize(MAX_IMAGE_SIZE)}.`}
@@ -280,7 +280,7 @@ function CreateCategory() {
                   </span>
                 </div>
 
-                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d]">
+                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep">
                   <Upload className="h-4 w-4" />
                   Choose file
                   <input
@@ -296,7 +296,7 @@ function CreateCategory() {
               </div>
 
               {imageWarning && (
-                <div className="mt-3 flex items-center gap-2 border border-[#c85f2f]/30 bg-[#fff5ef] p-3 text-xs font-semibold text-[#8f3f1d]">
+                <div className="mt-3 flex items-center gap-2 border border-copper/30 bg-clay-soft p-3 text-xs font-semibold text-clay">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{imageWarning}</span>
                 </div>
@@ -307,7 +307,7 @@ function CreateCategory() {
           <label className="mt-5 grid gap-2 text-sm font-bold">
             Description
             <textarea
-              className="min-h-36 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-36 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Handmade jewelry items"
               value={description}
@@ -318,8 +318,8 @@ function CreateCategory() {
             <div
               className={`mt-5 border px-4 py-3 text-sm font-semibold ${
                 error
-                  ? 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
-                  : 'border-[#1f7a4d]/20 bg-[#effaf3] text-[#1f6b43]'
+                  ? 'border-copper/30 bg-clay-soft text-clay'
+                  : 'border-success-strong/20 bg-success-soft text-success'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -341,7 +341,7 @@ function CreateCategory() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
-              className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
               disabled={isLoading || !isFormFilled}
               type="submit"
             >
@@ -354,7 +354,7 @@ function CreateCategory() {
             </button>
 
             <Link
-              className="inline-flex min-h-11 items-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+              className="inline-flex min-h-11 items-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
               to="/dashboard"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -363,7 +363,7 @@ function CreateCategory() {
           </div>
         </form>
 
-        <aside className="border border-black/10 bg-[#181512] p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
+        <aside className="border border-black/10 bg-ink p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
           <h2 className="text-2xl font-bold">Category preview</h2>
           <p className="mt-2 text-sm leading-6 text-white/65">
             {isActive ? 'Visible in marketplace' : 'Hidden from marketplace'}
@@ -382,7 +382,7 @@ function CreateCategory() {
           )}
 
           <div className="mt-5 border-t border-white/10 pt-5">
-            <p className="text-xs font-bold uppercase text-[#f1c9a6]">
+            <p className="text-xs font-bold uppercase text-peach">
               Category
             </p>
             <h3 className="mt-2 text-3xl font-bold">{name || 'Jewelry'}</h3>
@@ -395,7 +395,7 @@ function CreateCategory() {
             {description || 'Handmade jewelry items'}
           </p>
 
-          <p className="mt-5 text-xs font-bold uppercase text-[#f1c9a6]">
+          <p className="mt-5 text-xs font-bold uppercase text-peach">
             {imageFile
               ? truncateFileName(imageFile.name, 22)
               : 'Default global icon'}
@@ -405,7 +405,7 @@ function CreateCategory() {
 
       {isConfirmOpen && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -413,9 +413,9 @@ function CreateCategory() {
             className="w-full max-w-md border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
             role="dialog"
           >
-            <p className="text-sm font-bold text-[#7a3f1d]">Confirm category</p>
+            <p className="text-sm font-bold text-clay-deep">Confirm category</p>
             <h2 className="mt-2 text-2xl font-bold">Create this category?</h2>
-            <p className="mt-3 text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-3 text-sm leading-6 text-muted">
               This will add a new category to the marketplace database.
               {!imageFile
                 ? ' No image is attached, so the default global icon will be shown.'
@@ -424,7 +424,7 @@ function CreateCategory() {
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 disabled={isLoading}
                 onClick={() => setIsConfirmOpen(false)}
                 type="button"
@@ -432,7 +432,7 @@ function CreateCategory() {
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isLoading}
                 onClick={handleConfirmCreate}
                 type="button"

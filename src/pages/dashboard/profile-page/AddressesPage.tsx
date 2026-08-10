@@ -24,7 +24,7 @@ function AddressesPage() {
       workspaceLabel="Collector account"
     >
       <ProfileAddressSection
-        fieldClass="min-h-12 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+        fieldClass="min-h-12 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
         isAdminProfile={false}
       />
     </DashboardLayout>

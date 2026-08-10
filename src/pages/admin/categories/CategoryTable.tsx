@@ -282,12 +282,12 @@ function CategoryTable() {
   return (
     <section className="mt-6 border border-black/10 bg-white" id="categories">
       <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5">
-        <span className="grid h-9 w-9 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+        <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
           <FolderTree className="h-4 w-4" />
         </span>
         <div>
           <h2 className="text-xl font-bold">Current categories</h2>
-          <p className="mt-0.5 text-xs font-semibold text-[#6b5f53]">
+          <p className="mt-0.5 text-xs font-semibold text-muted">
             All category records currently stored in the database.
           </p>
         </div>
@@ -297,8 +297,8 @@ function CategoryTable() {
         <div
           className={`border-b border-black/10 px-5 py-3 text-sm font-semibold ${
             error
-              ? 'bg-[#fff5ef] text-[#8f3f1d]'
-              : 'bg-[#effaf3] text-[#1f6b43]'
+              ? 'bg-clay-soft text-clay'
+              : 'bg-success-soft text-success'
           }`}
         >
           <div className="flex items-center justify-between gap-3">
@@ -373,14 +373,14 @@ function CategoryTable() {
       )}
 
       <div className="flex flex-col gap-2 border-t border-black/10 px-4 py-3 md:flex-row md:items-center md:justify-between">
-        <p className="text-xs font-semibold text-[#6b5f53]">
+        <p className="text-xs font-semibold text-muted">
           Showing {resultStart}-{resultEnd} of {totalCategories} categories.
         </p>
 
         <div className="flex items-center gap-2">
           <button
             aria-label="Previous page"
-            className="inline-flex h-8 w-8 items-center justify-center border border-black/10 text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-8 w-8 items-center justify-center border border-black/10 text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={safeCurrentPage === 1}
             onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
             type="button"
@@ -392,7 +392,7 @@ function CategoryTable() {
           </span>
           <button
             aria-label="Next page"
-            className="inline-flex h-8 w-8 items-center justify-center border border-black/10 text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-8 w-8 items-center justify-center border border-black/10 text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={safeCurrentPage === totalPages}
             onClick={() =>
               setCurrentPage((page) => Math.min(totalPages, page + 1))

@@ -13,13 +13,13 @@ type LatestProductsProps = {
 function LatestProducts({ isLoading, products }: LatestProductsProps) {
   return (
     <section
-      className="bg-[#181512] px-4 py-14 text-white sm:px-6 lg:px-8"
+      className="bg-ink px-4 py-14 text-white sm:px-6 lg:px-8"
       id="latest"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#f1c9a6]">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-peach">
               Latest arrivals
             </p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -31,7 +31,7 @@ function LatestProducts({ isLoading, products }: LatestProductsProps) {
               A denser product wall for quick scanning across every screen.
             </p>
             <Link
-              className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-bold text-[#181512] transition hover:bg-[#f1c9a6]"
+              className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-peach"
               to="/products?sort=newest"
             >
               View latest

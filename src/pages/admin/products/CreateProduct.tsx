@@ -304,14 +304,14 @@ function CreateProduct() {
             <label className="grid gap-2 text-sm font-bold">
               Product name
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 onChange={(event) => handleNameChange(event.target.value)}
                 placeholder="Handmade Ceramic Bowl"
                 required
                 type="text"
                 value={name}
               />
-              <span className="text-xs font-semibold text-[#6b5f53]">
+              <span className="text-xs font-semibold text-muted">
                 Slug: {slug || 'handmade-ceramic-bowl'}
               </span>
             </label>
@@ -319,7 +319,7 @@ function CreateProduct() {
             <label className="grid gap-2 text-sm font-bold">
               Category
               <select
-                className="min-h-12 border border-black/10 bg-white px-3 text-sm font-bold outline-none transition focus:border-[#181512]"
+                className="min-h-12 border border-black/10 bg-white px-3 text-sm font-bold outline-none transition focus:border-ink"
                 disabled={isCategoriesLoading}
                 onChange={(event) => setCategoryId(event.target.value)}
                 required
@@ -341,7 +341,7 @@ function CreateProduct() {
             <label className="grid gap-2 text-sm font-bold">
               Brand
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 onChange={(event) => setBrand(event.target.value)}
                 placeholder="Artisane"
                 type="text"
@@ -352,7 +352,7 @@ function CreateProduct() {
             <label className="grid gap-2 text-sm font-bold">
               Price
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 min="0"
                 onChange={(event) => setPrice(event.target.value)}
                 placeholder="45"
@@ -366,7 +366,7 @@ function CreateProduct() {
             <label className="grid gap-2 text-sm font-bold">
               Stock
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 min="0"
                 onChange={(event) => setStock(event.target.value)}
                 placeholder="12"
@@ -381,7 +381,7 @@ function CreateProduct() {
           <label className="mt-5 grid gap-2 text-sm font-bold">
             Description
             <textarea
-              className="min-h-32 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-32 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) => setDescription(event.target.value)}
               placeholder="A handmade ceramic bowl."
               required
@@ -392,14 +392,14 @@ function CreateProduct() {
           <label className="mt-5 grid gap-2 text-sm font-bold">
             <div className="flex items-center justify-between">
               <span>Product photos</span>
-              <span className="text-xs font-semibold text-[#7a3f1d]">
+              <span className="text-xs font-semibold text-clay-deep">
                 Max size: {formatFileSize(MAX_IMAGE_SIZE)}
               </span>
             </div>
-            <div className="border border-dashed border-black/20 bg-[#f8f3ea] p-4 transition focus-within:border-[#181512]">
+            <div className="border border-dashed border-black/20 bg-surface-muted p-4 transition focus-within:border-ink">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center bg-white text-[#7a3f1d]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center bg-white text-clay-deep">
                     <ImagePlus className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
@@ -408,14 +408,14 @@ function CreateProduct() {
                         ? `${imageFiles.length} photo selected`
                         : 'Upload product photos'}
                     </span>
-                    <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+                    <span className="mt-1 block text-xs font-semibold text-muted">
                       Up to {MAX_PRODUCT_IMAGES} images. Max per image:{' '}
                       {formatFileSize(MAX_IMAGE_SIZE)}.
                     </span>
                   </span>
                 </div>
 
-                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d]">
+                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep">
                   <Upload className="h-4 w-4" />
                   Choose files
                   <input
@@ -443,7 +443,7 @@ function CreateProduct() {
                       />
                       <button
                         aria-label={`Remove ${imageFiles[index]?.name ?? 'image'}`}
-                        className="absolute right-2 top-2 grid h-9 w-9 place-items-center bg-white text-[#8f3f1d] shadow-[0_10px_24px_rgba(24,21,18,0.18)] transition hover:bg-[#fff5ef]"
+                        className="absolute right-2 top-2 grid h-9 w-9 place-items-center bg-white text-clay shadow-[0_10px_24px_rgba(24,21,18,0.18)] transition hover:bg-clay-soft"
                         onClick={() => removeImage(index)}
                         type="button"
                       >
@@ -458,7 +458,7 @@ function CreateProduct() {
                             ? truncateFileName(imageFiles[index].name, 22)
                             : ''}
                         </p>
-                        <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+                        <p className="mt-1 text-xs font-semibold text-muted">
                           {imageFiles[index]
                             ? formatFileSize(imageFiles[index].size)
                             : ''}
@@ -470,7 +470,7 @@ function CreateProduct() {
               )}
 
               {imageWarning && (
-                <div className="mt-3 flex items-center gap-2 border border-[#c85f2f]/30 bg-[#fff5ef] p-3 text-xs font-semibold text-[#8f3f1d]">
+                <div className="mt-3 flex items-center gap-2 border border-copper/30 bg-clay-soft p-3 text-xs font-semibold text-clay">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{imageWarning}</span>
                 </div>
@@ -484,8 +484,8 @@ function CreateProduct() {
             <div
               className={`mt-5 border px-4 py-3 text-sm font-semibold ${
                 error || (hasCategoriesError && !isCategoryLoadErrorDismissed)
-                  ? 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
-                  : 'border-[#1f7a4d]/20 bg-[#effaf3] text-[#1f6b43]'
+                  ? 'border-copper/30 bg-clay-soft text-clay'
+                  : 'border-success-strong/20 bg-success-soft text-success'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -513,7 +513,7 @@ function CreateProduct() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
-              className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
               disabled={isCreating || isCategoriesLoading || !isFormFilled}
               type="submit"
             >
@@ -526,7 +526,7 @@ function CreateProduct() {
             </button>
 
             <Link
-              className="inline-flex min-h-11 items-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+              className="inline-flex min-h-11 items-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
               to="/dashboard"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -535,7 +535,7 @@ function CreateProduct() {
           </div>
         </form>
 
-        <aside className="border border-black/10 bg-[#181512] p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
+        <aside className="border border-black/10 bg-ink p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
           <h2 className="text-2xl font-bold">Product preview</h2>
           <p className="mt-2 text-sm leading-6 text-white/65">
             {selectedCategory
@@ -556,7 +556,7 @@ function CreateProduct() {
           )}
 
           <div className="mt-5 border-t border-white/10 pt-5">
-            <p className="text-xs font-bold uppercase text-[#f1c9a6]">
+            <p className="text-xs font-bold uppercase text-peach">
               {brand || 'Artisane'}
             </p>
             <h3 className="mt-2 text-3xl font-bold">
@@ -569,13 +569,13 @@ function CreateProduct() {
 
           <div className="mt-5 grid grid-cols-2 border-y border-white/10 text-sm">
             <div className="border-r border-white/10 py-4 pr-4">
-              <p className="text-xs font-bold uppercase text-[#f1c9a6]">
+              <p className="text-xs font-bold uppercase text-peach">
                 Price
               </p>
               <p className="mt-1 text-xl font-bold">${price || '45'}</p>
             </div>
             <div className="py-4 pl-4">
-              <p className="text-xs font-bold uppercase text-[#f1c9a6]">
+              <p className="text-xs font-bold uppercase text-peach">
                 Stock
               </p>
               <p className="mt-1 text-xl font-bold">{stock || '12'}</p>
@@ -586,7 +586,7 @@ function CreateProduct() {
             {description || 'A handmade ceramic bowl.'}
           </p>
 
-          <p className="mt-5 text-xs font-bold uppercase text-[#f1c9a6]">
+          <p className="mt-5 text-xs font-bold uppercase text-peach">
             {imageFiles.length || 0} photo{imageFiles.length === 1 ? '' : 's'}
           </p>
         </aside>
@@ -594,7 +594,7 @@ function CreateProduct() {
 
       {showCreateConfirm && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -603,11 +603,11 @@ function CreateProduct() {
             role="dialog"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center bg-clay-soft text-clay">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-[#8f3f1d]">
+                <p className="text-sm font-bold text-clay">
                   Confirm product creation
                 </p>
                 <h2 className="mt-2 text-2xl font-bold">
@@ -616,14 +616,14 @@ function CreateProduct() {
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-4 text-sm leading-6 text-muted">
               This will publish a new product record with the selected category,
               price, stock, and uploaded photos.
             </p>
 
             <div className="mt-5 border-y border-black/10 py-4 text-sm">
               <p className="font-bold">{name}</p>
-              <p className="mt-1 text-[#6b5f53]">
+              <p className="mt-1 text-muted">
                 {selectedCategory?.name ?? 'No category'} · ${price || '0'} ·{' '}
                 {stock || '0'} in stock · {imageFiles.length} photo
                 {imageFiles.length === 1 ? '' : 's'}
@@ -632,7 +632,7 @@ function CreateProduct() {
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 disabled={isCreating}
                 onClick={() => setShowCreateConfirm(false)}
                 type="button"
@@ -640,7 +640,7 @@ function CreateProduct() {
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isCreating}
                 onClick={createConfirmedProduct}
                 type="button"

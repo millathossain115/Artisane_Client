@@ -15,7 +15,7 @@ function CategoryProductCount({ categoryId }: { categoryId: string }) {
   if (isLoading) {
     return (
       <span
-        className="inline-flex min-h-8 min-w-10 items-center justify-center bg-[#f8f3ea] px-3 text-xs font-bold text-[#6b5f53]"
+        className="inline-flex min-h-8 min-w-10 items-center justify-center bg-surface-muted px-3 text-xs font-bold text-muted"
         title="Products loading"
       >
         ...
@@ -26,7 +26,7 @@ function CategoryProductCount({ categoryId }: { categoryId: string }) {
   if (isError) {
     return (
       <span
-        className="inline-flex min-h-8 min-w-10 items-center justify-center bg-[#fff5ef] px-3 text-xs font-bold text-[#8f3f1d]"
+        className="inline-flex min-h-8 min-w-10 items-center justify-center bg-clay-soft px-3 text-xs font-bold text-clay"
         title="Product count failed"
       >
         -
@@ -36,7 +36,7 @@ function CategoryProductCount({ categoryId }: { categoryId: string }) {
 
   return (
     <span
-      className="inline-flex min-h-8 min-w-10 items-center justify-center border border-[#7a3f1d]/15 bg-[#f8f3ea] px-3 text-xs font-bold text-[#7a3f1d]"
+      className="inline-flex min-h-8 min-w-10 items-center justify-center border border-clay-deep/15 bg-surface-muted px-3 text-xs font-bold text-clay-deep"
       title={`${productCount} ${productCount === 1 ? 'product' : 'products'}`}
     >
       {productCount}

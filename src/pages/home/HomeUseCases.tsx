@@ -43,14 +43,14 @@ function HomeUseCases() {
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             Shop by use case
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
             Find the right piece faster
           </h2>
         </div>
-        <p className="max-w-sm text-sm leading-6 text-[#6b5f53]">
+        <p className="max-w-sm text-sm leading-6 text-muted">
           Browse by what you need today, from gifts to supplies.
         </p>
       </div>
@@ -58,7 +58,7 @@ function HomeUseCases() {
       <div className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-4 xl:grid-cols-5">
         {useCases.map((useCase) => (
           <Link
-            className="group relative aspect-[3/4] overflow-hidden bg-[#181512] text-white"
+            className="group relative aspect-[3/4] overflow-hidden bg-ink text-white"
             key={useCase.label}
             to={useCase.to}
           >

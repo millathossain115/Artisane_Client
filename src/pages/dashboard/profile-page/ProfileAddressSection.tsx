@@ -160,7 +160,7 @@ function ProfileAddressSection({
       <ProfileAddressHeader onAdd={openAddModal} />
 
       {error ? (
-        <p className="mt-4 border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+        <p className="mt-4 border border-danger/20 bg-danger-soft p-3 text-sm text-danger">
           {error}
         </p>
       ) : null}

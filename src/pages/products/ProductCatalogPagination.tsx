@@ -21,14 +21,14 @@ function ProductCatalogPagination({
 }: ProductCatalogPaginationProps) {
   return (
     <div className="mt-8 flex flex-col gap-3 border-t border-black/10 pt-5 md:flex-row md:items-center md:justify-between">
-      <p className="text-sm font-semibold text-[#6b5f53]">
+      <p className="text-sm font-semibold text-muted">
         Showing {resultStart}-{resultEnd} of {totalProducts} products.
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
         <button
           aria-label="Previous page"
-          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={safeCurrentPage === 1}
           onClick={() => onPageChange(Math.max(1, safeCurrentPage - 1))}
           type="button"
@@ -42,8 +42,8 @@ function ProductCatalogPagination({
               aria-current={pageItem === safeCurrentPage ? 'page' : undefined}
               className={`inline-flex h-10 min-w-10 items-center justify-center border px-3 text-sm font-bold transition ${
                 pageItem === safeCurrentPage
-                  ? 'border-[#181512] bg-[#181512] text-white'
-                  : 'border-black/10 bg-white text-[#181512] hover:border-[#181512]'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-black/10 bg-white text-ink hover:border-ink'
               }`}
               key={pageItem}
               onClick={() => onPageChange(pageItem)}
@@ -53,7 +53,7 @@ function ProductCatalogPagination({
             </button>
           ) : (
             <span
-              className="inline-flex h-10 min-w-8 items-center justify-center text-sm font-bold text-[#6b5f53]"
+              className="inline-flex h-10 min-w-8 items-center justify-center text-sm font-bold text-muted"
               key={pageItem}
             >
               ...
@@ -63,7 +63,7 @@ function ProductCatalogPagination({
 
         <button
           aria-label="Next page"
-          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={safeCurrentPage === totalPages}
           onClick={() =>
             onPageChange(Math.min(totalPages, safeCurrentPage + 1))

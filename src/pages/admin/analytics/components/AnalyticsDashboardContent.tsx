@@ -32,7 +32,7 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
 
       <section className="grid gap-4 2xl:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)]">
         <AnalyticsPanel title="Sales trend">
-          <div className="mb-3 flex flex-wrap gap-4 text-xs font-bold text-[#6b5f53]">
+          <div className="mb-3 flex flex-wrap gap-4 text-xs font-bold text-muted">
             <span className="inline-flex items-center gap-2">
               <span
                 className="h-2 w-5"
@@ -58,7 +58,7 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
           />
           <div className="mt-5 grid grid-cols-2 gap-3 border-t border-black/10 pt-4 text-sm">
             <p>
-              <span className="block text-xs font-bold uppercase text-[#6b5f53]">
+              <span className="block text-xs font-bold uppercase text-muted">
                 Cancellation rate
               </span>
               <span className="text-xl font-bold">
@@ -66,7 +66,7 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
               </span>
             </p>
             <p>
-              <span className="block text-xs font-bold uppercase text-[#6b5f53]">
+              <span className="block text-xs font-bold uppercase text-muted">
                 Fulfillment backlog
               </span>
               <span className="text-xl font-bold">
@@ -100,12 +100,12 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
               ['Shipped', analytics.shipping.shipped],
               ['Delivered', analytics.shipping.delivered],
             ].map(([label, value]) => (
-              <div className="bg-[#f8f3ea] p-3" key={label as string}>
-                <Truck className="mx-auto h-4 w-4 text-[#7a3f1d]" />
+              <div className="bg-surface-muted p-3" key={label as string}>
+                <Truck className="mx-auto h-4 w-4 text-clay-deep" />
                 <p className="mt-2 text-lg font-bold">
                   {value as number}
                 </p>
-                <p className="text-xs font-bold text-[#6b5f53]">
+                <p className="text-xs font-bold text-muted">
                   {label as string}
                 </p>
               </div>
@@ -162,21 +162,21 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
         </AnalyticsPanel>
         <AnalyticsPanel title="Review quality">
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-[#f8f3ea] p-4">
-              <Star className="h-5 w-5 text-[#7a3f1d]" />
+            <div className="bg-surface-muted p-4">
+              <Star className="h-5 w-5 text-clay-deep" />
               <p className="mt-3 text-2xl font-bold">
                 {analytics.reviews.averageRating}
               </p>
-              <p className="text-xs font-bold text-[#6b5f53]">
+              <p className="text-xs font-bold text-muted">
                 Average rating
               </p>
             </div>
-            <div className="bg-[#f8f3ea] p-4">
-              <ShieldAlert className="h-5 w-5 text-[#8f3f1d]" />
+            <div className="bg-surface-muted p-4">
+              <ShieldAlert className="h-5 w-5 text-clay" />
               <p className="mt-3 text-2xl font-bold">
                 {analytics.reviews.hiddenReviews}
               </p>
-              <p className="text-xs font-bold text-[#6b5f53]">
+              <p className="text-xs font-bold text-muted">
                 Hidden reviews
               </p>
             </div>
@@ -203,10 +203,10 @@ function AnalyticsDashboardContent({ analytics }: AnalyticsDashboardContentProps
             ['Shipping sync warnings', analytics.shipping.syncWarnings],
           ].map(([label, value]) => (
             <div
-              className="border border-black/10 bg-[#f8f3ea] p-4"
+              className="border border-black/10 bg-surface-muted p-4"
               key={label as string}
             >
-              <p className="text-xs font-bold uppercase text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase text-muted">
                 {label as string}
               </p>
               <p className="mt-3 text-2xl font-bold">{value as number}</p>

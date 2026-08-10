@@ -78,10 +78,10 @@ function FlashDealModal() {
       />
 
       {/* Artisane Styled Modal */}
-      <div className="relative w-full max-w-md border border-black/10 bg-[#f6f0e5] p-6 text-[#181512] shadow-2xl">
+      <div className="relative w-full max-w-md border border-black/10 bg-canvas p-6 text-ink shadow-2xl">
         {/* Close Button */}
         <button
-          className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-[#181512] transition hover:bg-[#181512] hover:text-white"
+          className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-ink transition hover:bg-ink hover:text-white"
           onClick={handleDismiss}
           type="button"
         >
@@ -89,20 +89,20 @@ function FlashDealModal() {
         </button>
 
         {/* Icon Badge */}
-        <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#8f3f1d] text-white">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center bg-clay text-white">
           <Flame className="h-6 w-6" />
         </div>
 
         {/* Header Text */}
         <div className="mt-4 text-center">
-          <span className="inline-block bg-[#8f3f1d] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="inline-block bg-clay px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             Flash Deal
           </span>
-          <h2 className="mt-2 text-2xl font-bold text-[#181512]">
+          <h2 className="mt-2 text-2xl font-bold text-ink">
             {promo.title}
           </h2>
           {promo.description && (
-            <p className="mt-2 text-xs text-[#6b5f53] leading-relaxed">
+            <p className="mt-2 text-xs text-muted leading-relaxed">
               {promo.description}
             </p>
           )}
@@ -111,37 +111,37 @@ function FlashDealModal() {
         {/* Minimal Timer Grid */}
         <div className="mt-5 flex items-center justify-center gap-2 border border-black/10 bg-white p-3">
           <div className="text-center min-w-10">
-            <span className="block text-lg font-bold text-[#181512]">
+            <span className="block text-lg font-bold text-ink">
               {String(timeLeft.days).padStart(2, '0')}
             </span>
-            <span className="text-[9px] font-semibold text-[#6b5f53] uppercase">
+            <span className="text-[9px] font-semibold text-muted uppercase">
               Days
             </span>
           </div>
-          <span className="font-bold text-[#8f3f1d]">:</span>
+          <span className="font-bold text-clay">:</span>
           <div className="text-center min-w-10">
-            <span className="block text-lg font-bold text-[#181512]">
+            <span className="block text-lg font-bold text-ink">
               {String(timeLeft.hours).padStart(2, '0')}
             </span>
-            <span className="text-[9px] font-semibold text-[#6b5f53] uppercase">
+            <span className="text-[9px] font-semibold text-muted uppercase">
               Hrs
             </span>
           </div>
-          <span className="font-bold text-[#8f3f1d]">:</span>
+          <span className="font-bold text-clay">:</span>
           <div className="text-center min-w-10">
-            <span className="block text-lg font-bold text-[#181512]">
+            <span className="block text-lg font-bold text-ink">
               {String(timeLeft.minutes).padStart(2, '0')}
             </span>
-            <span className="text-[9px] font-semibold text-[#6b5f53] uppercase">
+            <span className="text-[9px] font-semibold text-muted uppercase">
               Min
             </span>
           </div>
-          <span className="font-bold text-[#8f3f1d]">:</span>
+          <span className="font-bold text-clay">:</span>
           <div className="text-center min-w-10">
-            <span className="block text-lg font-bold text-[#181512]">
+            <span className="block text-lg font-bold text-ink">
               {String(timeLeft.seconds).padStart(2, '0')}
             </span>
-            <span className="text-[9px] font-semibold text-[#6b5f53] uppercase">
+            <span className="text-[9px] font-semibold text-muted uppercase">
               Sec
             </span>
           </div>
@@ -149,17 +149,17 @@ function FlashDealModal() {
 
         {/* Promo Code Box */}
         {promo.enableVoucher !== false && promo.code && (
-          <div className="mt-4 flex items-center justify-between gap-2 border border-dashed border-[#8f3f1d]/40 bg-[#f8f3ea] p-3">
+          <div className="mt-4 flex items-center justify-between gap-2 border border-dashed border-clay/40 bg-surface-muted p-3">
             <div>
-              <span className="block text-[9px] font-bold uppercase tracking-wider text-[#6b5f53]">
+              <span className="block text-[9px] font-bold uppercase tracking-wider text-muted">
                 Promo Code
               </span>
-              <code className="text-base font-bold tracking-widest text-[#7a3f1d]">
+              <code className="text-base font-bold tracking-widest text-clay-deep">
                 {promo.code}
               </code>
             </div>
             <button
-              className="inline-flex items-center gap-1.5 border border-[#181512] bg-[#181512] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="inline-flex items-center gap-1.5 border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-white transition hover:bg-clay-deep"
               onClick={handleCopyCode}
               type="button"
             >
@@ -180,7 +180,7 @@ function FlashDealModal() {
         <div className="mt-5 flex flex-col gap-2">
           {promo.buttonLink && (
             <Link
-              className="flex items-center justify-center gap-2 bg-[#8f3f1d] py-3 text-center text-xs font-bold text-white transition hover:bg-[#181512]"
+              className="flex items-center justify-center gap-2 bg-clay py-3 text-center text-xs font-bold text-white transition hover:bg-ink"
               onClick={handleDismiss}
               to={promo.buttonLink}
             >
@@ -189,7 +189,7 @@ function FlashDealModal() {
             </Link>
           )}
           <button
-            className="py-1 text-center text-xs font-semibold text-[#6b5f53] hover:text-[#181512]"
+            className="py-1 text-center text-xs font-semibold text-muted hover:text-ink"
             onClick={handleDismiss}
             type="button"
           >

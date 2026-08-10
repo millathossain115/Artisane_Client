@@ -21,7 +21,7 @@ function AnalyticsMiniBarList({
 
   if (!rows.length) {
     return (
-      <p className="py-8 text-sm font-semibold text-[#6b5f53]">{emptyText}</p>
+      <p className="py-8 text-sm font-semibold text-muted">{emptyText}</p>
     )
   }
 
@@ -33,7 +33,7 @@ function AnalyticsMiniBarList({
             <span className="min-w-0 truncate font-bold">
               {formatLabel(row.label)}
             </span>
-            <span className="shrink-0 text-xs font-bold text-[#6b5f53]">
+            <span className="shrink-0 text-xs font-bold text-muted">
               {valueLabel ? valueLabel(row) : formatCount(row.count)}
             </span>
           </div>

@@ -46,9 +46,9 @@ function ActivityLogFilters({
       <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
         <span className="text-xs font-bold">Search activity</span>
         <span className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7a3f1d]" />
+          <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
           <input
-            className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
             onChange={(event) => onSearchTermChange(event.target.value)}
             placeholder="Person, activity, target, IP"
             value={searchTerm}
@@ -89,7 +89,7 @@ function ActivityLogFilters({
         <label className="grid gap-1.5" key={filterItem.label}>
           <span className="text-xs font-bold">{filterItem.label}</span>
           <select
-            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
             onChange={(event) => filterItem.onChange(event.target.value)}
             value={filterItem.value}
           >
@@ -106,7 +106,7 @@ function ActivityLogFilters({
       <div className="grid gap-1.5">
         <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
         <button
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
           onClick={onResetFilters}
           type="button"
         >

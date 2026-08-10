@@ -25,7 +25,7 @@ function WhyChooseUs() {
   ]
 
   return (
-    <section className="border-y border-black/10 bg-[#f8f3ea] py-10">
+    <section className="border-y border-black/10 bg-surface-muted py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((item) => {
@@ -36,12 +36,12 @@ function WhyChooseUs() {
                 key={item.title}
                 className="flex items-start gap-4 p-4 transition hover:bg-white/60"
               >
-                <div className="grid h-12 w-12 shrink-0 place-items-center bg-[#8f3f1d] text-white">
+                <div className="grid h-12 w-12 shrink-0 place-items-center bg-clay text-white">
                   <Icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#181512]">{item.title}</h3>
-                  <p className="mt-1 text-xs text-[#6b5f53]">{item.description}</p>
+                  <h3 className="font-bold text-ink">{item.title}</h3>
+                  <p className="mt-1 text-xs text-muted">{item.description}</p>
                 </div>
               </div>
             )

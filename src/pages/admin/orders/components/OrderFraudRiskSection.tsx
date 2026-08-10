@@ -13,10 +13,10 @@ function OrderFraudRiskSection({
     <section
       className={`mt-5 border p-3 ${
         fraudRisk === 'high'
-          ? 'border-[#c85f2f]/30 bg-[#fff5ef]'
+          ? 'border-copper/30 bg-clay-soft'
           : fraudRisk === 'medium'
-            ? 'border-[#8a6d00]/25 bg-[#fff9e6]'
-            : 'border-[#1f7a4d]/20 bg-[#effaf3]'
+            ? 'border-warning/25 bg-warning-soft'
+            : 'border-success-strong/20 bg-success-soft'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -24,15 +24,15 @@ function OrderFraudRiskSection({
           <span
             className={`grid h-8 w-8 place-items-center text-white ${
               fraudRisk === 'high'
-                ? 'bg-[#8f3f1d]'
+                ? 'bg-clay'
                 : fraudRisk === 'medium'
-                  ? 'bg-[#8a6d00]'
-                  : 'bg-[#1f6b43]'
+                  ? 'bg-warning'
+                  : 'bg-success'
             }`}
           >
             <ShieldCheck className="h-4 w-4" />
           </span>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#181512]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">
             Fraud Risk & Security Verification
           </p>
         </div>
@@ -40,10 +40,10 @@ function OrderFraudRiskSection({
         <span
           className={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${
             fraudRisk === 'high'
-              ? 'bg-[#fff5ef] text-[#8f3f1d]'
+              ? 'bg-clay-soft text-clay'
               : fraudRisk === 'medium'
-                ? 'bg-[#fff9e6] text-[#8a6d00]'
-                : 'bg-[#effaf3] text-[#1f6b43]'
+                ? 'bg-warning-soft text-warning'
+                : 'bg-success-soft text-success'
           }`}
         >
           {fraudRisk}
@@ -52,10 +52,10 @@ function OrderFraudRiskSection({
 
       {fraudFlags.length ? (
         <div className="mt-3 grid gap-2">
-          <span className="text-xs font-bold text-[#6b5f53]">
+          <span className="text-xs font-bold text-muted">
             Risk indicators flagged:
           </span>
-          <ul className="grid gap-1.5 pl-4 text-xs font-semibold text-[#8f3f1d]">
+          <ul className="grid gap-1.5 pl-4 text-xs font-semibold text-clay">
             {fraudFlags.map((flag, index) => (
               <li className="list-disc" key={index}>
                 {flag}
@@ -64,7 +64,7 @@ function OrderFraudRiskSection({
           </ul>
         </div>
       ) : (
-        <p className="mt-3 text-xs font-semibold text-[#1f6b43]">
+        <p className="mt-3 text-xs font-semibold text-success">
           No fraud warnings or anomalies flagged for this order.
         </p>
       )}

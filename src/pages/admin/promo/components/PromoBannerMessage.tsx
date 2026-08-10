@@ -10,7 +10,7 @@ function PromoBannerMessage({ message }: PromoBannerMessageProps) {
       className={`mt-4 border p-3.5 text-sm font-medium ${
         message.type === 'success'
           ? 'border-green-200 bg-green-50 text-green-700'
-          : 'border-red-200 bg-red-50 text-red-700'
+          : 'border-danger/20 bg-danger-soft text-danger'
       }`}
     >
       {message.text}

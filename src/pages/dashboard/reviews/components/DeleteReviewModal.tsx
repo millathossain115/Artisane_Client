@@ -20,7 +20,7 @@ function DeleteReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
       role="presentation"
     >
       <div
@@ -28,9 +28,9 @@ function DeleteReviewModal({
         className="w-full max-w-md border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
         role="dialog"
       >
-        <p className="text-sm font-bold text-[#8f3f1d]">Delete review</p>
+        <p className="text-sm font-bold text-clay">Delete review</p>
         <h2 className="mt-2 text-2xl font-bold">Delete review for {productName}?</h2>
-        <p className="mt-3 text-sm leading-6 text-[#6b5f53]">
+        <p className="mt-3 text-sm leading-6 text-muted">
           This action will permanently remove your feedback from this product.
         </p>
 

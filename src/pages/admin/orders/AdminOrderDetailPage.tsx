@@ -253,7 +253,7 @@ function AdminOrderDetailPage() {
 
       <div className="mb-4">
         <Link
-          className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-[#181512] transition hover:border-[#181512]"
+          className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-ink transition hover:border-ink"
           to="/dashboard/admin/orders"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -262,18 +262,18 @@ function AdminOrderDetailPage() {
       </div>
 
       {isLoading ? (
-        <div className="border border-black/10 bg-white p-8 text-center font-semibold text-[#6b5f53]">
-          <LoaderCircle className="mx-auto h-6 w-6 animate-spin text-[#7a3f1d]" />
+        <div className="border border-black/10 bg-white p-8 text-center font-semibold text-muted">
+          <LoaderCircle className="mx-auto h-6 w-6 animate-spin text-clay-deep" />
           <p className="mt-2">Loading order details...</p>
         </div>
       ) : isError || !selectedOrder ? (
-        <div className="border border-[#c85f2f]/30 bg-[#fff5ef] p-6 text-center text-[#8f3f1d]">
+        <div className="border border-copper/30 bg-clay-soft p-6 text-center text-clay">
           <h3 className="text-xl font-bold">Order not found</h3>
           <p className="mt-2 text-sm font-medium">
             Could not retrieve order details for this secure order reference.
           </p>
           <button
-            className="mt-4 inline-flex min-h-10 items-center justify-center bg-[#181512] px-4 text-xs font-bold text-white transition hover:bg-[#7a3f1d]"
+            className="mt-4 inline-flex min-h-10 items-center justify-center bg-ink px-4 text-xs font-bold text-white transition hover:bg-clay-deep"
             onClick={() => navigate('/dashboard/admin/orders')}
             type="button"
           >

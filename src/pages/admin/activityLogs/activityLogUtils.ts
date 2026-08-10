@@ -270,11 +270,11 @@ export function getResultLabel(status: ActivityStatus) {
 export function getStatusClass(status: ActivityStatus) {
   switch (status) {
     case 'failed':
-      return 'bg-[#fff5ef] text-[#8f3f1d]'
+      return 'bg-clay-soft text-clay'
     case 'warning':
-      return 'bg-[#fbf4e6] text-[#784f17]'
+      return 'bg-warning-soft text-warning'
     default:
-      return 'bg-[#effaf3] text-[#1f6b43]'
+      return 'bg-success-soft text-success'
   }
 }
 

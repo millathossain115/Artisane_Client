@@ -224,7 +224,7 @@ function UserTable() {
       <section className="mt-6 border border-black/10 bg-white" id="users">
         <div className="border-b border-black/10 p-5">
           <h2 className="text-2xl font-bold">Current users</h2>
-          <p className="mt-1 text-sm text-[#6b5f53]">
+          <p className="mt-1 text-sm text-muted">
             All customer and admin records currently stored in the database.
           </p>
         </div>
@@ -233,8 +233,8 @@ function UserTable() {
           <div
             className={`border-b border-black/10 px-5 py-3 text-sm font-semibold ${
               hasUsersError || hasStatsError
-                ? 'bg-[#fff5ef] text-[#8f3f1d]'
-                : 'bg-[#f8f3ea] text-[#6b5f53]'
+                ? 'bg-clay-soft text-clay'
+                : 'bg-surface-muted text-muted'
             }`}
           >
             {hasUsersError || hasStatsError
@@ -247,8 +247,8 @@ function UserTable() {
           <p
             className={`border-b border-black/10 px-5 py-3 text-sm font-semibold ${
               errorMessage
-                ? 'bg-[#fff5ef] text-[#8f3f1d]'
-                : 'bg-[#effaf3] text-[#1f6b43]'
+                ? 'bg-clay-soft text-clay'
+                : 'bg-success-soft text-success'
             }`}
           >
             {errorMessage || statusMessage}

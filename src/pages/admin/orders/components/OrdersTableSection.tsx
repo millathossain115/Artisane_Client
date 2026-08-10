@@ -73,7 +73,7 @@ function OrdersTableSection({
       />
 
       {isError ? (
-        <div className="border-b border-[#c85f2f]/30 bg-[#fff5ef] px-5 py-3 text-sm font-bold text-[#8f3f1d]">
+        <div className="border-b border-copper/30 bg-clay-soft px-5 py-3 text-sm font-bold text-clay">
           Failed to load orders.
         </div>
       ) : null}
@@ -100,7 +100,7 @@ function OrdersTableSection({
             <button
               onClick={onResetFilters}
               type="button"
-              className="inline-flex items-center justify-center rounded-xl bg-[#5c3d2e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2d1810]"
+              className="inline-flex items-center justify-center rounded-xl bg-ink-soft px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink"
             >
               Reset Filters
             </button>

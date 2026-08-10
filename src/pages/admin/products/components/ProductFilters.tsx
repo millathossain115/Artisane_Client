@@ -45,9 +45,9 @@ function ProductFilters({
         <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
           <span className="text-xs font-bold">Search products</span>
           <span className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7a3f1d]" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
             <input
-              className="min-h-9 w-full border border-black/10 bg-white pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-9 w-full border border-black/10 bg-white pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) => {
                 setSearchTerm(event.target.value)
                 setCurrentPage(1)
@@ -62,7 +62,7 @@ function ProductFilters({
         <label className="grid gap-1.5">
           <span className="text-xs font-bold">Category</span>
           <select
-            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
             disabled={isCategoriesLoading}
             onChange={(event) => {
               setCategoryFilter(event.target.value)
@@ -82,7 +82,7 @@ function ProductFilters({
         <label className="grid gap-1.5">
           <span className="text-xs font-bold">Sort</span>
           <select
-            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
             onChange={(event) => {
               setSortFilter(event.target.value as SortFilter)
               setCurrentPage(1)
@@ -99,7 +99,7 @@ function ProductFilters({
         <label className="grid gap-1.5">
           <span className="text-xs font-bold">Rows</span>
           <select
-            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
             onChange={(event) => {
               setPageSize(Number(event.target.value))
               setCurrentPage(1)
@@ -117,7 +117,7 @@ function ProductFilters({
         <div className="grid gap-1.5">
           <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
           <button
-            className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
             disabled={!hasActiveFilters}
             onClick={onResetFilters}
             type="button"

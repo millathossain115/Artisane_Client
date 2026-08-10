@@ -250,12 +250,12 @@ function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f0e5] text-[#181512]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#4f463d] transition hover:text-[#181512]"
+          className="inline-flex items-center gap-2 text-sm font-bold text-ink-soft transition hover:text-ink"
           to="/"
         >
           <ArrowLeft className="h-4 w-4" />

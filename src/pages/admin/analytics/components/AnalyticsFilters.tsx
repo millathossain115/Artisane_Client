@@ -41,7 +41,7 @@ function AnalyticsFilters({
         <label className="grid gap-1.5">
           <span className="text-xs font-bold">From</span>
           <input
-            className="min-h-9 border border-black/10 px-2 text-xs font-bold outline-none focus:border-[#181512]"
+            className="min-h-9 border border-black/10 px-2 text-xs font-bold outline-none focus:border-ink"
             onChange={(event) => onChange('dateFrom', event.target.value)}
             type="date"
             value={filters.dateFrom ?? ''}
@@ -50,7 +50,7 @@ function AnalyticsFilters({
         <label className="grid gap-1.5">
           <span className="text-xs font-bold">To</span>
           <input
-            className="min-h-9 border border-black/10 px-2 text-xs font-bold outline-none focus:border-[#181512]"
+            className="min-h-9 border border-black/10 px-2 text-xs font-bold outline-none focus:border-ink"
             onChange={(event) => onChange('dateTo', event.target.value)}
             type="date"
             value={filters.dateTo ?? ''}
@@ -60,7 +60,7 @@ function AnalyticsFilters({
           <label className="grid gap-1.5" key={key}>
             <span className="text-xs font-bold">{label}</span>
             <select
-              className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none focus:border-[#181512]"
+              className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none focus:border-ink"
               onChange={(event) => onChange(key, event.target.value)}
               value={filters[key] ?? ''}
             >
@@ -76,7 +76,7 @@ function AnalyticsFilters({
         <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
           <span className="text-xs font-bold">Category</span>
           <select
-            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none focus:border-[#181512]"
+            className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none focus:border-ink"
             onChange={(event) => onChange('category', event.target.value)}
             value={filters.category ?? ''}
           >
@@ -91,7 +91,7 @@ function AnalyticsFilters({
         <div className="grid gap-1.5">
           <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
           <button
-            className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold hover:border-[#181512] hover:bg-[#f8f3ea]"
+            className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold hover:border-ink hover:bg-surface-muted"
             onClick={onReset}
             type="button"
           >

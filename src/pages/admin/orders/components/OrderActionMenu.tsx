@@ -58,7 +58,7 @@ function OrderActionMenu({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-label={`Open actions for ${orderLabel}`}
-        className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+        className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink hover:bg-surface-muted"
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
@@ -71,7 +71,7 @@ function OrderActionMenu({
           role="menu"
         >
           <Link
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-[#181512] transition hover:bg-[#f8f3ea]"
+            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-ink transition hover:bg-surface-muted"
             onClick={() => setIsOpen(false)}
             role="menuitem"
             to={detailUrl}
@@ -80,7 +80,7 @@ function OrderActionMenu({
             Details
           </Link>
           <button
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-[#8f3f1d] transition hover:bg-[#fff5ef] disabled:cursor-not-allowed disabled:opacity-45"
+            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-clay transition hover:bg-clay-soft disabled:cursor-not-allowed disabled:opacity-45"
             disabled={!canCancelOrder(order)}
             onClick={() => handleConfirm('cancel')}
             role="menuitem"
@@ -90,7 +90,7 @@ function OrderActionMenu({
             Cancel order
           </button>
           <button
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-[#8f3f1d] transition hover:bg-[#fff5ef]"
+            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-bold text-clay transition hover:bg-clay-soft"
             onClick={() => handleConfirm('delete')}
             role="menuitem"
             type="button"

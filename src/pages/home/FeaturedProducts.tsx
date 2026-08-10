@@ -24,7 +24,7 @@ function FeaturedProducts({
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             Craft catalog
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -32,12 +32,12 @@ function FeaturedProducts({
           </h2>
         </div>
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#4f463d]">
-            <BadgeCheck className="h-4 w-4 text-[#7a3f1d]" />
+          <div className="flex items-center gap-2 text-sm font-bold text-ink-soft">
+            <BadgeCheck className="h-4 w-4 text-clay-deep" />
             Cart and wishlist ready
           </div>
           <Link
-            className="inline-flex items-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+            className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
             to="/products"
           >
             Explore more

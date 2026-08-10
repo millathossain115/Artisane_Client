@@ -82,11 +82,11 @@ function ActivityLogList({
 
         return (
           <article
-            className="grid gap-4 px-4 py-4 transition hover:bg-[#f8f3ea] md:grid-cols-[9rem_minmax(0,1fr)] md:px-5 lg:grid-cols-[9rem_minmax(0,1fr)_13rem_2.75rem] lg:items-center 2xl:grid-cols-[10rem_minmax(0,1fr)_15rem_2.75rem]"
+            className="grid gap-4 px-4 py-4 transition hover:bg-surface-muted md:grid-cols-[9rem_minmax(0,1fr)] md:px-5 lg:grid-cols-[9rem_minmax(0,1fr)_13rem_2.75rem] lg:items-center 2xl:grid-cols-[10rem_minmax(0,1fr)_15rem_2.75rem]"
             key={log._id}
           >
             <div className="flex min-w-0 items-center justify-between gap-3 md:block">
-              <p className="text-xs font-bold text-[#6b5f53]">
+              <p className="text-xs font-bold text-muted">
                 {formatOrderDate(log.createdAt)}
               </p>
               <span
@@ -103,13 +103,13 @@ function ActivityLogList({
               <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0">
                   <h3
-                    className="truncate text-sm font-bold text-[#181512]"
+                    className="truncate text-sm font-bold text-ink"
                     title={actionLabel}
                   >
                     {actionLabel}
                   </h3>
                   <p
-                    className="mt-1 line-clamp-2 text-sm text-[#6b5f53] lg:line-clamp-1"
+                    className="mt-1 line-clamp-2 text-sm text-muted lg:line-clamp-1"
                     title={log.summary}
                   >
                     {log.summary}
@@ -118,13 +118,13 @@ function ActivityLogList({
 
                 <div className="flex shrink-0 flex-wrap gap-2 lg:max-w-[17rem] lg:justify-end">
                   <span
-                    className="max-w-full truncate bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]"
+                    className="max-w-full truncate bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep"
                     title={formatLabel(log.module)}
                   >
                     {truncateText(formatLabel(log.module), 18)}
                   </span>
                   <span
-                    className="max-w-full truncate bg-white px-2 py-1 text-xs font-bold text-[#181512]"
+                    className="max-w-full truncate bg-white px-2 py-1 text-xs font-bold text-ink"
                     title={formatLabel(log.actorRole)}
                   >
                     {truncateText(formatLabel(log.actorRole), 16)}
@@ -132,10 +132,10 @@ function ActivityLogList({
                 </div>
               </div>
 
-              <div className="mt-3 grid gap-2 border-t border-black/10 pt-3 text-xs text-[#6b5f53] sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="mt-3 grid gap-2 border-t border-black/10 pt-3 text-xs text-muted sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   <p
-                    className="truncate font-bold text-[#181512]"
+                    className="truncate font-bold text-ink"
                     title={actorName}
                   >
                     {actorName}
@@ -147,7 +147,7 @@ function ActivityLogList({
 
                 <div className="min-w-0 sm:text-right lg:text-left">
                   <p
-                    className="truncate font-bold text-[#181512]"
+                    className="truncate font-bold text-ink"
                     title={targetLabel}
                   >
                     {targetLabel}
@@ -157,12 +157,12 @@ function ActivityLogList({
               </div>
             </div>
 
-            <div className="grid min-w-0 gap-1 text-xs font-semibold text-[#6b5f53] md:col-start-2 lg:col-start-auto">
+            <div className="grid min-w-0 gap-1 text-xs font-semibold text-muted md:col-start-2 lg:col-start-auto">
               <span
                 className="inline-flex min-w-0 items-center gap-1.5"
                 title={deviceLabel}
               >
-                <Laptop className="h-3.5 w-3.5 shrink-0 text-[#7a3f1d]" />
+                <Laptop className="h-3.5 w-3.5 shrink-0 text-clay-deep" />
                 <span className="truncate">{deviceLabel}</span>
               </span>
               <span className="truncate font-mono" title={ipAddress}>
@@ -172,7 +172,7 @@ function ActivityLogList({
 
             <button
               aria-label={`View activity ${log.action}`}
-              className="inline-grid h-10 w-full place-items-center border border-black/10 transition hover:border-[#181512] hover:bg-white md:col-start-2 md:w-10 lg:col-start-auto"
+              className="inline-grid h-10 w-full place-items-center border border-black/10 transition hover:border-ink hover:bg-white md:col-start-2 md:w-10 lg:col-start-auto"
               onClick={() => onSelectLog(log)}
               type="button"
             >

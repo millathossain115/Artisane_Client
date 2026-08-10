@@ -35,12 +35,12 @@ function OrdersMobileList({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <Link
-                className="font-bold text-[#7a3f1d] hover:underline"
+                className="font-bold text-clay-deep hover:underline"
                 to={getDetailUrl(order)}
               >
                 {formatOrderId(order._id)}
               </Link>
-              <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+              <p className="mt-1 text-xs font-semibold text-muted">
                 {formatOrderDate(order.createdAt)}
               </p>
             </div>
@@ -53,19 +53,19 @@ function OrdersMobileList({
 
           <div className="mt-3 grid gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8a7d71]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-light">
                 Customer
               </p>
               <p className="mt-1 truncate text-sm font-bold">
                 {getOrderCustomer(order)}
               </p>
-              <p className="mt-0.5 truncate text-xs text-[#6b5f53]">
+              <p className="mt-0.5 truncate text-xs text-muted">
                 {getOrderCustomerEmail(order) || order.contactPhone}
               </p>
             </div>
 
             <Link
-              className="line-clamp-2 text-sm font-semibold text-[#4f463d] hover:text-[#181512] hover:underline"
+              className="line-clamp-2 text-sm font-semibold text-ink-soft hover:text-ink hover:underline"
               to={getDetailUrl(order)}
             >
               {getOrderPrimaryItem(order)}
@@ -73,13 +73,13 @@ function OrdersMobileList({
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+            <span className="bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
               Order: {formatOrderStatus(order.orderStatus)}
             </span>
-            <span className="bg-[#effaf3] px-2 py-1 text-xs font-bold text-[#1f6b43]">
+            <span className="bg-success-soft px-2 py-1 text-xs font-bold text-success">
               Payment: {formatOrderStatus(order.paymentStatus)}
             </span>
-            <span className="bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#181512]">
+            <span className="bg-surface-muted px-2 py-1 text-xs font-bold text-ink">
               {formatPrice(order.totalPrice ?? 0)}
             </span>
           </div>
@@ -88,22 +88,22 @@ function OrdersMobileList({
             <div className="min-w-0">
               {order.courierProvider || order.trackingCode ? (
                 <>
-                  <p className="truncate text-xs font-bold text-[#27408b]">
+                  <p className="truncate text-xs font-bold text-info">
                     {formatCourierProvider(order.courierProvider)}
                   </p>
-                  <p className="mt-0.5 truncate text-xs text-[#6b5f53]">
+                  <p className="mt-0.5 truncate text-xs text-muted">
                     {order.trackingCode || 'Tracking pending'}
                   </p>
                 </>
               ) : (
-                <p className="text-xs font-bold text-[#6b5f53]">
+                <p className="text-xs font-bold text-muted">
                   Shipment not created
                 </p>
               )}
             </div>
             <button
               aria-label={`Download invoice for ${formatOrderId(order._id)}`}
-              className="grid h-9 w-9 shrink-0 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+              className="grid h-9 w-9 shrink-0 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink hover:bg-surface-muted"
               onClick={() => downloadOrderInvoice(order)}
               type="button"
             >

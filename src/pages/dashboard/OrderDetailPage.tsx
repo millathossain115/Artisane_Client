@@ -205,7 +205,7 @@ function OrderDetailPage() {
 
       <div className="mb-4">
         <Link
-          className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-[#181512] transition hover:border-[#181512]"
+          className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-ink transition hover:border-ink"
           to="/dashboard/orders"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -216,13 +216,13 @@ function OrderDetailPage() {
       {isLoading ? (
         <OrderDetailSkeleton />
       ) : isError || !order ? (
-        <div className="border border-[#c85f2f]/30 bg-[#fff5ef] p-6 text-center text-[#8f3f1d]">
+        <div className="border border-copper/30 bg-clay-soft p-6 text-center text-clay">
           <h3 className="text-xl font-bold">Order not found</h3>
           <p className="mt-2 text-sm font-medium">
             Could not retrieve order details for this secure order reference.
           </p>
           <button
-            className="mt-4 inline-flex min-h-10 items-center justify-center bg-[#181512] px-4 text-xs font-bold text-white transition hover:bg-[#7a3f1d]"
+            className="mt-4 inline-flex min-h-10 items-center justify-center bg-ink px-4 text-xs font-bold text-white transition hover:bg-clay-deep"
             onClick={() => navigate('/dashboard/orders')}
             type="button"
           >
@@ -234,26 +234,26 @@ function OrderDetailPage() {
           <section className="border border-black/10 bg-white p-5">
             <div className="flex flex-col gap-4 border-b border-black/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay-deep">
                   Order summary
                 </p>
                 <h2 className="mt-1 text-2xl font-bold">
                   {formatOrderId(order._id)}
                 </h2>
-                <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+                <p className="mt-1 text-xs font-semibold text-muted">
                   Placed on {formatOrderDate(order.createdAt)}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#f1dfc8] px-3 py-1.5 text-xs font-bold text-[#7a3f1d]">
+                <span className="bg-clay-paper px-3 py-1.5 text-xs font-bold text-clay-deep">
                   Order: {formatOrderStatus(order.orderStatus)}
                 </span>
-                <span className="bg-[#effaf3] px-3 py-1.5 text-xs font-bold text-[#1f6b43]">
+                <span className="bg-success-soft px-3 py-1.5 text-xs font-bold text-success">
                   Payment: {formatOrderStatus(order.paymentStatus)}
                 </span>
                 <button
-                  className="inline-flex min-h-9 items-center gap-1.5 border border-[#181512] bg-[#181512] px-3 text-xs font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex min-h-9 items-center gap-1.5 border border-ink bg-ink px-3 text-xs font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={isReorderingAll}
                   onClick={handleReorderAll}
                   type="button"
@@ -267,7 +267,7 @@ function OrderDetailPage() {
                 </button>
                 {canCancelOrder(order) ? (
                   <button
-                    className="inline-flex min-h-9 items-center gap-1.5 border border-[#c85f2f]/30 bg-[#fff5ef] px-3 text-xs font-bold text-[#8f3f1d] transition hover:border-[#8f3f1d]"
+                    className="inline-flex min-h-9 items-center gap-1.5 border border-copper/30 bg-clay-soft px-3 text-xs font-bold text-clay transition hover:border-clay"
                     onClick={() => setShowCancelModal(true)}
                     type="button"
                   >
@@ -284,7 +284,7 @@ function OrderDetailPage() {
 
             <div className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
               <div className="border border-black/10 p-3">
-                <p className="text-xs font-bold uppercase text-[#7a3f1d]">
+                <p className="text-xs font-bold uppercase text-clay-deep">
                   Shipping address
                 </p>
                 <p className="mt-1 font-bold">
@@ -293,7 +293,7 @@ function OrderDetailPage() {
               </div>
 
               <div className="border border-black/10 p-3">
-                <p className="text-xs font-bold uppercase text-[#7a3f1d]">
+                <p className="text-xs font-bold uppercase text-clay-deep">
                   Contact phone
                 </p>
                 <p className="mt-1 font-bold">
@@ -306,11 +306,11 @@ function OrderDetailPage() {
           <section className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between border-b border-black/10 pb-3">
               <div className="flex items-center gap-2">
-                <PackageCheck className="h-5 w-5 text-[#7a3f1d]" />
+                <PackageCheck className="h-5 w-5 text-clay-deep" />
                 <h3 className="text-lg font-bold">Ordered items</h3>
               </div>
               <button
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7a3f1d] hover:underline disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-clay-deep hover:underline disabled:opacity-50"
                 disabled={isReorderingAll}
                 onClick={handleReorderAll}
                 type="button"
@@ -345,7 +345,7 @@ function OrderDetailPage() {
                   >
                     {productUrl ? (
                       <Link
-                        className="h-16 w-16 overflow-hidden bg-[#f8f3ea] transition hover:opacity-80"
+                        className="h-16 w-16 overflow-hidden bg-surface-muted transition hover:opacity-80"
                         to={productUrl}
                       >
                         {imageUrl ? (
@@ -357,7 +357,7 @@ function OrderDetailPage() {
                         ) : null}
                       </Link>
                     ) : (
-                      <div className="h-16 w-16 overflow-hidden bg-[#f8f3ea]">
+                      <div className="h-16 w-16 overflow-hidden bg-surface-muted">
                         {imageUrl ? (
                           <img
                             alt={getOrderItemName(item)}
@@ -378,23 +378,23 @@ function OrderDetailPage() {
                       ) : (
                         <p className="font-bold">{getOrderItemName(item)}</p>
                       )}
-                      <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+                      <p className="mt-1 text-xs font-semibold text-muted">
                         Quantity: {item.quantity ?? 1}
                       </p>
                     </div>
-                    <p className="text-base font-bold text-[#181512]">
+                    <p className="text-base font-bold text-ink">
                       {formatPrice(item.subtotal ?? 0)}
                     </p>
                     <button
-                      className="inline-flex min-h-8 items-center gap-1 border border-black/10 bg-white px-2.5 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:opacity-50"
+                      className="inline-flex min-h-8 items-center gap-1 border border-black/10 bg-white px-2.5 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:opacity-50"
                       disabled={isItemReordering}
                       onClick={() => handleReorderSingle(item)}
                       type="button"
                     >
                       {isItemReordering ? (
-                        <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#7a3f1d]" />
+                        <LoaderCircle className="h-3.5 w-3.5 animate-spin text-clay-deep" />
                       ) : (
-                        <ShoppingBag className="h-3.5 w-3.5 text-[#7a3f1d]" />
+                        <ShoppingBag className="h-3.5 w-3.5 text-clay-deep" />
                       )}
                       <span>Buy again</span>
                     </button>
@@ -405,10 +405,10 @@ function OrderDetailPage() {
 
             <div className="mt-5 flex justify-end border-t border-black/10 pt-4 text-right">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
                   Total amount
                 </p>
-                <p className="mt-1 text-2xl font-bold text-[#7a3f1d]">
+                <p className="mt-1 text-2xl font-bold text-clay-deep">
                   {formatPrice(order.totalPrice ?? 0)}
                 </p>
               </div>

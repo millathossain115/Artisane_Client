@@ -16,12 +16,12 @@ function OrdersTablePagination({
 }: OrdersTablePaginationProps) {
   return (
     <div className="flex flex-col gap-2 border-t border-black/10 px-4 py-3 md:flex-row md:items-center md:justify-between">
-      <p className="text-xs font-semibold text-[#6b5f53]">
+      <p className="text-xs font-semibold text-muted">
         Page {meta?.page ?? page} of {meta?.totalPage ?? 1}
       </p>
       <div className="flex gap-2">
         <button
-          className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={page <= 1}
           onClick={() => setPage((current) => Math.max(1, current - 1))}
           type="button"
@@ -29,7 +29,7 @@ function OrdersTablePagination({
           <ChevronLeft className="h-4 w-4" />
         </button>
         <button
-          className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={page >= (meta?.totalPage ?? 1)}
           onClick={() => setPage((current) => current + 1)}
           type="button"

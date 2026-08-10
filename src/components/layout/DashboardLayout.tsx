@@ -122,7 +122,7 @@ function DashboardLayout({
 
   if (isCustomerLayout) {
     return (
-      <div className="min-h-screen overflow-x-clip bg-[#f8f3ea] text-[#181512]">
+      <div className="min-h-screen overflow-x-clip bg-canvas text-ink">
         <Navbar />
 
         <div
@@ -132,7 +132,7 @@ function DashboardLayout({
           aria-hidden={!isSidebarOpen}
         >
           <button
-            className={`absolute inset-0 bg-[#181512]/55 transition-opacity ${
+            className={`absolute inset-0 bg-ink/55 transition-opacity ${
               isSidebarOpen ? 'opacity-100' : 'opacity-0'
             }`}
             aria-label="Close dashboard menu"
@@ -140,7 +140,7 @@ function DashboardLayout({
             type="button"
           />
           <aside
-            className={`absolute inset-y-0 left-0 flex w-[min(18rem,84vw)] max-w-[calc(100vw-1rem)] flex-col border-r border-black/10 bg-white text-[#181512] shadow-[24px_0_60px_rgba(24,21,18,0.22)] transition-transform duration-200 ${
+            className={`absolute inset-y-0 left-0 flex w-[min(18rem,84vw)] max-w-[calc(100vw-1rem)] flex-col border-r border-black/10 bg-white text-ink shadow-[24px_0_60px_rgba(24,21,18,0.22)] transition-transform duration-200 ${
               isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
           >
@@ -156,7 +156,7 @@ function DashboardLayout({
           <div className="min-w-0">
             <div className="mb-4 border border-black/10 bg-white px-3 py-3 shadow-sm backdrop-blur lg:hidden">
               <button
-                className="inline-flex min-h-10 items-center gap-2 border border-black/10 bg-white px-3 text-sm font-bold text-[#181512] transition hover:border-[#181512]"
+                className="inline-flex min-h-10 items-center gap-2 border border-black/10 bg-white px-3 text-sm font-bold text-ink transition hover:border-ink"
                 aria-label="Open dashboard menu"
                 aria-expanded={isSidebarOpen}
                 onClick={() => setIsSidebarOpen(true)}
@@ -180,8 +180,8 @@ function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#f8f3ea] text-[#181512]">
-      <aside className="fixed bottom-0 left-0 top-0 z-40 hidden w-72 border-r border-black/10 bg-[#181512] text-white lg:flex lg:flex-col">
+    <div className="min-h-screen overflow-x-clip bg-canvas text-ink">
+      <aside className="fixed bottom-0 left-0 top-0 z-40 hidden w-72 border-r border-black/10 bg-ink text-white lg:flex lg:flex-col">
         {sidebar()}
       </aside>
 
@@ -192,7 +192,7 @@ function DashboardLayout({
         aria-hidden={!isSidebarOpen}
       >
         <button
-          className={`absolute inset-0 bg-[#181512]/55 transition-opacity ${
+          className={`absolute inset-0 bg-ink/55 transition-opacity ${
             isSidebarOpen ? 'opacity-100' : 'opacity-0'
           }`}
           aria-label="Close dashboard menu"
@@ -200,7 +200,7 @@ function DashboardLayout({
           type="button"
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[min(18rem,84vw)] max-w-[calc(100vw-1rem)] flex-col border-r border-white/10 bg-[#181512] text-white shadow-[24px_0_60px_rgba(24,21,18,0.28)] transition-transform duration-200 ${
+          className={`absolute inset-y-0 left-0 flex w-[min(18rem,84vw)] max-w-[calc(100vw-1rem)] flex-col border-r border-white/10 bg-ink text-white shadow-[24px_0_60px_rgba(24,21,18,0.28)] transition-transform duration-200 ${
             isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >

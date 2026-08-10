@@ -39,10 +39,10 @@ function DashboardAdminTopbar({
   setIsProfileOpen,
 }: DashboardAdminTopbarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-black/10 bg-[#f8f3ea]/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-black/10 bg-paper/95 backdrop-blur">
       <div className="flex min-h-20 items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <button
-          className="grid h-10 w-10 shrink-0 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512] lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink lg:hidden"
           aria-label="Open dashboard menu"
           aria-expanded={isSidebarOpen}
           onClick={onOpenSidebar}
@@ -52,7 +52,7 @@ function DashboardAdminTopbar({
         </button>
 
         <Link className="flex items-center gap-3 lg:hidden" to="/">
-          <span className="grid h-10 w-10 place-items-center bg-[#181512] text-base font-bold text-white">
+          <span className="grid h-10 w-10 place-items-center bg-ink text-base font-bold text-white">
             A
           </span>
           <span className="hidden font-display text-2xl font-bold sm:inline">
@@ -62,36 +62,36 @@ function DashboardAdminTopbar({
 
         <div className="ml-auto flex items-center gap-2">
           <button
-            className="relative grid h-10 w-10 place-items-center border border-black/10 bg-white transition hover:border-[#181512]"
+            className="relative grid h-10 w-10 place-items-center border border-black/10 bg-white transition hover:border-ink"
             aria-label="Notifications"
             type="button"
           >
             <Bell className="h-5 w-5" />
-            <span className="absolute right-2 top-2 h-2 w-2 bg-[#c85f2f]" />
+            <span className="absolute right-2 top-2 h-2 w-2 bg-copper" />
           </button>
 
           {!isAdmin ? <CartButton /> : null}
 
           <div className="relative" ref={profileMenuRef}>
             <button
-              className="flex min-w-0 items-center gap-3 border border-black/10 bg-white px-3 py-2 text-left transition hover:border-[#181512]"
+              className="flex min-w-0 items-center gap-3 border border-black/10 bg-white px-3 py-2 text-left transition hover:border-ink"
               aria-expanded={isProfileOpen}
               aria-haspopup="menu"
               onClick={onToggleProfile}
               type="button"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#181512] text-white">
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-ink text-white">
                 <Brush className="h-4 w-4" />
               </span>
               <span className="hidden min-w-0 sm:block">
                 <span className="block truncate text-sm font-bold">
                   {displayName}
                 </span>
-                <span className="block truncate text-xs text-[#6b5f53]">
+                <span className="block truncate text-xs text-muted">
                   {displayEmail}
                 </span>
               </span>
-              <ChevronDown className="hidden h-4 w-4 text-[#6b5f53] sm:block" />
+              <ChevronDown className="hidden h-4 w-4 text-muted sm:block" />
             </button>
 
             {isProfileOpen ? (
@@ -101,13 +101,13 @@ function DashboardAdminTopbar({
               >
                 <div className="border-b border-black/10 px-3 py-3">
                   <p className="truncate text-sm font-bold">{displayName}</p>
-                  <p className="truncate text-xs text-[#6b5f53]">
+                  <p className="truncate text-xs text-muted">
                     {displayEmail}
                   </p>
                 </div>
 
                 <Link
-                  className="mt-2 flex items-center gap-3 px-3 py-2 text-sm font-semibold text-[#4f463d] transition hover:bg-[#f8f3ea] hover:text-[#181512]"
+                  className="mt-2 flex items-center gap-3 px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-surface-muted hover:text-ink"
                   onClick={() => setIsProfileOpen(false)}
                   role="menuitem"
                   to="/dashboard"
@@ -116,7 +116,7 @@ function DashboardAdminTopbar({
                   Dashboard
                 </Link>
                 <Link
-                  className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-[#4f463d] transition hover:bg-[#f8f3ea] hover:text-[#181512]"
+                  className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-surface-muted hover:text-ink"
                   onClick={() => setIsProfileOpen(false)}
                   role="menuitem"
                   to="/dashboard/profile"
@@ -126,7 +126,7 @@ function DashboardAdminTopbar({
                 </Link>
                 {!isAdmin && (
                   <Link
-                    className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-[#4f463d] transition hover:bg-[#f8f3ea] hover:text-[#181512]"
+                    className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-surface-muted hover:text-ink"
                     onClick={() => setIsProfileOpen(false)}
                     role="menuitem"
                     to="/dashboard/orders"
@@ -136,7 +136,7 @@ function DashboardAdminTopbar({
                   </Link>
                 )}
                 <button
-                  className="mt-2 flex w-full items-center gap-3 border-t border-black/10 px-3 py-3 text-left text-sm font-bold text-[#7a3f1d] transition hover:bg-[#f8f3ea] hover:text-[#181512]"
+                  className="mt-2 flex w-full items-center gap-3 border-t border-black/10 px-3 py-3 text-left text-sm font-bold text-clay-deep transition hover:bg-surface-muted hover:text-ink"
                   onClick={onLogout}
                   role="menuitem"
                   type="button"
@@ -149,7 +149,7 @@ function DashboardAdminTopbar({
           </div>
 
           <button
-            className="hidden min-h-10 items-center gap-2 border border-black/10 bg-white px-3 text-sm font-bold transition hover:border-[#181512] sm:inline-flex"
+            className="hidden min-h-10 items-center gap-2 border border-black/10 bg-white px-3 text-sm font-bold transition hover:border-ink sm:inline-flex"
             onClick={onLogout}
             type="button"
           >

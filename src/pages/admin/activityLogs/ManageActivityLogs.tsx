@@ -85,19 +85,19 @@ function ManageActivityLogs() {
         <section className="border border-black/10 bg-white">
           <div className="flex flex-col gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
                 <Database className="h-4 w-4" />
               </span>
               <div>
                 <h2 className="text-xl font-bold">Sitewide audit trail</h2>
-                <p className="mt-0.5 text-xs font-semibold text-[#6b5f53]">
+                <p className="mt-0.5 text-xs font-semibold text-muted">
                   {meta?.total ?? logs.length} events found.
                 </p>
               </div>
             </div>
 
             <button
-              className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:cursor-wait disabled:opacity-60"
               disabled={isFetching}
               onClick={() => void handleRefresh()}
               type="button"
@@ -148,12 +148,12 @@ function ManageActivityLogs() {
           />
 
           <div className="flex flex-col gap-2 border-t border-black/10 px-4 py-3 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs font-semibold text-[#6b5f53]">
+            <p className="text-xs font-semibold text-muted">
               Page {meta?.page ?? page} of {totalPages}
             </p>
             <div className="flex gap-2">
               <button
-                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={page <= 1}
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 type="button"
@@ -161,7 +161,7 @@ function ManageActivityLogs() {
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
-                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={page >= totalPages}
                 onClick={() => setPage((current) => current + 1)}
                 type="button"

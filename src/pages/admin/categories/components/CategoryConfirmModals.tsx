@@ -36,7 +36,7 @@ function CategoryConfirmModals({
     <>
       {showUpdateConfirm && categoryToEdit && (
         <div
-          className="fixed inset-0 z-[60] grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-[60] grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -44,20 +44,20 @@ function CategoryConfirmModals({
             className="w-full max-w-md border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
             role="dialog"
           >
-            <div className="flex items-center gap-2 text-[#7a3f1d]">
+            <div className="flex items-center gap-2 text-clay-deep">
               <AlertTriangle className="h-5 w-5" />
               <p className="text-sm font-bold">Confirm update</p>
             </div>
             <h2 className="mt-2 text-2xl font-bold">
               Update {categoryToEdit.name}?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-3 text-sm leading-6 text-muted">
               Are you sure you want to save changes to this category?
             </p>
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 disabled={isUpdating}
                 onClick={onCancelUpdate}
                 type="button"
@@ -65,7 +65,7 @@ function CategoryConfirmModals({
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isUpdating}
                 onClick={onConfirmUpdate}
                 type="button"
@@ -84,7 +84,7 @@ function CategoryConfirmModals({
 
       {categoryToToggleStatus && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -92,7 +92,7 @@ function CategoryConfirmModals({
             className="w-full max-w-md border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
             role="dialog"
           >
-            <div className="flex items-center gap-2 text-[#c85f2f]">
+            <div className="flex items-center gap-2 text-copper">
               <AlertTriangle className="h-5 w-5" />
               <p className="text-sm font-bold">Status change warning</p>
             </div>
@@ -102,9 +102,9 @@ function CategoryConfirmModals({
                 : 'Activate'}{' '}
               {categoryToToggleStatus.name}?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-3 text-sm leading-6 text-muted">
               Are you sure you want to mark this category as{' '}
-              <strong className="text-[#181512]">
+              <strong className="text-ink">
                 {isCategoryActive(categoryToToggleStatus)
                   ? 'Inactive'
                   : 'Active'}
@@ -117,7 +117,7 @@ function CategoryConfirmModals({
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 disabled={isUpdating}
                 onClick={onCancelStatus}
                 type="button"
@@ -125,7 +125,7 @@ function CategoryConfirmModals({
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isUpdating}
                 onClick={onConfirmStatus}
                 type="button"
@@ -144,7 +144,7 @@ function CategoryConfirmModals({
 
       {categoryToDelete && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -152,17 +152,17 @@ function CategoryConfirmModals({
             className="w-full max-w-md border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
             role="dialog"
           >
-            <p className="text-sm font-bold text-[#8f3f1d]">Delete category</p>
+            <p className="text-sm font-bold text-clay">Delete category</p>
             <h2 className="mt-2 text-2xl font-bold">
               Delete {categoryToDelete.name}?
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-3 text-sm leading-6 text-muted">
               This will remove the category from the marketplace database.
             </p>
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 disabled={isDeleting}
                 onClick={onCancelDelete}
                 type="button"
@@ -170,7 +170,7 @@ function CategoryConfirmModals({
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center gap-2 bg-[#8f3f1d] px-4 text-sm font-bold text-white transition hover:bg-[#181512] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 bg-clay px-4 text-sm font-bold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isDeleting}
                 onClick={onConfirmDelete}
                 type="button"

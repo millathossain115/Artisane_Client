@@ -134,7 +134,7 @@ function OrderDetailPanel(props: OrderDetailPanelProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/60 px-4 py-6"
+      className="fixed inset-0 z-50 grid place-items-center bg-ink/60 px-4 py-6"
       onClick={props.onClose}
       role="presentation"
     >

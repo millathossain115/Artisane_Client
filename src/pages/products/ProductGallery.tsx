@@ -33,7 +33,7 @@ function ProductGallery({
   return (
     <div>
       <div className="relative overflow-hidden border border-black/10 bg-white">
-        <div className="relative aspect-[4/3] bg-[#f8f3ea]">
+        <div className="relative aspect-[4/3] bg-surface-muted">
           {mainImage ? (
             <img
               alt={productName}
@@ -43,7 +43,7 @@ function ProductGallery({
               src={mainImage}
             />
           ) : (
-            <div className="grid h-full place-items-center text-[#7a3f1d]">
+            <div className="grid h-full place-items-center text-clay-deep">
               <ImageOff className="h-10 w-10" />
             </div>
           )}
@@ -52,10 +52,10 @@ function ProductGallery({
 
       <div className="mt-4 border border-black/10 bg-white p-3 sm:p-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay-deep">
             View images
           </p>
-          <p className="text-xs font-bold text-[#6b5f53]">
+          <p className="text-xs font-bold text-muted">
             {images.length > 0 ? `${activeIndex + 1}/${images.length}` : '0/0'}
           </p>
         </div>
@@ -69,8 +69,8 @@ function ProductGallery({
                 aria-label={`View ${productName} image ${index + 1}`}
                 className={`relative h-16 w-16 shrink-0 overflow-hidden border-2 bg-white transition sm:h-20 sm:w-20 ${
                   isViewing && fitMode === 'cover'
-                    ? 'border-[#181512]'
-                    : 'border-black/10 hover:border-[#7a3f1d]'
+                    ? 'border-ink'
+                    : 'border-black/10 hover:border-clay-deep'
                 }`}
                 key={`${image}-${index}`}
                 onClick={() => {
@@ -81,7 +81,7 @@ function ProductGallery({
               >
                 <img alt="" className="h-full w-full object-cover" src={image} />
                 {isViewing && fitMode === 'cover' ? (
-                  <span className="absolute inset-x-0 bottom-0 block bg-[#181512] py-0.5 text-center text-[8px] font-bold uppercase tracking-wider text-white">
+                  <span className="absolute inset-x-0 bottom-0 block bg-ink py-0.5 text-center text-[8px] font-bold uppercase tracking-wider text-white">
                     Fill View
                   </span>
                 ) : null}
@@ -92,10 +92,10 @@ function ProductGallery({
           {mainImage && (
             <button
               aria-label="View original ratio preview"
-              className={`relative h-16 w-16 shrink-0 overflow-hidden border-2 bg-[#f8f3ea] transition sm:h-20 sm:w-20 ${
+              className={`relative h-16 w-16 shrink-0 overflow-hidden border-2 bg-surface-muted transition sm:h-20 sm:w-20 ${
                 fitMode === 'contain'
-                  ? 'border-[#181512]'
-                  : 'border-black/10 hover:border-[#7a3f1d]'
+                  ? 'border-ink'
+                  : 'border-black/10 hover:border-clay-deep'
               }`}
               onClick={() => setFitMode('contain')}
               title="Preview full uncropped image ratio"
@@ -109,8 +109,8 @@ function ProductGallery({
               <span
                 className={`absolute inset-x-0 bottom-0 block text-center text-[8px] font-bold uppercase tracking-wider ${
                   fitMode === 'contain'
-                    ? 'bg-[#181512] text-white'
-                    : 'bg-[#7a3f1d] text-white'
+                    ? 'bg-ink text-white'
+                    : 'bg-clay-deep text-white'
                 }`}
               >
                 Original Ratio
@@ -121,7 +121,7 @@ function ProductGallery({
           {mainImage && (
             <button
               aria-label="Expand image fullscreen"
-              className="group relative h-16 w-16 shrink-0 overflow-hidden border-2 border-black/10 transition hover:border-[#8f3f1d] sm:h-20 sm:w-20"
+              className="group relative h-16 w-16 shrink-0 overflow-hidden border-2 border-black/10 transition hover:border-clay sm:h-20 sm:w-20"
               onClick={() => setIsLightboxOpen(true)}
               title="Expand image fullscreen"
               type="button"
@@ -144,7 +144,7 @@ function ProductGallery({
 
       {isLightboxOpen && mainImage && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/85 p-4 backdrop-blur-sm"
           role="presentation"
         >
           <div className="relative flex max-h-[90vh] max-w-[90vw] flex-col items-center">

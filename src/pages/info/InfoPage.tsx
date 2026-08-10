@@ -185,11 +185,11 @@ function InfoPage({ page }: InfoPageProps) {
   const content = infoPages[page]
 
   return (
-    <div className="min-h-screen bg-[#f6f0e5] text-[#181512]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden bg-[#181512] text-white">
+        <section className="relative overflow-hidden bg-ink text-white">
           <div className="absolute inset-0">
             <img
               alt="Artisane studio table with craft materials"
@@ -198,7 +198,7 @@ function InfoPage({ page }: InfoPageProps) {
             />
           </div>
           <div className="relative mx-auto min-h-[24rem] max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f1c9a6]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-peach">
               {content.eyebrow}
             </p>
             <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-none sm:text-6xl lg:text-7xl">
@@ -221,15 +221,15 @@ function InfoPage({ page }: InfoPageProps) {
                 >
                   <div className="flex items-start gap-4">
                     {SectionIcon ? (
-                      <div className="grid h-10 w-10 shrink-0 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+                      <div className="grid h-10 w-10 shrink-0 place-items-center bg-surface-muted text-clay-deep">
                         <SectionIcon className="h-5 w-5" />
                       </div>
                     ) : null}
                     <div>
-                      <h2 className="text-lg font-bold text-[#181512] sm:text-xl">
+                      <h2 className="text-lg font-bold text-ink sm:text-xl">
                         {section.heading}
                       </h2>
-                      <p className="mt-2 text-sm leading-6 text-[#6b5f53]">
+                      <p className="mt-2 text-sm leading-6 text-muted">
                         {section.body}
                       </p>
                     </div>
@@ -240,33 +240,33 @@ function InfoPage({ page }: InfoPageProps) {
           </div>
 
           <aside className="border border-black/10 bg-white p-5 lg:sticky lg:top-28 lg:self-start">
-            <div className="grid h-11 w-11 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+            <div className="grid h-11 w-11 place-items-center bg-surface-muted text-clay-deep">
               <PackageCheck className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-2xl font-bold">Need help?</h2>
-            <div className="mt-4 grid gap-3 text-sm text-[#6b5f53]">
+            <div className="mt-4 grid gap-3 text-sm text-muted">
               <a
-                className="flex items-center gap-2 font-bold transition hover:text-[#181512]"
+                className="flex items-center gap-2 font-bold transition hover:text-ink"
                 href="tel:+8801700000000"
               >
                 <Phone className="h-4 w-4" />
                 +880 1700 000 000
               </a>
               <a
-                className="flex items-center gap-2 font-bold transition hover:text-[#181512]"
+                className="flex items-center gap-2 font-bold transition hover:text-ink"
                 href="mailto:support@artisane.com"
               >
                 <Mail className="h-4 w-4" />
                 support@artisane.com
               </a>
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7a3f1d]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-clay-deep" />
                 18 Craft Lane, Dhaka, Bangladesh
               </p>
             </div>
 
             <Link
-              className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep"
               to="/products"
             >
               Browse products

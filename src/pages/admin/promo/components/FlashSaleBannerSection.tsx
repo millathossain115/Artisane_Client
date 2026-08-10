@@ -18,18 +18,18 @@ function FlashSaleBannerSection({
   setFormState,
 }: FlashSaleBannerSectionProps) {
   return (
-    <div className="border border-black/10 bg-[#f8f3ea]/40 p-5 sm:p-6">
+    <div className="border border-black/10 bg-surface-muted/40 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
         <div className="flex items-center gap-2.5">
-          <Flame className="h-5 w-5 text-[#8f3f1d]" />
-          <h3 className="text-base font-bold text-[#8f3f1d]">
+          <Flame className="h-5 w-5 text-clay" />
+          <h3 className="text-base font-bold text-clay">
             1. Flash Sale Banner Customization
           </h3>
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-[#181512]">
+        <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-ink">
           <input
             checked={formState.enableAutoDiscount}
-            className="h-4 w-4 accent-[#8f3f1d]"
+            className="h-4 w-4 accent-clay"
             onChange={(e) =>
               setFormState({
                 ...formState,
@@ -43,7 +43,7 @@ function FlashSaleBannerSection({
       </div>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Flash Banner Headline / Title *
           <input
             className={fieldClass}
@@ -57,7 +57,7 @@ function FlashSaleBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Flash Banner Sub-Headline / Description
           <input
             className={fieldClass}
@@ -73,7 +73,7 @@ function FlashSaleBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Auto Discount (% OFF)
           <input
             className={fieldClass}
@@ -91,7 +91,7 @@ function FlashSaleBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Flash Sale Countdown Ends At *
           <input
             className={fieldClass}
@@ -104,7 +104,7 @@ function FlashSaleBannerSection({
           />
         </label>
 
-        <label className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <label className="grid gap-1.5 text-xs font-bold text-ink">
           Button Label Text
           <input
             className={fieldClass}
@@ -120,7 +120,7 @@ function FlashSaleBannerSection({
           />
         </label>
 
-        <div className="grid gap-1.5 text-xs font-bold text-[#181512]">
+        <div className="grid gap-1.5 text-xs font-bold text-ink">
           <label>Button Target Destination</label>
           <select
             className={fieldClass}
@@ -167,12 +167,12 @@ function FlashSaleBannerSection({
       </div>
 
       <div className="mt-6 border border-dashed border-black/20 bg-white p-4">
-        <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8f3f1d]">
+        <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-clay">
           <Sparkles className="h-4 w-4" /> Live Preview: Flash Sale Banner
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/10 bg-[#181512] p-5 text-xs text-white shadow-md sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-black/10 bg-ink p-5 text-xs text-white shadow-md sm:p-6">
           <div className="flex items-center gap-3">
-            <span className="rounded bg-[#8f3f1d] px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded bg-clay px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
               Flash Sale ({formState.autoDiscountPercent}% OFF)
             </span>
             <div>
@@ -180,18 +180,18 @@ function FlashSaleBannerSection({
                 {formState.title || 'Flash Sale Title'}
               </h4>
               {formState.description && (
-                <p className="mt-0.5 text-xs text-[#f1c9a6]">
+                <p className="mt-0.5 text-xs text-peach">
                   {formState.description}
                 </p>
               )}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs font-bold text-[#f1c9a6]">
+            <div className="flex items-center gap-1.5 border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs font-bold text-peach">
               Timer ends: {formState.endsAt || 'Not set'}
             </div>
             {formState.buttonText && (
-              <span className="bg-[#8f3f1d] px-4 py-1.5 text-xs font-bold text-white">
+              <span className="bg-clay px-4 py-1.5 text-xs font-bold text-white">
                 {formState.buttonText} →
               </span>
             )}

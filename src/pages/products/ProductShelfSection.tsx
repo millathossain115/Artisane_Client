@@ -27,13 +27,13 @@ function ProductShelfSection({
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             {eyebrow}
           </p>
           <h2 className="mt-3 text-3xl font-bold">{heading}</h2>
         </div>
         <Link
-          className="inline-flex items-center justify-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+          className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
           to={actionTo}
         >
           {actionLabel}

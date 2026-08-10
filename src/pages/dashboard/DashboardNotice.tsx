@@ -21,8 +21,8 @@ function DashboardNotice({
     <div
       className={`mb-4 border px-4 py-3 text-sm font-semibold ${
         errorText
-          ? 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
-          : 'border-black/10 bg-white text-[#6b5f53]'
+          ? 'border-copper/30 bg-clay-soft text-clay'
+          : 'border-black/10 bg-white text-muted'
       }`}
     >
       <div className="flex items-start justify-between gap-3">

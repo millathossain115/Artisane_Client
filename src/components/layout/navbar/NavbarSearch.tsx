@@ -84,18 +84,18 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
       <form
         className={`flex items-center gap-2.5 border bg-white px-3.5 py-2 transition-all duration-200 ${
           isActive
-            ? 'border-[#181512] ring-2 ring-[#181512]/10 shadow-md'
+            ? 'border-ink ring-2 ring-ink/10 shadow-md'
             : 'border-black/15 hover:border-black/35'
         }`}
         onSubmit={handleSearchSubmit}
       >
         <Search
           className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
-            isActive ? 'text-[#7a3f1d]' : 'text-[#766a5e]'
+            isActive ? 'text-clay-deep' : 'text-muted'
           }`}
         />
         <input
-          className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-[#8a7d71]"
+          className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
           name="search"
           onBlur={() => setIsFocused(false)}
           onChange={(event) => handleSearchChange(event.target.value)}
@@ -110,7 +110,7 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
         {searchValue ? (
           <button
             aria-label="Clear search"
-            className="grid h-5 w-5 shrink-0 place-items-center text-[#8a7d71] transition hover:text-[#181512]"
+            className="grid h-5 w-5 shrink-0 place-items-center text-muted-light transition hover:text-ink"
             onClick={handleClearSearch}
             type="button"
           >
@@ -124,7 +124,7 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
           {isSearchingProducts ? (
             <div className="grid gap-3 p-3">
               {Array.from({ length: 3 }).map((_, index) => (
-                <div className="h-14 animate-pulse bg-[#f8f3ea]" key={index} />
+                <div className="h-14 animate-pulse bg-surface-muted" key={index} />
               ))}
             </div>
           ) : searchProducts.length ? (
@@ -134,12 +134,12 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
 
                 return (
                   <Link
-                    className="grid grid-cols-[52px_1fr_auto] items-center gap-3 px-3 py-2 transition hover:bg-[#f8f3ea]"
+                    className="grid grid-cols-[52px_1fr_auto] items-center gap-3 px-3 py-2 transition hover:bg-surface-muted"
                     key={product._id}
                     onClick={handleSearchProductClick}
                     to={getProductUrl(product)}
                   >
-                    <span className="grid h-12 w-12 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d]">
+                    <span className="grid h-12 w-12 place-items-center overflow-hidden bg-surface-muted text-clay-deep">
                       {imageUrl ? (
                         <img
                           alt={product.name}
@@ -154,18 +154,18 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
                       <span className="block truncate text-sm font-bold">
                         {product.name}
                       </span>
-                      <span className="mt-1 block truncate text-xs font-semibold text-[#6b5f53]">
+                      <span className="mt-1 block truncate text-xs font-semibold text-muted">
                         {getProductCategoryName(product)}
                       </span>
                     </span>
-                    <span className="text-xs font-bold text-[#7a3f1d]">
+                    <span className="text-xs font-bold text-clay-deep">
                       {formatPrice(product.price)}
                     </span>
                   </Link>
                 )
               })}
               <Link
-                className="mt-1 block border-t border-black/10 px-3 py-3 text-center text-xs font-bold text-[#7a3f1d] transition hover:bg-[#f8f3ea]"
+                className="mt-1 block border-t border-black/10 px-3 py-3 text-center text-xs font-bold text-clay-deep transition hover:bg-surface-muted"
                 onClick={handleSearchProductClick}
                 to={`/products?search=${encodeURIComponent(trimmedSearchValue)}`}
               >
@@ -173,7 +173,7 @@ function NavbarSearch({ className = '' }: NavbarSearchProps) {
               </Link>
             </div>
           ) : (
-            <div className="p-4 text-sm font-semibold text-[#6b5f53]">
+            <div className="p-4 text-sm font-semibold text-muted">
               No product found.
             </div>
           )}

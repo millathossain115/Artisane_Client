@@ -102,13 +102,13 @@ function Categories() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#f6f0e5] text-[#181512]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
 
       <main>
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="border-b border-black/10 pb-6">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
               Categories
             </p>
             <div className="mt-3 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -116,12 +116,12 @@ function Categories() {
                 <h1 className="text-4xl font-bold sm:text-5xl">
                   Shop by craft
                 </h1>
-                <p className="mt-3 text-sm font-semibold text-[#6b5f53]">
+                <p className="mt-3 text-sm font-semibold text-muted">
                   Choose a category to view every product in that collection.
                 </p>
               </div>
               <Link
-                className="inline-flex items-center justify-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+                className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
                 to="/products"
               >
                 Explore products
@@ -131,7 +131,7 @@ function Categories() {
           </div>
 
           {hasCategoriesError ? (
-            <div className="mt-6 border border-[#c85f2f]/30 bg-[#fff5ef] px-5 py-4 text-sm font-bold text-[#8f3f1d]">
+            <div className="mt-6 border border-copper/30 bg-clay-soft px-5 py-4 text-sm font-bold text-clay">
               Could not load categories.
             </div>
           ) : null}
@@ -149,11 +149,11 @@ function Categories() {
 
                   return (
                     <Link
-                      className="group overflow-hidden border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#181512] hover:shadow-[0_18px_34px_rgba(24,21,18,0.12)]"
+                      className="group overflow-hidden border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_18px_34px_rgba(24,21,18,0.12)]"
                       key={category._id}
                       to={getCategoryProductsUrl(category)}
                     >
-                      <div className="aspect-[4/3] overflow-hidden bg-[#e4d8c8]">
+                      <div className="aspect-[4/3] overflow-hidden bg-line-soft">
                         {imageUrl ? (
                           <img
                             alt={`${category.name} category`}
@@ -161,7 +161,7 @@ function Categories() {
                             src={imageUrl}
                           />
                         ) : (
-                          <div className="grid h-full place-items-center text-[#7a3f1d]">
+                          <div className="grid h-full place-items-center text-clay-deep">
                             <ImageOff className="h-7 w-7" />
                           </div>
                         )}
@@ -170,7 +170,7 @@ function Categories() {
                         <h2 className="line-clamp-2 text-base font-bold sm:text-xl">
                           {category.name}
                         </h2>
-                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-[#7a3f1d]">
+                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-clay-deep">
                           {category.productCount ?? 0}{' '}
                           {(category.productCount ?? 0) === 1
                             ? 'product'
@@ -186,7 +186,7 @@ function Categories() {
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
                 Popular collections
               </p>
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -194,7 +194,7 @@ function Categories() {
               </h2>
             </div>
             <Link
-              className="inline-flex items-center justify-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
               to="/products"
             >
               See more
@@ -212,7 +212,7 @@ function Categories() {
 
                   return (
                     <Link
-                      className="group relative min-h-72 overflow-hidden bg-[#181512] text-white"
+                      className="group relative min-h-72 overflow-hidden bg-ink text-white"
                       key={category._id}
                       to={getCategoryProductsUrl(category)}
                     >
@@ -225,7 +225,7 @@ function Categories() {
                       ) : null}
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.08),rgba(24,21,18,0.9))]" />
                       <div className="relative flex min-h-72 flex-col justify-end p-5">
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#f1c9a6]">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-peach">
                           {category.productCount ?? 0}{' '}
                           {(category.productCount ?? 0) === 1
                             ? 'product'
@@ -245,11 +245,11 @@ function Categories() {
           </div>
         </section>
 
-        <section className="bg-[#181512] px-4 py-12 text-white sm:px-6 lg:px-8">
+        <section className="bg-ink px-4 py-12 text-white sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#f1c9a6]">
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-peach">
                   Products
                 </p>
                 <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -261,7 +261,7 @@ function Categories() {
                   This selection reshuffles each time you visit.
                 </p>
                 <Link
-                  className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-bold text-[#181512] transition hover:bg-[#f1c9a6]"
+                  className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-peach"
                   to="/products"
                 >
                   View more products
@@ -299,7 +299,7 @@ function Categories() {
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
                 New stock
               </p>
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -307,7 +307,7 @@ function Categories() {
               </h2>
             </div>
             <Link
-              className="inline-flex items-center justify-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
               to="/products?sort=newest"
             >
               Explore more
@@ -333,11 +333,11 @@ function Categories() {
           </div>
         </section>
 
-        <section className="border-y border-black/10 bg-[#f8f3ea] px-4 py-12 sm:px-6 lg:px-8">
+        <section className="border-y border-black/10 bg-surface-muted px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
                   Shop by need
                 </p>
                 <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -345,7 +345,7 @@ function Categories() {
                 </h2>
               </div>
               <Link
-                className="inline-flex items-center justify-center gap-2 bg-[#181512] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+                className="inline-flex items-center justify-center gap-2 bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-clay-deep"
                 to="/products"
               >
                 Load more
@@ -356,18 +356,18 @@ function Categories() {
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {shoppingPaths.map((path) => (
                 <Link
-                  className="group border-y border-black/10 py-5 transition hover:border-[#181512]"
+                  className="group border-y border-black/10 py-5 transition hover:border-ink"
                   key={path.label}
                   to={path.to}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h3 className="text-2xl font-bold">{path.label}</h3>
-                      <p className="mt-2 text-sm leading-6 text-[#6b5f53]">
+                      <p className="mt-2 text-sm leading-6 text-muted">
                         {path.description}
                       </p>
                     </div>
-                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#7a3f1d] transition group-hover:translate-x-1" />
+                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-clay-deep transition group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}

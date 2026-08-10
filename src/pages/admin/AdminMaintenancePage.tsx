@@ -44,22 +44,22 @@ function AdminMaintenancePage({ feature }: AdminMaintenancePageProps) {
     >
       <section className="border border-black/10 bg-white">
         <div className="flex flex-col gap-5 p-8 sm:flex-row sm:items-center">
-          <span className="grid h-16 w-16 shrink-0 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+          <span className="grid h-16 w-16 shrink-0 place-items-center bg-surface-muted text-clay-deep">
             <Icon className="h-8 w-8" />
           </span>
 
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#7a3f1d]">
+            <p className="text-xs font-bold uppercase tracking-wider text-clay-deep">
               Under maintenance
             </p>
             <h2 className="mt-2 text-3xl font-bold">Feature unavailable</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b5f53]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
               This area is being prepared and will come soon.
             </p>
           </div>
 
-          <span className="ml-auto hidden items-center gap-2 border border-black/10 px-4 py-3 text-sm font-bold text-[#6b5f53] md:inline-flex">
-            <Clock3 className="h-4 w-4 text-[#7a3f1d]" />
+          <span className="ml-auto hidden items-center gap-2 border border-black/10 px-4 py-3 text-sm font-bold text-muted md:inline-flex">
+            <Clock3 className="h-4 w-4 text-clay-deep" />
             Not live yet
           </span>
         </div>

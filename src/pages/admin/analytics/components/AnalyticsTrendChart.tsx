@@ -10,7 +10,7 @@ function AnalyticsTrendChart({ rows }: AnalyticsTrendChartProps) {
 
   if (!rows.length) {
     return (
-      <p className="py-8 text-sm font-semibold text-[#6b5f53]">
+      <p className="py-8 text-sm font-semibold text-muted">
         No sales trend data found.
       </p>
     )

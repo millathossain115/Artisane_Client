@@ -55,7 +55,7 @@ function MyOrdersCardSection({
     : 0
 
   return (
-    <section className="border border-black/10 bg-white">
+    <section className="border border-black/10 bg-surface">
       <MyOrdersHeaderTabs
         onTabChange={onTabChange}
         orderCount={meta?.total ?? orders.length}
@@ -78,7 +78,7 @@ function MyOrdersCardSection({
         <EmptyState
           action={
             <Link
-              className="inline-flex items-center justify-center bg-[#181512] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="inline-flex items-center justify-center bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-clay-deep"
               to="/products"
             >
               Explore products
@@ -89,7 +89,7 @@ function MyOrdersCardSection({
           title="No orders found"
         />
       ) : (
-        <div className="grid gap-4 p-5">
+        <div className="grid gap-4 border-y border-black/10 bg-surface-muted/45 p-5">
           {visibleOrders.map((order) => (
             <MyOrderCard
               isReordering={reorderingOrderId === order._id}

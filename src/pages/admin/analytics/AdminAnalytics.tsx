@@ -72,13 +72,13 @@ function AdminAnalytics() {
         ) : null}
 
         {isFetching && !isLoading ? (
-          <p className="text-sm font-bold text-[#6b5f53]">
+          <p className="text-sm font-bold text-muted">
             Refreshing analytics...
           </p>
         ) : null}
 
         <button
-          className="inline-flex min-h-10 items-center justify-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+          className="inline-flex min-h-10 items-center justify-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink hover:bg-surface-muted"
           onClick={() => void refetch()}
           type="button"
         >

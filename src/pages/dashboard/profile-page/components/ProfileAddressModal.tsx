@@ -36,7 +36,7 @@ function ProfileAddressModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-lg border border-black/10 bg-white p-6 shadow-xl">
-        <h3 className="text-xl font-bold text-[#181512]">
+        <h3 className="text-xl font-bold text-ink">
           {editingAddress ? 'Edit address' : 'Add new address'}
         </h3>
         <form className="mt-4 grid gap-4" onSubmit={onSubmit}>
@@ -212,14 +212,14 @@ function ProfileAddressModal({
 
           <div className="mt-4 flex justify-end gap-3 border-t border-black/10 pt-4">
             <button
-              className="px-4 py-2 text-sm font-bold text-[#6b5f53] hover:text-[#181512]"
+              className="px-4 py-2 text-sm font-bold text-muted hover:text-ink"
               onClick={onClose}
               type="button"
             >
               Cancel
             </button>
             <button
-              className="bg-[#181512] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-ink px-5 py-2 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
               disabled={editingAddress ? !isFormChanged : false}
               type="submit"
             >

@@ -69,12 +69,12 @@ function DashboardSidebar({
 
     if (isCustomerLayout) {
       return isActive
-        ? `${baseClass} border border-black/10 bg-[#f8f3ea] font-bold text-[#181512] shadow-sm hover:bg-[#f8f3ea]`
-        : `${baseClass} border border-transparent text-[#4f463d] hover:border-black/10 hover:bg-[#f8f3ea] hover:text-[#181512]`
+        ? `${baseClass} border border-black/10 bg-surface-muted font-bold text-ink shadow-sm hover:bg-surface-muted`
+        : `${baseClass} border border-transparent text-ink-soft hover:border-black/10 hover:bg-surface-muted hover:text-ink`
     }
 
     return isActive
-      ? `${baseClass} bg-white text-[#181512] font-semibold hover:bg-white hover:text-[#181512]`
+      ? `${baseClass} bg-white text-ink font-semibold hover:bg-white hover:text-ink`
       : `${baseClass} text-white/70 hover:bg-white/10 hover:text-white`
   }
 
@@ -133,40 +133,40 @@ function DashboardSidebar({
     ? 'dashboard-sidebar-scroll flex-1 space-y-1 overflow-y-auto px-3 py-4'
     : 'dashboard-sidebar-scroll flex-1 space-y-1 overflow-y-auto px-4 py-5'
   const groupLabelClass = isCustomerLayout
-    ? 'px-4 pb-2 text-xs font-semibold tracking-wider uppercase text-[#7a3f1d]'
-    : 'px-4 pb-2 text-xs font-semibold tracking-wider uppercase text-[#f1c9a6]'
+    ? 'px-4 pb-2 text-xs font-semibold tracking-wider uppercase text-clay-deep'
+    : 'px-4 pb-2 text-xs font-semibold tracking-wider uppercase text-peach'
   const helperWrapClass = isCustomerLayout
     ? 'border-t border-black/10 p-3'
     : 'border-t border-white/10 p-4'
   const helperCardClass = isCustomerLayout
-    ? 'border border-black/10 bg-[#f8f3ea] p-4'
+    ? 'border border-black/10 bg-surface-muted p-4'
     : 'border border-white/10 bg-white/5 p-4'
   const helperTitleClass = isCustomerLayout
-    ? 'text-xs font-semibold tracking-wider uppercase text-[#7a3f1d]'
-    : 'text-xs font-semibold tracking-wider uppercase text-[#f1c9a6]'
+    ? 'text-xs font-semibold tracking-wider uppercase text-clay-deep'
+    : 'text-xs font-semibold tracking-wider uppercase text-peach'
   const helperTextClass = isCustomerLayout
-    ? 'mt-2 text-sm leading-6 text-[#6b5f53]'
+    ? 'mt-2 text-sm leading-6 text-muted'
     : 'mt-2 text-sm leading-6 text-white/70'
 
   return (
     <>
       {isCustomerLayout ? (
         <div className="flex min-h-16 items-center gap-3 border-b border-black/10 px-4 py-4">
-          <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#181512] text-white">
+          <span className="grid h-10 w-10 shrink-0 place-items-center bg-ink text-white">
             <UserRound className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#7a3f1d]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-clay-deep">
               {workspaceLabel}
             </p>
-            <p className="truncate text-sm font-bold text-[#181512]">
+            <p className="truncate text-sm font-bold text-ink">
               {displayName}
             </p>
           </div>
 
           {showCloseButton ? (
             <button
-              className="ml-auto grid h-10 w-10 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512]"
+              className="ml-auto grid h-10 w-10 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink"
               aria-label="Close dashboard menu"
               onClick={onClose}
               type="button"
@@ -177,7 +177,7 @@ function DashboardSidebar({
         </div>
       ) : (
         <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
-          <span className="grid h-11 w-11 place-items-center bg-white text-base font-bold text-[#181512]">
+          <span className="grid h-11 w-11 place-items-center bg-white text-base font-bold text-ink">
             A
           </span>
           <div className="min-w-0">
@@ -195,7 +195,7 @@ function DashboardSidebar({
 
           {showCloseButton && (
             <button
-              className="ml-auto grid h-10 w-10 place-items-center border border-white/10 text-white transition hover:bg-white hover:text-[#181512]"
+              className="ml-auto grid h-10 w-10 place-items-center border border-white/10 text-white transition hover:bg-white hover:text-ink"
               aria-label="Close dashboard menu"
               onClick={onClose}
               type="button"

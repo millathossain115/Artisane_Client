@@ -61,46 +61,46 @@ function UserReviewsPanel({
   updateDraft,
 }: UserReviewsPanelProps) {
   return (
-    <section className="border border-black/10 bg-white">
+    <section className="border border-black/10 bg-surface">
       <div className="border-b border-black/10 px-5">
         <nav className="flex gap-8" aria-label="Review tabs">
           <button
             className={`relative flex items-center gap-2 py-4 text-sm font-bold transition ${
               mode === 'to-review'
-                ? 'text-[#8f3f1d]'
-                : 'text-[#181512] hover:text-[#8f3f1d]'
+                ? 'text-clay'
+                : 'text-ink hover:text-clay'
             }`}
             onClick={() => setMode('to-review')}
             type="button"
           >
             <span>To Review</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#8f3f1d] px-1.5 text-xs font-bold text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1.5 text-xs font-bold text-white">
               {reviewableItems.length}
             </span>
             {mode === 'to-review' && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8f3f1d]" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-clay" />
             )}
           </button>
 
           <button
             className={`relative py-4 text-sm font-bold transition ${
               mode === 'history'
-                ? 'text-[#8f3f1d]'
-                : 'text-[#181512] hover:text-[#8f3f1d]'
+                ? 'text-clay'
+                : 'text-ink hover:text-clay'
             }`}
             onClick={() => setMode('history')}
             type="button"
           >
             <span>History</span>
             {mode === 'history' && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8f3f1d]" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-clay" />
             )}
           </button>
         </nav>
       </div>
 
       {mode === 'to-review' ? (
-        <div className="p-5">
+        <div className="border-y border-black/10 bg-surface-muted/45 p-5">
           {isReviewableLoading ? (
             <ReviewableSkeleton />
           ) : reviewableItems.length ? (
@@ -131,14 +131,14 @@ function UserReviewsPanel({
               })}
             </div>
           ) : (
-            <div className="border border-black/10 bg-[#f8f3ea] p-5">
+            <div className="border border-black/10 bg-surface-muted p-5">
               <div className="flex gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center bg-white text-[#7a3f1d]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center bg-white text-clay-deep">
                   <EyeOff className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-bold">Nothing ready yet</p>
-                  <p className="mt-1 text-sm text-[#6b5f53]">
+                  <p className="mt-1 text-sm text-muted">
                     Delivered and paid products will appear here after order
                     finish.
                   </p>
@@ -148,11 +148,11 @@ function UserReviewsPanel({
           )}
         </div>
       ) : (
-        <div className="p-5">
+        <div className="border-y border-black/10 bg-surface-muted/45 p-5">
           {isLoading ? (
             <ReviewHistorySkeleton />
           ) : isError ? (
-            <div className="border border-[#c85f2f]/30 bg-[#fff5ef] p-4 text-sm font-bold text-[#8f3f1d]">
+            <div className="border border-copper/30 bg-clay-soft p-4 text-sm font-bold text-clay">
               Failed to load your reviews.
             </div>
           ) : myReviews.length ? (
@@ -196,14 +196,14 @@ function UserReviewsPanel({
               })}
             </div>
           ) : (
-            <div className="border border-black/10 bg-[#f8f3ea] p-5">
+            <div className="border border-black/10 bg-surface-muted p-5">
               <div className="flex gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center bg-white text-[#7a3f1d]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center bg-white text-clay-deep">
                   <Star className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-bold">No reviews yet</p>
-                  <p className="mt-1 text-sm text-[#6b5f53]">
+                  <p className="mt-1 text-sm text-muted">
                     Your finished review history will appear here.
                   </p>
                 </div>

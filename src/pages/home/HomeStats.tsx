@@ -54,11 +54,11 @@ function HomeStats({
           >
             <div>
               <p className="text-3xl font-bold">{item.value}</p>
-              <p className="mt-1 text-sm font-semibold text-[#6b5f53]">
+              <p className="mt-1 text-sm font-semibold text-muted">
                 {item.label}
               </p>
             </div>
-            <span className="grid h-11 w-11 shrink-0 place-items-center bg-white text-[#7a3f1d]">
+            <span className="grid h-11 w-11 shrink-0 place-items-center bg-white text-clay-deep">
               <Icon className="h-5 w-5" />
             </span>
           </div>

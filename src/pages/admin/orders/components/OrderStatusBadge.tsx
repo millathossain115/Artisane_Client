@@ -10,12 +10,12 @@ function OrderStatusBadge({ kind, value }: OrderStatusBadgeProps) {
     value === 'cancelled' || value === 'failed' || value === 'refunded'
   const isComplete = value === 'delivered' || value === 'paid'
   const className = isProblem
-    ? 'bg-[#fff5ef] text-[#8f3f1d]'
+    ? 'bg-clay-soft text-clay'
     : isComplete
-      ? 'bg-[#effaf3] text-[#1f6b43]'
+      ? 'bg-success-soft text-success'
       : kind === 'order'
-        ? 'bg-[#f1dfc8] text-[#7a3f1d]'
-        : 'bg-[#f8f3ea] text-[#6b5f53]'
+        ? 'bg-clay-paper text-clay-deep'
+        : 'bg-surface-muted text-muted'
 
   return (
     <span

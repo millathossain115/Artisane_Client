@@ -3,7 +3,7 @@ function ProductDetailsSkeletonBlock({
 }: {
   className?: string
 }) {
-  return <div className={`animate-pulse bg-[#e9dfd2] ${className}`} />
+  return <div className={`animate-pulse bg-skeleton ${className}`} />
 }
 
 function ProductDetailsSkeleton() {
@@ -11,7 +11,7 @@ function ProductDetailsSkeleton() {
     <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       <div>
         <div className="relative overflow-hidden border border-black/10 bg-white">
-          <ProductDetailsSkeletonBlock className="aspect-[4/3] w-full bg-[#efe5d8]" />
+          <ProductDetailsSkeletonBlock className="aspect-[4/3] w-full bg-surface-pressed" />
         </div>
 
         <div className="mt-4 border border-black/10 bg-white p-3 sm:p-4">
@@ -23,7 +23,7 @@ function ProductDetailsSkeleton() {
           <div className="mt-3 flex items-center gap-2 overflow-hidden pb-1 sm:gap-3">
             {Array.from({ length: 5 }).map((_, index) => (
               <ProductDetailsSkeletonBlock
-                className="h-16 w-16 shrink-0 border-2 border-black/10 bg-[#efe5d8] sm:h-20 sm:w-20"
+                className="h-16 w-16 shrink-0 border-2 border-black/10 bg-surface-pressed sm:h-20 sm:w-20"
                 key={index}
               />
             ))}
@@ -35,7 +35,7 @@ function ProductDetailsSkeleton() {
         <div className="border border-black/10 bg-white p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <ProductDetailsSkeletonBlock className="h-3 w-36" />
-            <ProductDetailsSkeletonBlock className="h-10 w-10 shrink-0 bg-[#f8f3ea]" />
+            <ProductDetailsSkeletonBlock className="h-10 w-10 shrink-0 bg-surface-muted" />
           </div>
 
           <ProductDetailsSkeletonBlock className="mt-4 h-10 w-11/12 sm:h-12" />
@@ -43,8 +43,8 @@ function ProductDetailsSkeleton() {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <ProductDetailsSkeletonBlock className="h-9 w-28" />
-            <ProductDetailsSkeletonBlock className="h-7 w-24 bg-[#f8f3ea]" />
-            <ProductDetailsSkeletonBlock className="h-7 w-16 bg-[#f8f3ea]" />
+            <ProductDetailsSkeletonBlock className="h-7 w-24 bg-surface-muted" />
+            <ProductDetailsSkeletonBlock className="h-7 w-16 bg-surface-muted" />
           </div>
 
           <div className="mt-6 space-y-3">
@@ -69,8 +69,8 @@ function ProductDetailsSkeleton() {
           <ProductDetailsSkeletonBlock className="mt-2 h-11 w-40" />
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <ProductDetailsSkeletonBlock className="h-12 w-full bg-[#181512]/20" />
-            <ProductDetailsSkeletonBlock className="h-12 w-full bg-[#f8f3ea]" />
+            <ProductDetailsSkeletonBlock className="h-12 w-full bg-ink/20" />
+            <ProductDetailsSkeletonBlock className="h-12 w-full bg-surface-muted" />
           </div>
         </div>
       </aside>

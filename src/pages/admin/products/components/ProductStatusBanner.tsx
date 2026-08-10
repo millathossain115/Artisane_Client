@@ -18,7 +18,7 @@ function ProductStatusBanner({
   return (
     <div
       className={`border-b border-black/10 px-5 py-3 text-sm font-semibold ${
-        error ? 'bg-[#fff5ef] text-[#8f3f1d]' : 'bg-[#effaf3] text-[#1f6b43]'
+        error ? 'bg-clay-soft text-clay' : 'bg-success-soft text-success'
       }`}
     >
       <div className="flex items-center justify-between gap-3">

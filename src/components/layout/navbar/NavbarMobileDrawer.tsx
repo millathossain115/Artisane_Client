@@ -29,7 +29,7 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
     <div className="fixed inset-0 z-[120] lg:hidden" role="presentation">
       <button
         aria-label="Close menu"
-        className="absolute inset-0 bg-[#181512]/50"
+        className="absolute inset-0 bg-ink/50"
         onClick={onClose}
         type="button"
       />
@@ -37,18 +37,18 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
       <aside
         aria-label="Mobile menu"
         id="mobile-navigation"
-        className="relative flex h-full w-[min(22rem,calc(100vw-2.5rem))] flex-col bg-[#f8f3ea] shadow-[18px_0_44px_rgba(24,21,18,0.2)]"
+        className="relative flex h-full w-[min(22rem,calc(100vw-2.5rem))] flex-col bg-surface-muted shadow-[18px_0_44px_rgba(24,21,18,0.2)]"
       >
         <div className="flex items-center justify-between border-b border-black/10 px-4 py-4">
           <Link className="flex items-center gap-3" onClick={onClose} to="/">
-            <span className="grid h-10 w-10 place-items-center bg-[#181512] text-base font-bold text-white">
+            <span className="grid h-10 w-10 place-items-center bg-ink text-base font-bold text-white">
               A
             </span>
             <span className="font-display text-2xl font-bold">Artisane</span>
           </Link>
           <button
             aria-label="Close menu"
-            className="grid h-10 w-10 place-items-center border border-black/10 bg-white text-[#181512]"
+            className="grid h-10 w-10 place-items-center border border-black/10 bg-white text-ink"
             onClick={onClose}
             type="button"
           >
@@ -77,7 +77,7 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
           </nav>
 
           <section className="mt-6">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay-deep">
               Categories
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -87,7 +87,7 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
                   ))
                 : categories.map((category) => (
                     <Link
-                      className="flex min-h-16 items-center border border-black/10 bg-white px-3 text-sm font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                      className="flex min-h-16 items-center border border-black/10 bg-white px-3 text-sm font-bold transition hover:border-ink hover:bg-surface-muted"
                       key={category._id}
                       onClick={onClose}
                       to={getCategoryProductsUrl(category)}

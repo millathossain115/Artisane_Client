@@ -12,7 +12,7 @@ type PaymentResultProps = {
 
 const resultContent = {
   cancel: {
-    accentClass: 'bg-[#fff5ef] text-[#8f3f1d]',
+    accentClass: 'bg-clay-soft text-clay',
     description:
       'Payment was cancelled. Your order may still be pending, so check dashboard before trying again.',
     icon: XCircle,
@@ -20,7 +20,7 @@ const resultContent = {
     title: 'Payment cancelled',
   },
   fail: {
-    accentClass: 'bg-[#fff5ef] text-[#8f3f1d]',
+    accentClass: 'bg-clay-soft text-clay',
     description:
       'Payment failed or could not be verified. Check order status from dashboard.',
     icon: AlertCircle,
@@ -28,7 +28,7 @@ const resultContent = {
     title: 'Payment failed',
   },
   success: {
-    accentClass: 'bg-[#effaf3] text-[#1f6b43]',
+    accentClass: 'bg-success-soft text-success',
     description:
       'Payment completed successfully. You can now track order status from dashboard.',
     icon: CheckCircle2,
@@ -53,7 +53,7 @@ function PaymentResult({ status }: PaymentResultProps) {
   const Icon = content.icon
 
   return (
-    <div className="min-h-screen bg-[#f6f0e5] text-[#181512]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
 
       <main className="mx-auto grid min-h-[calc(100vh-180px)] max-w-3xl place-items-center px-4 py-12 sm:px-6 lg:px-8">
@@ -63,19 +63,19 @@ function PaymentResult({ status }: PaymentResultProps) {
           >
             <Icon className="h-8 w-8" />
           </span>
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             {content.label}
           </p>
           <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
             {content.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#6b5f53]">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted">
             {content.description}
           </p>
 
           {transactionId ? (
-            <div className="mx-auto mt-6 max-w-md border border-black/10 bg-[#f8f3ea] px-4 py-3 text-left">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7a3f1d]">
+            <div className="mx-auto mt-6 max-w-md border border-black/10 bg-surface-muted px-4 py-3 text-left">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-clay-deep">
                 Transaction ID
               </p>
               <p className="mt-1 break-all text-sm font-bold">
@@ -86,14 +86,14 @@ function PaymentResult({ status }: PaymentResultProps) {
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
-              className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep"
               to="/dashboard/orders"
             >
               <Package className="h-4 w-4" />
               View orders
             </Link>
             <Link
-              className="inline-flex min-h-11 items-center justify-center gap-2 border border-black/10 bg-white px-5 text-sm font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 border border-black/10 bg-white px-5 text-sm font-bold transition hover:border-ink hover:bg-surface-muted"
               to="/"
             >
               <Home className="h-4 w-4" />

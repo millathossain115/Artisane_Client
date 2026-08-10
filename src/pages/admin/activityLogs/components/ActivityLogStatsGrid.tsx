@@ -40,15 +40,15 @@ function ActivityLogStatsGrid({
         return (
           <div className="border border-black/10 bg-white p-5" key={kpi.label}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">
                 {kpi.label}
               </p>
-              <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
                 <Icon className="h-5 w-5" />
               </span>
             </div>
             {isStatsLoading ? (
-              <div className="mt-4 h-8 w-20 animate-pulse bg-[#f1dfc8]" />
+              <div className="mt-4 h-8 w-20 animate-pulse bg-clay-paper" />
             ) : (
               <p className="mt-4 truncate text-3xl font-bold" title={String(kpi.value)}>
                 {kpi.value}

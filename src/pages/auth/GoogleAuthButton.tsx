@@ -134,7 +134,7 @@ function GoogleAuthButton({ disabled, onCredential }: GoogleAuthButtonProps) {
 
   if (loadError) {
     return (
-      <p className="border border-[#c85f2f]/25 bg-[#fff5ef] px-4 py-3 text-sm font-semibold text-[#8f3f1d]">
+      <p className="border border-copper/25 bg-clay-soft px-4 py-3 text-sm font-semibold text-clay">
         {loadError}
       </p>
     )

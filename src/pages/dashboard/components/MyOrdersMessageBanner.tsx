@@ -15,8 +15,8 @@ function MyOrdersMessageBanner({
     <div
       className={`mb-5 flex items-start justify-between gap-3 border px-4 py-3 text-sm font-bold ${
         message.type === 'error'
-          ? 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
-          : 'border-[#1f7a4d]/20 bg-[#effaf3] text-[#1f6b43]'
+          ? 'border-copper/30 bg-clay-soft text-clay'
+          : 'border-success-strong/20 bg-success-soft text-success'
       }`}
     >
       <span className="flex items-center gap-2">

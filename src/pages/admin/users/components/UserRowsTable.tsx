@@ -59,7 +59,7 @@ function UserRowsTable({
                 key={user._id}
               >
                 <div className="flex items-start gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden bg-[#f8f3ea] text-sm font-bold text-[#7a3f1d]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden bg-surface-muted text-sm font-bold text-clay-deep">
                     {user.avatar ? (
                       <img
                         alt=""
@@ -72,7 +72,7 @@ function UserRowsTable({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{user.name}</p>
-                    <p className="mt-1 flex min-w-0 items-center gap-1 text-xs font-semibold text-[#6b5f53]">
+                    <p className="mt-1 flex min-w-0 items-center gap-1 text-xs font-semibold text-muted">
                       <Mail className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{user.email}</span>
                     </p>
@@ -80,8 +80,8 @@ function UserRowsTable({
                       <span
                         className={`inline-flex min-h-7 items-center px-2 text-xs font-bold ${
                           isAdmin
-                            ? 'bg-[#181512] text-white'
-                            : 'bg-[#f8f3ea] text-[#7a3f1d]'
+                            ? 'bg-ink text-white'
+                            : 'bg-surface-muted text-clay-deep'
                         }`}
                       >
                         {formatRole(user.role)}
@@ -89,8 +89,8 @@ function UserRowsTable({
                       <span
                         className={`inline-flex min-h-7 items-center px-2 text-xs font-bold ${
                           isBlocked
-                            ? 'bg-[#fff5ef] text-[#8f3f1d]'
-                            : 'bg-[#effaf3] text-[#1f6b43]'
+                            ? 'bg-clay-soft text-clay'
+                            : 'bg-success-soft text-success'
                         }`}
                       >
                         {formatStatus(user.status)}
@@ -99,10 +99,10 @@ function UserRowsTable({
                   </div>
                 </div>
 
-                <div className="mt-3 grid gap-1 border-t border-black/10 pt-3 text-xs font-semibold text-[#6b5f53]">
+                <div className="mt-3 grid gap-1 border-t border-black/10 pt-3 text-xs font-semibold text-muted">
                   <p>{user.phone || 'No phone'}</p>
                   <p className="flex min-w-0 items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7a3f1d]" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-clay-deep" />
                     <span className="truncate">{user.city || 'No city'}</span>
                   </p>
                   <p className="line-clamp-2">{user.address || 'No address'}</p>
@@ -112,7 +112,7 @@ function UserRowsTable({
                 <div className="mt-3 flex justify-end gap-2">
                   <button
                     aria-label={`Edit ${user.name}`}
-                    className="grid h-9 w-9 place-items-center border border-black/10 text-[#181512] transition hover:border-[#181512] hover:bg-white"
+                    className="grid h-9 w-9 place-items-center border border-black/10 text-ink transition hover:border-ink hover:bg-white"
                     onClick={() => onEdit(user)}
                     type="button"
                   >
@@ -124,8 +124,8 @@ function UserRowsTable({
                     }
                     className={`grid h-9 w-9 place-items-center border transition ${
                       isBlocked
-                        ? 'border-[#1f6b43]/20 text-[#1f6b43] hover:bg-[#effaf3]'
-                        : 'border-[#c85f2f]/25 text-[#8f3f1d] hover:bg-[#fff5ef]'
+                        ? 'border-success/20 text-success hover:bg-success-soft'
+                        : 'border-copper/25 text-clay hover:bg-clay-soft'
                     }`}
                     onClick={() => onToggleStatus(user)}
                     type="button"
@@ -138,7 +138,7 @@ function UserRowsTable({
                   </button>
                   <button
                     aria-label={`Delete ${user.name}`}
-                    className="grid h-9 w-9 place-items-center border border-[#c85f2f]/25 text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef]"
+                    className="grid h-9 w-9 place-items-center border border-copper/25 text-clay transition hover:border-clay hover:bg-clay-soft"
                     onClick={() => onDelete(user)}
                     type="button"
                   >
@@ -149,7 +149,7 @@ function UserRowsTable({
             )
           })
         ) : (
-          <p className="border border-black/10 bg-[#f8f3ea] p-5 text-center text-sm font-semibold text-[#6b5f53]">
+          <p className="border border-black/10 bg-surface-muted p-5 text-center text-sm font-semibold text-muted">
             No users found.
           </p>
         )}
@@ -157,7 +157,7 @@ function UserRowsTable({
 
       <div className="hidden overflow-hidden lg:block">
         <table className="w-full table-fixed border-collapse text-left text-sm">
-          <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+          <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>
               <th className="w-[34%] px-3 py-3 2xl:px-5">User</th>
               <th className="w-[18%] px-3 py-3 2xl:px-5">Access</th>
@@ -184,7 +184,7 @@ function UserRowsTable({
             ) : (
               <tr className="border-t border-black/10">
                 <td
-                  className="px-5 py-6 text-center font-semibold text-[#6b5f53]"
+                  className="px-5 py-6 text-center font-semibold text-muted"
                   colSpan={5}
                 >
                   No users found.
@@ -196,14 +196,14 @@ function UserRowsTable({
       </div>
 
       <div className="flex flex-col gap-3 border-t border-black/10 px-5 py-4 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm font-semibold text-[#6b5f53]">
+        <p className="text-sm font-semibold text-muted">
           Showing {resultStart}-{resultEnd} of {totalUsers} users.
         </p>
 
         <div className="flex items-center gap-2">
           <button
             aria-label="Previous page"
-            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={safeCurrentPage === 1}
             onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
             type="button"
@@ -215,7 +215,7 @@ function UserRowsTable({
           </span>
           <button
             aria-label="Next page"
-            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={safeCurrentPage === totalPages}
             onClick={() =>
               setCurrentPage((page) => Math.min(totalPages, page + 1))

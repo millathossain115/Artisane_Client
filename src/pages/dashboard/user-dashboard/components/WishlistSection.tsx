@@ -62,17 +62,17 @@ function WishlistCardSkeleton() {
           key={index}
         >
           <div className="flex gap-3">
-            <div className="h-4 w-4 bg-[#e9dfd2]" />
-            <div className="h-20 w-20 shrink-0 bg-[#f8f3ea]" />
+            <div className="h-4 w-4 bg-skeleton" />
+            <div className="h-20 w-20 shrink-0 bg-surface-muted" />
             <div className="min-w-0 flex-1">
-              <div className="h-4 w-full bg-[#e9dfd2]" />
-              <div className="mt-2 h-3 w-2/3 bg-[#e9dfd2]" />
-              <div className="mt-3 h-6 w-24 bg-[#effaf3]" />
+              <div className="h-4 w-full bg-skeleton" />
+              <div className="mt-2 h-3 w-2/3 bg-skeleton" />
+              <div className="mt-3 h-6 w-24 bg-success-soft" />
             </div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
-            <div className="h-8 bg-[#e9dfd2]" />
-            <div className="h-8 bg-[#e9dfd2]" />
+            <div className="h-8 bg-skeleton" />
+            <div className="h-8 bg-skeleton" />
           </div>
         </article>
       ))}
@@ -108,12 +108,12 @@ function WishlistSection({
     <section className="border border-black/10 bg-white">
       <div className="flex flex-col gap-4 border-b border-black/10 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+          <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
             <Heart className="h-5 w-5" />
           </span>
           <div>
             <h2 className="text-2xl font-bold">Saved products</h2>
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               {meta?.total ?? wishlistItems.length} products found
               {selectedWishlistCount
                 ? `, ${selectedWishlistCount} selected.`
@@ -123,7 +123,7 @@ function WishlistSection({
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
           <button
-            className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!selectedWishlistCount}
             onClick={onAddSelectedToCart}
             type="button"
@@ -132,7 +132,7 @@ function WishlistSection({
             Add selected
           </button>
           <button
-            className="inline-flex min-h-10 items-center justify-center gap-2 border border-[#c85f2f]/25 px-4 text-sm font-bold text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center gap-2 border border-copper/25 px-4 text-sm font-bold text-clay transition hover:border-clay hover:bg-clay-soft disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!wishlistItems.length || isClearing}
             onClick={onClearWishlist}
             type="button"
@@ -144,13 +144,13 @@ function WishlistSection({
       </div>
 
       {isError ? (
-        <div className="border-b border-[#c85f2f]/30 bg-[#fff5ef] px-5 py-3 text-sm font-bold text-[#8f3f1d]">
+        <div className="border-b border-copper/30 bg-clay-soft px-5 py-3 text-sm font-bold text-clay">
           Failed to load wishlist.
         </div>
       ) : null}
 
       {!isLoading && !wishlistItems.length ? (
-        <div className="border-t border-black/10 px-5 py-10 text-center font-semibold text-[#6b5f53] md:hidden">
+        <div className="border-t border-black/10 px-5 py-10 text-center font-semibold text-muted md:hidden">
           No wishlist items yet.
         </div>
       ) : null}
@@ -183,13 +183,13 @@ function WishlistSection({
                       product?.name ?? 'wishlist product'
                     } for cart`}
                     checked={rowSelected && isVisible}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#181512] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mt-1 h-4 w-4 shrink-0 accent-ink disabled:cursor-not-allowed disabled:opacity-40"
                     disabled={!canAddToCart || !isVisible}
                     onChange={() => onToggleWishlistSelection(item._id)}
                     type="checkbox"
                   />
                   <Link
-                    className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d]"
+                    className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden bg-surface-muted text-clay-deep"
                     to={product ? getProductUrl(product) : '#'}
                   >
                     {imageUrl ? (
@@ -205,7 +205,7 @@ function WishlistSection({
                   <div className="min-w-0 flex-1">
                     {product ? (
                       <Link
-                        className="line-clamp-2 font-bold leading-5 transition hover:text-[#7a3f1d]"
+                        className="line-clamp-2 font-bold leading-5 transition hover:text-clay-deep"
                         title={product.name}
                         to={getProductUrl(product)}
                       >
@@ -214,10 +214,10 @@ function WishlistSection({
                     ) : (
                       <p className="font-bold">Product unavailable</p>
                     )}
-                    <p className="mt-1 truncate text-sm text-[#6b5f53]">
+                    <p className="mt-1 truncate text-sm text-muted">
                       {product?.brand ?? 'Artisane Studio'}
                     </p>
-                    <span className="mt-2 inline-flex border border-[#7a3f1d]/15 bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                    <span className="mt-2 inline-flex border border-clay-deep/15 bg-surface-muted px-2 py-1 text-xs font-bold text-clay-deep">
                       {product?.stock ?? 0}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ function WishlistSection({
 
                 <div className="mt-4 grid grid-cols-2 items-center gap-3 border-t border-black/10 pt-4">
                   <div>
-                    <p className="text-xs font-bold uppercase text-[#6b5f53]">
+                    <p className="text-xs font-bold uppercase text-muted">
                       Price
                     </p>
                     <p className="mt-1 font-bold">
@@ -233,13 +233,13 @@ function WishlistSection({
                     </p>
                   </div>
                   <div className="justify-self-end">
-                    <p className="mb-1 text-right text-xs font-bold uppercase text-[#6b5f53]">
+                    <p className="mb-1 text-right text-xs font-bold uppercase text-muted">
                       Qty
                     </p>
                     <div className="inline-grid grid-cols-[32px_40px_32px] overflow-hidden border border-black/10 bg-white">
                       <button
                         aria-label={`Decrease ${product?.name ?? 'product'} quantity`}
-                        className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                         disabled={!canAddToCart || quantity <= 1}
                         onClick={() =>
                           onUpdateWishlistQuantity(
@@ -257,7 +257,7 @@ function WishlistSection({
                       </span>
                       <button
                         aria-label={`Increase ${product?.name ?? 'product'} quantity`}
-                        className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                         disabled={
                           !canAddToCart || quantity >= (product?.stock ?? 0)
                         }
@@ -307,13 +307,13 @@ function WishlistSection({
 
       <div className="hidden overflow-hidden md:block">
         <table className="w-full table-fixed border-collapse text-left text-sm">
-          <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+          <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>
               <th className="w-12 px-3 py-3 lg:px-4">
                 <input
                   aria-label="Select all cart-ready wishlist products"
                   checked={areAllWishlistItemsSelected}
-                  className="h-4 w-4 accent-[#181512]"
+                  className="h-4 w-4 accent-ink"
                   disabled={!selectableWishlistIds.length}
                   onChange={onToggleAllWishlistItems}
                   type="checkbox"
@@ -350,7 +350,7 @@ function WishlistSection({
 
                 return (
                   <tr
-                    className="border-t border-black/10 transition hover:bg-[#f8f3ea]"
+                    className="border-t border-black/10 transition hover:bg-surface-muted"
                     key={item._id}
                   >
                     <td className="px-3 py-4 lg:px-4">
@@ -359,7 +359,7 @@ function WishlistSection({
                           product?.name ?? 'wishlist product'
                         } for cart`}
                         checked={rowSelected && isVisible}
-                        className="h-4 w-4 accent-[#181512] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="h-4 w-4 accent-ink disabled:cursor-not-allowed disabled:opacity-40"
                         disabled={!canAddToCart || !isVisible}
                         onChange={() => onToggleWishlistSelection(item._id)}
                         type="checkbox"
@@ -368,7 +368,7 @@ function WishlistSection({
                     <td className="min-w-0 px-3 py-4 lg:px-4">
                       <div className="flex min-w-0 items-center gap-3">
                         <Link
-                          className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d]"
+                          className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden bg-surface-muted text-clay-deep"
                           to={product ? getProductUrl(product) : '#'}
                         >
                           {imageUrl ? (
@@ -384,7 +384,7 @@ function WishlistSection({
                         <div className="min-w-0 flex-1">
                           {product ? (
                             <Link
-                              className="block min-w-0 truncate font-bold transition hover:text-[#7a3f1d]"
+                              className="block min-w-0 truncate font-bold transition hover:text-clay-deep"
                               title={product.name}
                               to={getProductUrl(product)}
                             >
@@ -393,14 +393,14 @@ function WishlistSection({
                           ) : (
                             <p className="font-bold">Product unavailable</p>
                           )}
-                          <p className="mt-1 truncate text-[#6b5f53]">
+                          <p className="mt-1 truncate text-muted">
                             {product?.brand ?? 'Artisane Studio'}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-4 lg:px-4">
-                      <span className="inline-flex min-w-8 justify-center border border-[#7a3f1d]/15 bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                      <span className="inline-flex min-w-8 justify-center border border-clay-deep/15 bg-surface-muted px-2 py-1 text-xs font-bold text-clay-deep">
                         {product?.stock ?? 0}
                       </span>
                     </td>
@@ -408,7 +408,7 @@ function WishlistSection({
                       <div className="mx-auto inline-grid grid-cols-[32px_40px_32px] overflow-hidden border border-black/10 bg-white">
                         <button
                           aria-label={`Decrease ${product?.name ?? 'product'} quantity`}
-                          className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                          className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                           disabled={!canAddToCart || quantity <= 1}
                           onClick={() =>
                             onUpdateWishlistQuantity(
@@ -426,7 +426,7 @@ function WishlistSection({
                         </span>
                         <button
                           aria-label={`Increase ${product?.name ?? 'product'} quantity`}
-                          className="grid h-8 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                          className="grid h-8 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                           disabled={
                             !canAddToCart || quantity >= (product?.stock ?? 0)
                           }
@@ -477,7 +477,7 @@ function WishlistSection({
             ) : (
               <tr className="border-t border-black/10">
                 <td
-                  className="px-5 py-10 text-center font-semibold text-[#6b5f53]"
+                  className="px-5 py-10 text-center font-semibold text-muted"
                   colSpan={7}
                 >
                   No wishlist items yet.
@@ -489,13 +489,13 @@ function WishlistSection({
       </div>
 
       <div className="flex flex-col gap-3 border-t border-black/10 px-5 py-4 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm font-semibold text-[#6b5f53]">
+        <p className="text-sm font-semibold text-muted">
           Page {meta?.page ?? page} of {meta?.totalPage ?? 1}
         </p>
         <div className="flex gap-2">
           <button
             aria-label="Previous wishlist page"
-            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={page <= 1}
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             type="button"
@@ -504,7 +504,7 @@ function WishlistSection({
           </button>
           <button
             aria-label="Next wishlist page"
-            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
             disabled={page >= (meta?.totalPage ?? 1)}
             onClick={() => setPage((current) => current + 1)}
             type="button"

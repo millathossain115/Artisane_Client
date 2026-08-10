@@ -56,7 +56,7 @@ function ProductRowsTable({
                 <div className="flex items-start gap-3">
                   <Link
                     aria-label={`View ${product.name}`}
-                    className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden border border-black/10 bg-[#f8f3ea] text-[#6b5f53]"
+                    className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden border border-black/10 bg-surface-muted text-muted"
                     to={productUrl}
                   >
                     {imageUrl ? (
@@ -72,19 +72,19 @@ function ProductRowsTable({
 
                   <div className="min-w-0 flex-1">
                     <Link
-                      className="line-clamp-2 font-bold text-[#181512] hover:text-[#7a3f1d] hover:underline"
+                      className="line-clamp-2 font-bold text-ink hover:text-clay-deep hover:underline"
                       to={productUrl}
                     >
                       {product.name}
                     </Link>
-                    <p className="mt-1 truncate text-xs font-semibold text-[#6b5f53]">
+                    <p className="mt-1 truncate text-xs font-semibold text-muted">
                       {product.brand || 'Artisane'}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      <span className="bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                      <span className="bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
                         {getCategoryName(product.category)}
                       </span>
-                      <span className="bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#181512]">
+                      <span className="bg-surface-muted px-2 py-1 text-xs font-bold text-ink">
                         {formatCurrency(product.price)}
                       </span>
                     </div>
@@ -93,13 +93,13 @@ function ProductRowsTable({
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-3">
                   {product.stock > 0 ? (
-                    <span className="inline-flex items-center gap-1.5 bg-[#effaf3] px-2 py-1 text-xs font-bold text-[#1f6b43]">
-                      <span className="h-1.5 w-1.5 bg-[#1f6b43]" />
+                    <span className="inline-flex items-center gap-1.5 bg-success-soft px-2 py-1 text-xs font-bold text-success">
+                      <span className="h-1.5 w-1.5 bg-success" />
                       {product.stock} in stock
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 bg-[#fff5ef] px-2 py-1 text-xs font-bold text-[#8f3f1d]">
-                      <span className="h-1.5 w-1.5 bg-[#8f3f1d]" />
+                    <span className="inline-flex items-center gap-1.5 bg-clay-soft px-2 py-1 text-xs font-bold text-clay">
+                      <span className="h-1.5 w-1.5 bg-clay" />
                       Out of stock
                     </span>
                   )}
@@ -107,7 +107,7 @@ function ProductRowsTable({
                   <div className="flex gap-2">
                     <button
                       aria-label={`Edit ${product.name}`}
-                      className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-[#181512] transition hover:border-[#181512]"
+                      className="grid h-9 w-9 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink"
                       onClick={() => onEdit(product)}
                       type="button"
                     >
@@ -115,7 +115,7 @@ function ProductRowsTable({
                     </button>
                     <button
                       aria-label={`Delete ${product.name}`}
-                      className="grid h-9 w-9 place-items-center border border-[#c85f2f]/25 bg-white text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef]"
+                      className="grid h-9 w-9 place-items-center border border-copper/25 bg-white text-clay transition hover:border-clay hover:bg-clay-soft"
                       onClick={() => onDelete(product)}
                       type="button"
                     >
@@ -127,7 +127,7 @@ function ProductRowsTable({
             )
           })
         ) : (
-          <p className="border border-black/10 bg-[#f8f3ea] p-5 text-center text-sm font-semibold text-[#6b5f53]">
+          <p className="border border-black/10 bg-surface-muted p-5 text-center text-sm font-semibold text-muted">
             No products match your current search or category filter.
           </p>
         )}
@@ -135,7 +135,7 @@ function ProductRowsTable({
 
       <div className="hidden overflow-hidden lg:block">
         <table className="w-full table-fixed border-collapse text-left text-sm">
-          <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+          <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>
               <th className="w-[40%] px-3 py-3 2xl:px-5">Product</th>
               <th className="w-[12%] px-3 py-3 2xl:px-5">Brand</th>
@@ -153,14 +153,14 @@ function ProductRowsTable({
 
                 return (
                   <tr
-                    className="border-t border-black/10 transition hover:bg-[#f8f3ea]"
+                    className="border-t border-black/10 transition hover:bg-surface-muted"
                     key={product._id}
                   >
                     <td className="min-w-0 px-3 py-4 2xl:px-5">
                       <div className="flex min-w-0 items-center gap-3">
                         <Link
                           aria-label={`View ${product.name}`}
-                          className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden border border-black/10 bg-[#f8f3ea] text-[#6b5f53] transition hover:border-[#181512]"
+                          className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden border border-black/10 bg-surface-muted text-muted transition hover:border-ink"
                           to={productUrl}
                         >
                           {imageUrl ? (
@@ -175,46 +175,46 @@ function ProductRowsTable({
                         </Link>
                         <div className="min-w-0 flex-1">
                           <Link
-                            className="block truncate font-bold text-[#181512] hover:text-[#7a3f1d] hover:underline"
+                            className="block truncate font-bold text-ink hover:text-clay-deep hover:underline"
                             title={product.name}
                             to={productUrl}
                           >
                             {product.name}
                           </Link>
-                          <span className="mt-1 inline-flex max-w-full truncate bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                          <span className="mt-1 inline-flex max-w-full truncate bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
                             {getCategoryName(product.category)}
                           </span>
                         </div>
                       </div>
                     </td>
                     <td
-                      className="truncate px-3 py-4 text-xs font-semibold text-[#6b5f53] 2xl:px-5"
+                      className="truncate px-3 py-4 text-xs font-semibold text-muted 2xl:px-5"
                       title={product.brand || 'Artisane'}
                     >
                       {product.brand || 'Artisane'}
                     </td>
-                    <td className="truncate px-3 py-4 font-bold text-[#181512] 2xl:px-5">
+                    <td className="truncate px-3 py-4 font-bold text-ink 2xl:px-5">
                       {formatCurrency(product.price)}
                     </td>
                     <td className="px-3 py-4 2xl:px-5">
                       {product.stock > 0 ? (
-                        <span className="inline-flex min-w-8 justify-center border border-[#7a3f1d]/15 bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                        <span className="inline-flex min-w-8 justify-center border border-clay-deep/15 bg-surface-muted px-2 py-1 text-xs font-bold text-clay-deep">
                           {product.stock}
                         </span>
                       ) : (
-                        <span className="inline-flex min-w-8 justify-center border border-[#8f3f1d]/20 bg-[#fff5ef] px-2 py-1 text-xs font-bold text-[#8f3f1d]">
+                        <span className="inline-flex min-w-8 justify-center border border-clay/20 bg-clay-soft px-2 py-1 text-xs font-bold text-clay">
                           0
                         </span>
                       )}
                     </td>
-                    <td className="truncate px-3 py-4 text-[#6b5f53] 2xl:px-5">
+                    <td className="truncate px-3 py-4 text-muted 2xl:px-5">
                       {formatDate(product.createdAt)}
                     </td>
                     <td className="px-3 py-4 text-center 2xl:px-5">
                       <div className="flex items-center justify-center gap-2">
                         <button
                           aria-label={`Edit ${product.name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center border border-black/10 bg-white text-xs font-bold text-[#181512] transition hover:border-[#181512] 2xl:w-auto 2xl:px-3"
+                          className="inline-flex h-9 w-9 items-center justify-center border border-black/10 bg-white text-xs font-bold text-ink transition hover:border-ink 2xl:w-auto 2xl:px-3"
                           onClick={() => onEdit(product)}
                           type="button"
                         >
@@ -223,7 +223,7 @@ function ProductRowsTable({
                         </button>
                         <button
                           aria-label={`Delete ${product.name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center border border-[#c85f2f]/25 bg-white text-xs font-bold text-[#8f3f1d] transition hover:border-[#8f3f1d] hover:bg-[#fff5ef] 2xl:w-auto 2xl:px-3"
+                          className="inline-flex h-9 w-9 items-center justify-center border border-copper/25 bg-white text-xs font-bold text-clay transition hover:border-clay hover:bg-clay-soft 2xl:w-auto 2xl:px-3"
                           onClick={() => onDelete(product)}
                           type="button"
                         >
@@ -238,7 +238,7 @@ function ProductRowsTable({
             ) : (
               <tr>
                 <td
-                  className="px-5 py-12 text-center text-sm font-semibold text-[#6b5f53]"
+                  className="px-5 py-12 text-center text-sm font-semibold text-muted"
                   colSpan={6}
                 >
                   No products match your current search or category filter.
@@ -251,19 +251,19 @@ function ProductRowsTable({
 
       {totalProducts > 0 && (
         <div className="flex flex-col gap-2 border-t border-black/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs font-semibold text-[#6b5f53]">
+          <p className="text-xs font-semibold text-muted">
             Showing{' '}
-            <strong className="font-bold text-[#181512]">{resultStart}</strong>{' '}
-            to <strong className="font-bold text-[#181512]">{resultEnd}</strong>{' '}
+            <strong className="font-bold text-ink">{resultStart}</strong>{' '}
+            to <strong className="font-bold text-ink">{resultEnd}</strong>{' '}
             of{' '}
-            <strong className="font-bold text-[#181512]">
+            <strong className="font-bold text-ink">
               {totalProducts}
             </strong>{' '}
             products
           </p>
           <div className="flex gap-2">
             <button
-              className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
               disabled={safeCurrentPage <= 1}
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
               type="button"
@@ -271,7 +271,7 @@ function ProductRowsTable({
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
-              className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
               disabled={safeCurrentPage >= totalPages}
               onClick={() =>
                 setCurrentPage((prev) => Math.min(totalPages, prev + 1))

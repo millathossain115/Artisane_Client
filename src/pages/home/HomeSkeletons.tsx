@@ -4,7 +4,7 @@ type ProductGridSkeletonProps = {
 }
 
 function SkeletonBlock({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-[#e9dfd2] ${className}`} />
+  return <div className={`animate-pulse bg-skeleton ${className}`} />
 }
 
 export function HomeProductGridSkeleton({
@@ -22,7 +22,7 @@ export function HomeProductGridSkeleton({
           }`}
           key={index}
         >
-          <div className="relative aspect-square bg-[#f8f3ea] sm:aspect-[4/5]">
+          <div className="relative aspect-square bg-surface-muted sm:aspect-[4/5]">
             <SkeletonBlock className="h-full w-full" />
             <div className="absolute left-3 top-3 hidden flex-col gap-1 sm:flex">
               <SkeletonBlock className="h-5 w-16 bg-white/70" />
@@ -53,10 +53,10 @@ export function HomeCategoryRailSkeleton() {
     <>
       {Array.from({ length: 6 }).map((_, index) => (
         <div
-          className="relative h-72 w-72 shrink-0 overflow-hidden bg-[#181512]"
+          className="relative h-72 w-72 shrink-0 overflow-hidden bg-ink"
           key={index}
         >
-          <SkeletonBlock className="absolute inset-0 h-full w-full bg-[#d8cbbb]" />
+          <SkeletonBlock className="absolute inset-0 h-full w-full bg-line" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.04),rgba(24,21,18,0.84))]" />
           <div className="relative flex h-full flex-col justify-end p-5">
             <SkeletonBlock className="h-3 w-20 bg-white/35" />

@@ -26,9 +26,9 @@ function OrderStatusConfirmModal({
         className="fixed inset-0 bg-black/50 transition-opacity"
         onClick={onCancel}
       />
-      <div className="relative w-full max-w-md border border-black/10 bg-[#f6f0e5] p-6 text-[#181512] shadow-2xl">
+      <div className="relative w-full max-w-md border border-black/10 bg-canvas p-6 text-ink shadow-2xl">
         <button
-          className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-[#181512] transition hover:bg-[#181512] hover:text-white"
+          className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-ink transition hover:bg-ink hover:text-white"
           onClick={onCancel}
           type="button"
         >
@@ -36,12 +36,12 @@ function OrderStatusConfirmModal({
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#8f3f1d] text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-clay text-white">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
             <h3 className="text-lg font-bold">Update Order Status?</h3>
-            <p className="text-xs text-[#6b5f53]">
+            <p className="text-xs text-muted">
               Changes will update order records for {formatOrderId(order._id)}.
             </p>
           </div>
@@ -51,7 +51,7 @@ function OrderStatusConfirmModal({
           {statusForm.orderStatus ? (
             <div className="flex justify-between border-b border-black/5 pb-2">
               <span className="font-bold">Order status:</span>
-              <span className="font-semibold text-[#8f3f1d]">
+              <span className="font-semibold text-clay">
                 {formatOrderStatus(order.orderStatus)} &rarr;{' '}
                 {formatOrderStatus(statusForm.orderStatus)}
               </span>
@@ -60,7 +60,7 @@ function OrderStatusConfirmModal({
           {statusForm.paymentStatus ? (
             <div className="flex justify-between pb-1">
               <span className="font-bold">Payment status:</span>
-              <span className="font-semibold text-[#8f3f1d]">
+              <span className="font-semibold text-clay">
                 {formatOrderStatus(order.paymentStatus)} &rarr;{' '}
                 {formatOrderStatus(statusForm.paymentStatus)}
               </span>
@@ -70,14 +70,14 @@ function OrderStatusConfirmModal({
 
         <div className="mt-6 flex justify-end gap-2">
           <button
-            className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+            className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
             onClick={onCancel}
             type="button"
           >
             Cancel
           </button>
           <button
-            className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#8f3f1d] px-4 text-sm font-bold text-white transition hover:bg-[#181512]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 bg-clay px-4 text-sm font-bold text-white transition hover:bg-ink"
             onClick={onConfirm}
             type="button"
           >

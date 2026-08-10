@@ -14,7 +14,7 @@ function MyOrderItemRow({ item }: { item: OrderItem }) {
   const productUrl = getOrderItemUrl(item)
   const name = getOrderItemName(item)
   const image = (
-    <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d]">
+    <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden bg-surface-muted text-clay-deep">
       {imageUrl ? (
         <img alt={name} className="h-full w-full object-cover" src={imageUrl} />
       ) : (
@@ -40,23 +40,23 @@ function MyOrderItemRow({ item }: { item: OrderItem }) {
         <div className="min-w-0">
           {productUrl ? (
             <Link
-              className="line-clamp-2 font-bold text-[#181512] hover:underline"
+              className="line-clamp-2 font-bold text-ink hover:underline"
               to={productUrl}
             >
               {name}
             </Link>
           ) : (
-            <p className="line-clamp-2 font-bold text-[#181512]">{name}</p>
+            <p className="line-clamp-2 font-bold text-ink">{name}</p>
           )}
-          <p className="mt-1 text-xs font-semibold text-[#6b5f53]">
+          <p className="mt-1 text-xs font-semibold text-muted">
             Quantity: {item.quantity ?? 1}
           </p>
         </div>
       </div>
-      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6b5f53] sm:text-right">
+      <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted sm:text-right">
         Item total
       </p>
-      <p className="text-base font-bold text-[#7a3f1d] sm:min-w-24 sm:text-right">
+      <p className="text-base font-bold text-clay-deep sm:min-w-24 sm:text-right">
         {formatPrice(item.subtotal ?? item.price ?? 0)}
       </p>
     </div>

@@ -24,14 +24,14 @@ function MyOrdersPagination({
 
   return (
     <div className="flex flex-col gap-3 border-t border-black/10 px-5 py-4 md:flex-row md:items-center md:justify-between">
-      <p className="text-sm font-semibold text-[#6b5f53]">
+      <p className="text-sm font-semibold text-muted">
         {totalOrders
           ? `Showing ${startOrder}-${endOrder} of ${totalOrders}`
           : 'No orders to show'}
       </p>
       <div className="flex flex-wrap gap-2">
         <button
-          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={currentPage <= 1}
           onClick={() => onPageChange((current) => Math.max(1, current - 1))}
           type="button"
@@ -42,8 +42,8 @@ function MyOrdersPagination({
           <button
             className={`inline-flex h-10 min-w-10 items-center justify-center border px-3 text-sm font-bold transition ${
               item === currentPage
-                ? 'border-[#181512] bg-[#181512] text-white'
-                : 'border-black/10 bg-white text-[#181512] hover:border-[#181512] hover:bg-[#f8f3ea]'
+                ? 'border-ink bg-ink text-white'
+                : 'border-black/10 bg-white text-ink hover:border-ink hover:bg-surface-muted'
             }`}
             key={item}
             onClick={() => onPageChange(item)}
@@ -53,7 +53,7 @@ function MyOrdersPagination({
           </button>
         ))}
         <button
-          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-10 w-10 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={currentPage >= totalPage}
           onClick={() =>
             onPageChange((current) => Math.min(totalPage, current + 1))

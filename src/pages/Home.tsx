@@ -115,7 +115,7 @@ function Home() {
   const secondBannerImage = getProductImage(bannerProducts[2]) ?? brushLineImage
 
   return (
-    <div className="min-h-screen bg-[#f6f0e5] text-[#181512]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
       <FlashDealModal />
 

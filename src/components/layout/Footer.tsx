@@ -51,11 +51,11 @@ const paymentMethods = [
 
 function Footer() {
   return (
-    <footer className="bg-[#181512] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <footer className="bg-ink px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 border-t border-white/10 pt-8 md:grid-cols-[1.15fr_0.75fr_0.85fr_1fr_0.95fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center bg-[#fffaf2] text-base font-bold text-[#181512]">
+            <span className="grid h-10 w-10 place-items-center bg-paper text-base font-bold text-ink">
               A
             </span>
             <span className="font-display text-2xl font-bold">Artisane</span>
@@ -127,25 +127,25 @@ function Footer() {
               className="flex items-center gap-2 hover:text-white"
               href="tel:+8801700000000"
             >
-              <Phone className="h-4 w-4 text-[#f1c9a6]" />
+              <Phone className="h-4 w-4 text-peach" />
               +880 1700 000 000
             </a>
             <a
               className="flex items-center gap-2 hover:text-white"
               href="mailto:support@artisane.com"
             >
-              <Mail className="h-4 w-4 text-[#f1c9a6]" />
+              <Mail className="h-4 w-4 text-peach" />
               support@artisane.com
             </a>
             <p className="flex items-start gap-2 leading-6">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f1c9a6]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-peach" />
               18 Craft Lane, Dhaka, Bangladesh
             </p>
             <p>Support: Sat-Thu, 10:00 AM-7:00 PM</p>
             <div className="flex flex-wrap gap-2 font-bold">
               <a
                 aria-label="Facebook"
-                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-peach transition hover:border-white/45 hover:bg-white hover:text-ink"
                 href="https://facebook.com"
                 rel="noreferrer"
                 target="_blank"
@@ -154,7 +154,7 @@ function Footer() {
               </a>
               <a
                 aria-label="Instagram"
-                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-peach transition hover:border-white/45 hover:bg-white hover:text-ink"
                 href="https://instagram.com"
                 rel="noreferrer"
                 target="_blank"
@@ -163,7 +163,7 @@ function Footer() {
               </a>
               <a
                 aria-label="WhatsApp"
-                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-[#f1c9a6] transition hover:border-white/45 hover:bg-white hover:text-[#181512]"
+                className="grid h-9 w-9 place-items-center border border-white/15 bg-white/8 text-peach transition hover:border-white/45 hover:bg-white hover:text-ink"
                 href="https://wa.me/8801700000000"
                 rel="noreferrer"
                 target="_blank"
@@ -183,7 +183,7 @@ function Footer() {
                 key={method.label}
               >
                 {method.label === 'SSLCommerz' ? (
-                  <span className="mb-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-[#7a3f1d]">
+                  <span className="mb-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-clay-deep">
                     Powered by
                   </span>
                 ) : null}
@@ -209,14 +209,14 @@ function Footer() {
             className="inline-flex items-center gap-1.5 transition hover:text-white"
             to="/privacy"
           >
-            <Lock className="h-3.5 w-3.5 text-[#f1c9a6]" />
+            <Lock className="h-3.5 w-3.5 text-peach" />
             Privacy
           </Link>
           <Link
             className="inline-flex items-center gap-1.5 transition hover:text-white"
             to="/terms"
           >
-            <FileText className="h-3.5 w-3.5 text-[#f1c9a6]" />
+            <FileText className="h-3.5 w-3.5 text-peach" />
             Terms
           </Link>
         </div>

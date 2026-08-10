@@ -9,9 +9,9 @@ type PasswordStrengthMeterProps = {
 
 const levelClass = {
   empty: 'bg-black/10',
-  weak: 'bg-red-500',
-  medium: 'bg-[#b47818]',
-  strong: 'bg-emerald-600',
+  weak: 'bg-danger-soft0',
+  medium: 'bg-warning-strong',
+  strong: 'bg-success-strong',
 }
 
 function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) {
@@ -41,15 +41,15 @@ function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) {
         <span
           className={
             strength.level === 'weak'
-              ? 'text-red-700'
+              ? 'text-danger'
               : strength.level === 'strong'
-                ? 'text-emerald-700'
-                : 'text-[#7a3f1d]'
+                ? 'text-success'
+                : 'text-clay-deep'
           }
         >
           {strength.label}
         </span>
-        <span className="text-[#6b5f53]">{PASSWORD_POLICY_TEXT}</span>
+        <span className="text-muted">{PASSWORD_POLICY_TEXT}</span>
       </div>
     </div>
   )

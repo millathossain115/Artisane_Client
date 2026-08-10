@@ -20,11 +20,11 @@ function RecentlyViewedSection({
   }
 
   return (
-    <section className="bg-[#181512] px-4 py-12 text-white sm:px-6 lg:px-8">
+    <section className="bg-ink px-4 py-12 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#f1c9a6]">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-peach">
               Recently viewed
             </p>
             <h2 className="mt-3 text-3xl font-bold">
@@ -32,7 +32,7 @@ function RecentlyViewedSection({
             </h2>
           </div>
           <Link
-            className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-bold text-[#181512] transition hover:bg-[#f1c9a6]"
+            className="inline-flex items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-peach"
             to={actionTo}
           >
             {actionLabel}

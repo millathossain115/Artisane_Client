@@ -72,17 +72,17 @@ function ProfileDetailsSection({
     <section className="border border-black/10 bg-white p-5 transition">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+          <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
             <CircleUserRound className="h-5 w-5" />
           </span>
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-2xl font-bold">Profile details</h2>
-              <span className="text-xs font-bold text-[#7a3f1d]">
+              <span className="text-xs font-bold text-clay-deep">
                 ({isEditing ? 'Editing' : 'Read-only'})
               </span>
             </div>
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               {isEditing
                 ? 'Update fields below, then save changes.'
                 : 'Name, contact details, personal details, and profile photo from your account.'}
@@ -97,13 +97,13 @@ function ProfileDetailsSection({
           <div className="md:col-span-2">
             <p className="text-sm font-bold">Profile photo</p>
             <label
-              className={`mt-2 grid cursor-pointer gap-4 border border-dashed p-4 transition hover:border-[#181512] sm:grid-cols-[104px_1fr] sm:items-center ${
+              className={`mt-2 grid cursor-pointer gap-4 border border-dashed p-4 transition hover:border-ink sm:grid-cols-[104px_1fr] sm:items-center ${
                 avatarWarning
-                  ? 'border-red-300 bg-red-50'
-                  : 'border-black/20 bg-[#f8f3ea]/45'
+                  ? 'border-danger/30 bg-danger-soft'
+                  : 'border-black/20 bg-surface-muted/45'
               }`}
             >
-              <span className="relative grid h-24 w-24 place-items-center overflow-hidden border border-black/10 bg-white text-[#7a3f1d]">
+              <span className="relative grid h-24 w-24 place-items-center overflow-hidden border border-black/10 bg-white text-clay-deep">
                 {profileForm.avatar ? (
                   <img
                     alt="Profile preview"
@@ -116,7 +116,7 @@ function ProfileDetailsSection({
                 {profileForm.avatarFile ? (
                   <button
                     aria-label="Remove selected profile photo"
-                    className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-white text-[#181512] shadow-sm transition hover:bg-[#181512] hover:text-white"
+                    className="absolute right-1 top-1 grid h-7 w-7 place-items-center bg-white text-ink shadow-sm transition hover:bg-ink hover:text-white"
                     onClick={(event) => {
                       event.preventDefault()
                       event.stopPropagation()
@@ -130,18 +130,18 @@ function ProfileDetailsSection({
                 ) : null}
               </span>
               <span className="min-w-0">
-                <span className="inline-flex min-h-10 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d]">
+                <span className="inline-flex min-h-10 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep">
                   <Upload className="h-4 w-4" />
                   Upload photo
                 </span>
-                <span className="mt-3 block truncate text-sm font-semibold text-[#4f463d]">
+                <span className="mt-3 block truncate text-sm font-semibold text-ink-soft">
                   {avatarLabel}
                 </span>
-                <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+                <span className="mt-1 block text-xs font-semibold text-muted">
                   JPG, PNG, or WebP. Max file size 5 MB.
                 </span>
                 {avatarWarning ? (
-                  <span className="mt-2 block text-xs font-bold text-red-700">
+                  <span className="mt-2 block text-xs font-bold text-danger">
                     {avatarWarning}
                   </span>
                 ) : null}
@@ -235,14 +235,14 @@ function ProfileDetailsSection({
 
           <div className="mt-1 flex items-center justify-end gap-2 border-t border-black/10 pt-4 md:col-span-2">
             <button
-              className="inline-flex min-h-10 items-center justify-center border border-black/10 bg-white px-3 text-sm font-bold text-[#6b5f53] transition hover:border-[#181512]"
+              className="inline-flex min-h-10 items-center justify-center border border-black/10 bg-white px-3 text-sm font-bold text-muted transition hover:border-ink"
               onClick={onCancelEdit}
               type="button"
             >
               Cancel
             </button>
             <button
-              className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isSaving || !isFormChanged}
               onClick={onRequestSave}
               type="button"
@@ -254,8 +254,8 @@ function ProfileDetailsSection({
         </div>
       ) : (
         <>
-          <div className="mt-5 flex items-center gap-4 border border-black/10 bg-[#f8f3ea]/45 p-4">
-            <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden border border-black/10 bg-white text-[#7a3f1d]">
+          <div className="mt-5 flex items-center gap-4 border border-black/10 bg-surface-muted/45 p-4">
+            <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden border border-black/10 bg-white text-clay-deep">
               {profileForm.avatar ? (
                 <img
                   alt="Profile"
@@ -268,7 +268,7 @@ function ProfileDetailsSection({
             </span>
             <div className="min-w-0">
               <p className="text-sm font-bold">Profile photo</p>
-              <p className="mt-1 text-sm font-semibold text-[#6b5f53]">
+              <p className="mt-1 text-sm font-semibold text-muted">
                 {profileForm.avatar ? 'Photo added' : 'No photo added'}
               </p>
             </div>
@@ -292,7 +292,7 @@ function ProfileDetailsSection({
 
           <div className="mt-5 flex justify-end border-t border-black/10 pt-4">
             <button
-              className="inline-flex min-h-10 items-center justify-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+              className="inline-flex min-h-10 items-center justify-center gap-2 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
               onClick={onStartEditing}
               type="button"
             >

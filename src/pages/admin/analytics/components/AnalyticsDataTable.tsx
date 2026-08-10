@@ -18,7 +18,7 @@ function AnalyticsDataTable({
 }: AnalyticsDataTableProps) {
   if (!rows.length) {
     return (
-      <p className="py-8 text-sm font-semibold text-[#6b5f53]">{emptyText}</p>
+      <p className="py-8 text-sm font-semibold text-muted">{emptyText}</p>
     )
   }
 
@@ -44,7 +44,7 @@ function AnalyticsDataTable({
                 </p>
                 {row.detail ? (
                   <p
-                    className="mt-1 min-w-0 truncate text-xs text-[#6b5f53]"
+                    className="mt-1 min-w-0 truncate text-xs text-muted"
                     title={row.detail}
                   >
                     {truncateText(row.detail, 34)}
@@ -59,7 +59,7 @@ function AnalyticsDataTable({
                       : formatCount(row.metric)}
                   </span>
                   {row.secondary !== undefined ? (
-                    <span className="whitespace-nowrap text-[11px] font-semibold text-[#6b5f53]">
+                    <span className="whitespace-nowrap text-[11px] font-semibold text-muted">
                       {formatCount(row.secondary)} sold
                     </span>
                   ) : null}

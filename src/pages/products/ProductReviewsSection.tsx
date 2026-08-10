@@ -21,12 +21,12 @@ type ProductReviewsSectionProps = {
 function renderStars(
   value: number,
   sizeClass = 'text-lg',
-  colorClass = 'text-[#ff9400]',
+  colorClass = 'text-rating-bright',
 ) {
   return Array.from({ length: 5 }).map((_, index) => (
     <span
       className={`${sizeClass} ${
-        index < value ? colorClass : 'text-[#e5dcd0]'
+        index < value ? colorClass : 'text-line-soft'
       }`}
       key={index}
     >
@@ -44,26 +44,26 @@ function ProductReviewsSection({
   return (
     <section className="mt-6 border border-black/10 bg-white lg:col-span-2">
       <div className="border-b border-black/10 p-4 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay-deep">
           Ratings & Reviews
         </p>
 
         <div className="mt-3 grid gap-4 md:grid-cols-[auto_1fr] md:items-center lg:gap-8">
           <div className="flex flex-col items-start border-b border-black/10 pb-4 md:border-b-0 md:border-r md:pb-0 md:pr-6 lg:pr-8">
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-black tracking-tight text-[#181512]">
+              <span className="text-4xl font-black tracking-tight text-ink">
                 {product.averageRating?.toFixed(1) ?? '0.0'}
               </span>
-              <span className="text-xl font-bold text-[#6b5f53]">/ 5</span>
+              <span className="text-xl font-bold text-muted">/ 5</span>
             </div>
             <div className="mt-1 flex gap-0.5 text-lg">
               {renderStars(
                 Math.round(product.averageRating ?? 0),
                 'text-lg',
-                'text-[#d97706]',
+                'text-rating',
               )}
             </div>
-            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted">
               Ratings & Reviews (
               {product.reviewCount ?? productReviews.length ?? 0})
             </p>
@@ -85,17 +85,17 @@ function ProductReviewsSection({
                   key={starLevel}
                 >
                   <div className="flex gap-0.5">
-                    {renderStars(starLevel, 'text-xs', 'text-[#d97706]')}
+                    {renderStars(starLevel, 'text-xs', 'text-rating')}
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#f3ece2]">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-rating-soft">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#7a3f1d] to-[#d97706] transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-clay-deep to-rating transition-all duration-500"
                       style={{
                         width: `${count > 0 ? Math.max(5, percent) : 0}%`,
                       }}
                     />
                   </div>
-                  <span className="w-5 text-right font-mono text-xs font-bold text-[#6b5f53]">
+                  <span className="w-5 text-right font-mono text-xs font-bold text-muted">
                     {count}
                   </span>
                 </div>
@@ -109,7 +109,7 @@ function ProductReviewsSection({
         <div className="grid gap-3 p-4 sm:p-5">
           {Array.from({ length: 2 }).map((_, index) => (
             <div
-              className="h-24 animate-pulse border border-black/10 bg-[#f8f3ea]"
+              className="h-24 animate-pulse border border-black/10 bg-surface-muted"
               key={index}
             />
           ))}
@@ -124,19 +124,19 @@ function ProductReviewsSection({
 
             return (
               <article
-                className="border border-black/10 bg-[#faf7f2]/50 p-3.5 transition hover:border-[#181512] sm:p-4"
+                className="border border-black/10 bg-surface/50 p-3.5 transition hover:border-ink sm:p-4"
                 key={review._id}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-[#181512]">{reviewer}</p>
-                      <span className="inline-flex items-center gap-1 border border-[#1f7a4d]/20 bg-[#effaf3] px-1.5 py-0.5 text-[10px] font-bold text-[#1f6b43]">
-                        <BadgeCheck className="h-3 w-3 text-[#1f6b43]" />
+                      <p className="font-bold text-ink">{reviewer}</p>
+                      <span className="inline-flex items-center gap-1 border border-success-strong/20 bg-success-soft px-1.5 py-0.5 text-[10px] font-bold text-success">
+                        <BadgeCheck className="h-3 w-3 text-success" />
                         Verified Buyer
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#6b5f53]">
+                    <p className="mt-0.5 text-[11px] text-muted">
                       {review.createdAt
                         ? new Date(review.createdAt).toLocaleDateString(
                             'en-US',
@@ -150,15 +150,15 @@ function ProductReviewsSection({
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-xs font-bold text-[#181512]">
+                    <span className="text-xs font-bold text-ink">
                       {Number(review.rating).toFixed(1)} / 5
                     </span>
                     <div className="flex gap-0.5">
-                      {renderStars(review.rating, 'text-sm', 'text-[#d97706]')}
+                      {renderStars(review.rating, 'text-sm', 'text-rating')}
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#4f463d] sm:text-sm sm:leading-6">
+                <p className="mt-2 text-xs leading-5 text-ink-soft sm:text-sm sm:leading-6">
                   {review.comment || 'No comment.'}
                 </p>
               </article>
@@ -167,10 +167,10 @@ function ProductReviewsSection({
         </div>
       ) : (
         <div className="p-4 sm:p-5">
-          <p className="text-sm font-bold text-[#181512]">
+          <p className="text-sm font-bold text-ink">
             No public reviews yet
           </p>
-          <p className="mt-0.5 text-xs text-[#6b5f53]">
+          <p className="mt-0.5 text-xs text-muted">
             First customer review will show here.
           </p>
         </div>

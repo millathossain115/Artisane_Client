@@ -77,7 +77,7 @@ export function renderStars(value: number) {
   return Array.from({ length: 5 }).map((_, index) => (
     <Star
       className={`h-4 w-4 ${
-        index < value ? 'fill-[#7a3f1d] text-[#7a3f1d]' : 'text-[#d2c5b5]'
+        index < value ? 'fill-clay-deep text-clay-deep' : 'text-line'
       }`}
       key={index}
     />

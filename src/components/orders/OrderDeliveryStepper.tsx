@@ -39,43 +39,43 @@ function getStateClasses(state: OrderTimelineStepState) {
   switch (state) {
     case 'active':
       return {
-        dot: 'border-[#181512] bg-[#181512] text-white',
+        dot: 'border-ink bg-ink text-white',
         icon: Truck,
-        item: 'text-[#181512]',
-        meta: 'text-[#6b5f53]',
-        track: 'bg-[#181512]',
+        item: 'text-ink',
+        meta: 'text-muted',
+        track: 'bg-ink',
       }
     case 'cancelled':
       return {
-        dot: 'border-[#c85f2f] bg-[#c85f2f] text-white',
+        dot: 'border-copper bg-copper text-white',
         icon: AlertTriangle,
-        item: 'text-[#8f3f1d]',
-        meta: 'text-[#8f3f1d]/80',
-        track: 'bg-[#c85f2f]',
+        item: 'text-clay',
+        meta: 'text-clay/80',
+        track: 'bg-copper',
       }
     case 'complete':
       return {
-        dot: 'border-[#1f7a4d] bg-[#1f7a4d] text-white',
+        dot: 'border-success-strong bg-success-strong text-white',
         icon: Check,
-        item: 'text-[#1f6b43]',
-        meta: 'text-[#1f6b43]/80',
-        track: 'bg-[#1f7a4d]',
+        item: 'text-success',
+        meta: 'text-success/80',
+        track: 'bg-success-strong',
       }
     case 'issue':
       return {
-        dot: 'border-[#c85f2f] bg-[#c85f2f] text-white',
+        dot: 'border-copper bg-copper text-white',
         icon: AlertTriangle,
-        item: 'text-[#8f3f1d]',
-        meta: 'text-[#8f3f1d]/80',
-        track: 'bg-[#c85f2f]',
+        item: 'text-clay',
+        meta: 'text-clay/80',
+        track: 'bg-copper',
       }
     case 'pending':
     default:
       return {
-        dot: 'border-black/15 bg-white text-[#6b5f53]',
+        dot: 'border-black/15 bg-white text-muted',
         icon: Clock3,
-        item: 'text-[#6b5f53]',
-        meta: 'text-[#8a7d71]',
+        item: 'text-muted',
+        meta: 'text-muted-light',
         track: 'bg-black/10',
       }
   }
@@ -180,7 +180,7 @@ function ShipmentFactItem({ fact }: { fact: ShipmentFact }) {
   const value =
     fact.href && fact.value !== 'Not set' ? (
       <a
-        className="inline-flex min-w-0 items-center gap-1 font-bold text-[#7a3f1d] underline"
+        className="inline-flex min-w-0 items-center gap-1 font-bold text-clay-deep underline"
         href={fact.href}
         rel="noreferrer"
         target="_blank"
@@ -194,10 +194,10 @@ function ShipmentFactItem({ fact }: { fact: ShipmentFact }) {
 
   return (
     <div className="min-w-0 border-t border-black/10 pt-2">
-      <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7a3f1d]">
+      <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-clay-deep">
         {fact.label}
       </dt>
-      <dd className="mt-1 min-w-0 truncate text-sm font-bold text-[#181512]">
+      <dd className="mt-1 min-w-0 truncate text-sm font-bold text-ink">
         {value}
       </dd>
     </div>
@@ -219,14 +219,14 @@ function OrderDeliveryStepper({
     <section className="border-b border-black/10 pb-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="flex items-start gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center border border-black/10 bg-[#f8f3ea] text-[#7a3f1d]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center border border-black/10 bg-surface-muted text-clay-deep">
             <PackageCheck className="h-4 w-4" />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
               Delivery tracker
             </p>
-            <p className="mt-1 text-sm font-semibold text-[#6b5f53]">
+            <p className="mt-1 text-sm font-semibold text-muted">
               Latest order and courier status from saved order data.
             </p>
           </div>
@@ -234,14 +234,14 @@ function OrderDeliveryStepper({
 
         <div className="flex flex-wrap items-center gap-2">
           {issueLabel ? (
-            <span className="inline-flex min-h-9 items-center gap-2 bg-[#fff5ef] px-3 text-xs font-bold text-[#8f3f1d]">
+            <span className="inline-flex min-h-9 items-center gap-2 bg-clay-soft px-3 text-xs font-bold text-clay">
               <AlertTriangle className="h-4 w-4" />
               {issueLabel}
             </span>
           ) : null}
           {canRefresh ? (
             <button
-              className="inline-flex min-h-9 items-center justify-center gap-2 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-9 items-center justify-center gap-2 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
               disabled={isRefreshing}
               onClick={onRefresh}
               type="button"
@@ -256,12 +256,12 @@ function OrderDeliveryStepper({
       </div>
 
       <div className="mt-4 grid gap-3">
-        <div className="border border-[#7a3f1d]/25 bg-[#f8f3ea] p-3 shadow-[inset_4px_0_0_#7a3f1d]">
+        <div className="border border-clay-deep/25 bg-surface-muted p-3 shadow-[inset_4px_0_0_#7a3f1d]">
           <div className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center bg-[#7a3f1d] text-white">
+            <span className="grid h-7 w-7 place-items-center bg-clay-deep text-white">
               <Truck className="h-3.5 w-3.5" />
             </span>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
               Delivery progress
             </p>
           </div>
@@ -277,7 +277,7 @@ function OrderDeliveryStepper({
         </div>
 
         <div className="border border-black/10 bg-white p-0">
-          <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-[#181512] px-3 py-2 text-white">
+          <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-ink px-3 py-2 text-white">
             <p className="text-xs font-bold uppercase tracking-[0.14em]">
               Courier details
             </p>

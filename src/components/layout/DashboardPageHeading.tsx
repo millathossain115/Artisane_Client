@@ -18,9 +18,9 @@ function DashboardPageHeading({
   return (
     <div className="mb-6 flex flex-col justify-between gap-4 border-b border-black/10 pb-6 md:flex-row md:items-end">
       <div>
-        <p className="text-sm font-semibold text-[#7a3f1d]">{eyebrow}</p>
+        <p className="text-sm font-semibold text-clay-deep">{eyebrow}</p>
         <h1 className="mt-2 text-4xl font-bold sm:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6b5f53]">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           {subtitle}
         </p>
       </div>

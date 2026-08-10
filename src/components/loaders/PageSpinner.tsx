@@ -15,11 +15,11 @@ export const PageSpinner: React.FC<PageSpinnerProps> = ({
   const content = (
     <div className={`flex flex-col items-center justify-center p-8 text-center ${className}`}>
       <div className="relative mb-4 flex items-center justify-center">
-        <div className="h-12 w-12 rounded-full border-4 border-[#e5dcd0] border-t-[#5c3d2e] animate-spin" />
-        <Loader2 className="absolute h-5 w-5 text-[#5c3d2e] animate-pulse" />
+        <div className="h-12 w-12 rounded-full border-4 border-line-soft border-t-[#5c3d2e] animate-spin" />
+        <Loader2 className="absolute h-5 w-5 text-ink-soft animate-pulse" />
       </div>
       {message && (
-        <p className="text-sm font-medium text-[#7a6b63] animate-pulse">
+        <p className="text-sm font-medium text-muted-light animate-pulse">
           {message}
         </p>
       )}
@@ -28,7 +28,7 @@ export const PageSpinner: React.FC<PageSpinnerProps> = ({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#fdfbf7]/80 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-surface/80 backdrop-blur-sm">
         {content}
       </div>
     )

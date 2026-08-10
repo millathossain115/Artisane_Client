@@ -41,10 +41,10 @@ function AnalyticsSummaryCards({ kpis }: AnalyticsSummaryCardsProps) {
           key={label}
         >
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">
               {label}
             </p>
-            <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+            <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
               <Icon className="h-5 w-5" />
             </span>
           </div>

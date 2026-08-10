@@ -18,10 +18,10 @@ function UserStatsCards({ isLoading, kpis }: UserStatsCardsProps) {
         return (
           <div className="border border-black/10 bg-white p-5" key={item.label}>
             <div className="flex min-w-0 items-center justify-between gap-3">
-              <span className="min-w-0 truncate text-sm font-bold text-[#6b5f53]">
+              <span className="min-w-0 truncate text-sm font-bold text-muted">
                 {item.label}
               </span>
-              <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
                 <Icon className="h-5 w-5" />
               </span>
             </div>

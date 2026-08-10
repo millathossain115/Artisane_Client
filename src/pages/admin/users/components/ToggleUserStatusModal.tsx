@@ -24,7 +24,7 @@ function ToggleUserStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
       role="presentation"
     >
       <div
@@ -33,11 +33,11 @@ function ToggleUserStatusModal({
         role="dialog"
       >
         <div className="flex items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center bg-clay-soft text-clay">
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#8f3f1d]">
+            <p className="text-sm font-bold text-clay">
               Change user status
             </p>
             <h2 className="mt-2 text-2xl font-bold">
@@ -46,13 +46,13 @@ function ToggleUserStatusModal({
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-6 text-[#6b5f53]">
+        <p className="mt-4 text-sm leading-6 text-muted">
           This will change account access status for this user.
         </p>
 
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <button
-            className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+            className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
             disabled={isUpdating}
             onClick={onClose}
             type="button"
@@ -60,7 +60,7 @@ function ToggleUserStatusModal({
             Cancel
           </button>
           <button
-            className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
             disabled={isUpdating}
             onClick={onConfirm}
             type="button"

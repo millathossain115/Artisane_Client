@@ -313,20 +313,20 @@ function ProductDetails() {
   }, [product])
 
   return (
-    <div className="min-h-screen bg-[#faf7f2] font-sans text-[#181512]">
+    <div className="min-h-screen bg-canvas font-sans text-ink">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link
-            className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-[#181512] transition hover:border-[#181512]"
+            className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-2 text-sm font-bold text-ink transition hover:border-ink"
             to="/products"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to shop
           </Link>
 
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6b5f53]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
             {product ? getProductCategoryName(product) : 'Handmade ceramics'}
           </p>
         </div>
@@ -388,7 +388,7 @@ function ProductDetails() {
         />
       </main>
 
-      <div className="bg-[#faf7f2] py-8">
+      <div className="bg-surface py-8">
         <WhyChooseUs />
       </div>
       <Footer />

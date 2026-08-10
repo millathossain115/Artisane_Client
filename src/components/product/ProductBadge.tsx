@@ -6,10 +6,10 @@ type ProductBadgeProps = {
 function ProductBadge({ children, variant = 'neutral' }: ProductBadgeProps) {
   const variantClass =
     variant === 'danger'
-      ? 'bg-[#8f3f1d] text-white shadow'
+      ? 'bg-clay text-white shadow'
       : variant === 'success'
-        ? 'border border-[#7a3f1d]/15 bg-[#f8f3ea] text-[#7a3f1d]'
-        : 'bg-white text-[#7a3f1d] border border-black/10'
+        ? 'border border-clay-deep/15 bg-surface-muted text-clay-deep'
+        : 'bg-white text-clay-deep border border-black/10'
 
   return (
     <span

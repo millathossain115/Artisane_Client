@@ -60,8 +60,8 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
   const finalTotal = Math.max(0, priceAfterAutoDiscount - couponDiscountAmount)
 
   return (
-    <aside className="border border-black/10 bg-[#181512] p-5 text-white lg:sticky lg:top-28">
-      <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#f1c9a6]">
+    <aside className="border border-black/10 bg-ink p-5 text-white lg:sticky lg:top-28">
+      <p className="text-sm font-bold uppercase tracking-[0.16em] text-peach">
         Cart summary
       </p>
       <h2 className="mt-3 text-3xl font-bold">Your craft box</h2>
@@ -92,7 +92,7 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
                   <p className="mt-1 text-xs text-white/62">
                     Qty {item.quantity}
                   </p>
-                  <p className="mt-2 text-sm font-bold text-[#f1c9a6]">
+                  <p className="mt-2 text-sm font-bold text-peach">
                     {formatPrice(item.price * item.quantity)}
                   </p>
                 </div>
@@ -108,11 +108,11 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
 
       {/* Coupon Code Input */}
       <div className="mt-5 border-t border-white/10 pt-4">
-        <label className="block text-xs font-bold uppercase tracking-wider text-[#f1c9a6] mb-2">
+        <label className="block text-xs font-bold uppercase tracking-wider text-peach mb-2">
           Promo / Voucher Coupon
         </label>
         {appliedCoupon ? (
-          <div className="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 p-2.5 text-xs text-emerald-300 font-bold">
+          <div className="flex items-center justify-between bg-success/20 border border-success/35 p-2.5 text-xs text-success-soft font-bold">
             <span className="flex items-center gap-1.5">
               <Check className="h-4 w-4" /> Coupon '{appliedCoupon.code}' Applied ({appliedCoupon.percent}% OFF)
             </span>
@@ -132,12 +132,12 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                 placeholder="Enter Code (e.g. ARTISANE10)"
-                className="w-full bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#f1c9a6] focus:outline-none uppercase font-mono"
+                className="w-full bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder-white/40 focus:border-peach focus:outline-none uppercase font-mono"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1 bg-[#8f3f1d] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#a64b23]"
+              className="inline-flex items-center gap-1 bg-clay px-3 py-2 text-xs font-bold text-white transition hover:bg-clay"
             >
               <Ticket className="h-3.5 w-3.5" />
               Apply
@@ -145,7 +145,7 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
           </form>
         )}
         {couponError && (
-          <p className="mt-1 text-[11px] text-red-400 font-medium">{couponError}</p>
+          <p className="mt-1 text-[11px] text-danger-soft font-medium">{couponError}</p>
         )}
       </div>
 
@@ -156,14 +156,14 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
         </div>
 
         {autoDiscountAmount > 0 ? (
-          <div className="flex items-center justify-between gap-3 text-xs font-bold text-amber-400 bg-amber-950/40 border border-amber-500/30 px-3 py-2">
+          <div className="flex items-center justify-between gap-3 text-xs font-bold text-warning-soft bg-warning/20 border border-warning-strong/30 px-3 py-2">
             <span>Site-Wide Flash Deal ({autoDiscountPercent}% OFF)</span>
             <span>-{formatPrice(autoDiscountAmount)}</span>
           </div>
         ) : null}
 
         {appliedCoupon ? (
-          <div className="flex items-center justify-between gap-3 text-xs font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-2">
+          <div className="flex items-center justify-between gap-3 text-xs font-bold text-success-soft bg-success/15 border border-success/30 px-3 py-2">
             <span>Coupon Voucher '{appliedCoupon.code}' ({appliedCoupon.percent}% OFF)</span>
             <span>-{formatPrice(couponDiscountAmount)}</span>
           </div>
@@ -171,7 +171,7 @@ function CheckoutSummary({ cartItems, subtotal }: CheckoutSummaryProps) {
 
         <div className="flex items-center justify-between gap-3 text-sm font-bold border-t border-white/10 pt-3">
           <span>Total Payable</span>
-          <span className="text-2xl text-[#f1c9a6]">{formatPrice(finalTotal)}</span>
+          <span className="text-2xl text-peach">{formatPrice(finalTotal)}</span>
         </div>
         <p className="mt-2 text-xs leading-5 text-white/62">
           Final total, stock, and order status are confirmed by server.

@@ -17,7 +17,7 @@ function MyOrderTrackingCodeLink({ order }: { order: Order }) {
 
   return (
     <a
-      className="inline-flex min-w-0 items-center gap-1 font-bold text-[#7a3f1d] underline"
+      className="inline-flex min-w-0 items-center gap-1 font-bold text-clay-deep underline"
       href={trackingUrl}
       rel="noreferrer"
       target="_blank"

@@ -41,7 +41,7 @@ function CategoryEditModal({
 }: CategoryEditModalProps) {
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
       role="presentation"
     >
       <div
@@ -49,7 +49,7 @@ function CategoryEditModal({
         className="w-full max-w-2xl border border-black/10 bg-white p-5 shadow-[0_28px_60px_rgba(24,21,18,0.28)]"
         role="dialog"
       >
-        <p className="text-sm font-bold text-[#7a3f1d]">Update category</p>
+        <p className="text-sm font-bold text-clay-deep">Update category</p>
         <h2 className="mt-2 text-2xl font-bold">{category.name}</h2>
 
         <form className="mt-5" onSubmit={onSubmit}>
@@ -57,7 +57,7 @@ function CategoryEditModal({
             <label className="grid gap-2 text-sm font-bold">
               Category name
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 onChange={(event) =>
                   onFieldChange('name', event.target.value)
                 }
@@ -70,7 +70,7 @@ function CategoryEditModal({
             <label className="grid gap-2 text-sm font-bold">
               Slug
               <input
-                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                className="min-h-12 border border-black/10 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink"
                 onChange={(event) =>
                   onFieldChange('slug', event.target.value)
                 }
@@ -84,7 +84,7 @@ function CategoryEditModal({
           <label className="mt-5 grid gap-2 text-sm font-bold">
             Description
             <textarea
-              className="min-h-28 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+              className="min-h-28 resize-y border border-black/10 px-3 py-3 text-sm font-medium leading-6 outline-none transition placeholder:text-muted-light focus:border-ink"
               onChange={(event) =>
                 onFieldChange('description', event.target.value)
               }
@@ -95,14 +95,14 @@ function CategoryEditModal({
           <label className="mt-5 grid gap-2 text-sm font-bold">
             <div className="flex items-center justify-between">
               <span>Category image</span>
-              <span className="text-xs font-semibold text-[#7a3f1d]">
+              <span className="text-xs font-semibold text-clay-deep">
                 Max size: {formatFileSize(MAX_IMAGE_SIZE)}
               </span>
             </div>
-            <div className="border border-dashed border-black/20 bg-[#f8f3ea] p-4">
+            <div className="border border-dashed border-black/20 bg-surface-muted p-4">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden bg-white text-[#7a3f1d]">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden bg-white text-clay-deep">
                     {editImagePreviewUrl || getCategoryImageUrl(category) ? (
                       <img
                         alt=""
@@ -122,7 +122,7 @@ function CategoryEditModal({
                         ? truncateFileName(editImageFile.name, 22)
                         : 'Keep current image'}
                     </span>
-                    <span className="mt-1 block text-xs font-semibold text-[#6b5f53]">
+                    <span className="mt-1 block text-xs font-semibold text-muted">
                       {editImageFile
                         ? `${editImageFile.type} - ${formatFileSize(editImageFile.size)}`
                         : `Upload only when changing category image. Max: ${formatFileSize(MAX_IMAGE_SIZE)}.`}
@@ -130,7 +130,7 @@ function CategoryEditModal({
                   </span>
                 </div>
 
-                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d]">
+                <span className="relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep">
                   <Upload className="h-4 w-4" />
                   Choose file
                   <input
@@ -146,7 +146,7 @@ function CategoryEditModal({
               </div>
 
               {imageWarning && (
-                <div className="mt-3 flex items-center gap-2 border border-[#c85f2f]/30 bg-[#fff5ef] p-3 text-xs font-semibold text-[#8f3f1d]">
+                <div className="mt-3 flex items-center gap-2 border border-copper/30 bg-clay-soft p-3 text-xs font-semibold text-clay">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{imageWarning}</span>
                 </div>
@@ -156,7 +156,7 @@ function CategoryEditModal({
 
           <div className="mt-6 flex flex-wrap justify-end gap-2">
             <button
-              className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+              className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
               disabled={isUpdating}
               onClick={onClose}
               type="button"
@@ -164,7 +164,7 @@ function CategoryEditModal({
               Cancel
             </button>
             <button
-              className="inline-flex min-h-11 items-center gap-2 bg-[#181512] px-4 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
               disabled={isUpdating || !isEditFormChanged}
               type="submit"
             >

@@ -86,13 +86,13 @@ function HomeCategories({
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             Categories
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Shop by craft</h2>
         </div>
         <Link
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#181512]"
+          className="inline-flex items-center gap-2 text-sm font-bold text-ink"
           to="/categories"
         >
           View all categories
@@ -111,7 +111,7 @@ function HomeCategories({
       <div className="relative mt-8">
         <button
           aria-label="Previous categories"
-          className="absolute left-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/60 bg-white/92 text-[#181512] backdrop-blur transition hover:bg-[#181512] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:-left-5"
+          className="absolute left-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/60 bg-white/92 text-ink backdrop-blur transition hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:-left-5"
           disabled={!scrollState.canScrollPrevious}
           onClick={() => scrollCategoryRail('previous')}
           type="button"
@@ -128,7 +128,7 @@ function HomeCategories({
           ) : (
             categories.map((category, index) => (
               <Link
-                className="group relative h-72 w-72 shrink-0 overflow-hidden bg-[#181512]"
+                className="group relative h-72 w-72 shrink-0 overflow-hidden bg-ink"
                 key={category._id}
                 to={getCategoryProductsUrl(category)}
               >
@@ -139,7 +139,7 @@ function HomeCategories({
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.04),rgba(24,21,18,0.84))]" />
                 <div className="relative flex h-full flex-col justify-end p-5 text-white">
-                  <p className="text-sm font-bold text-[#f1c9a6]">
+                  <p className="text-sm font-bold text-peach">
                     {category.slug}
                   </p>
                   <h3 className="mt-2 text-3xl font-bold">{category.name}</h3>
@@ -155,7 +155,7 @@ function HomeCategories({
 
         <button
           aria-label="Next categories"
-          className="absolute right-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/60 bg-white/92 text-[#181512] backdrop-blur transition hover:bg-[#181512] hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:-right-5"
+          className="absolute right-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center border border-white/60 bg-white/92 text-ink backdrop-blur transition hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-35 sm:-right-5"
           disabled={!scrollState.canScrollNext}
           onClick={() => scrollCategoryRail('next')}
           type="button"

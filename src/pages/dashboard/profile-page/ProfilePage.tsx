@@ -77,9 +77,9 @@ function ProfilePage() {
   })
   const visibleProfileForm = isEditing ? profileForm : loadedProfileForm
   const fieldClass =
-    'min-h-12 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]'
+    'min-h-12 border border-black/10 bg-white px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink'
   const readonlyClass =
-    'min-h-12 border border-black/10 bg-[#f8f3ea] px-3 py-3 text-sm font-semibold text-[#4f463d]'
+    'min-h-12 border border-black/10 bg-surface-muted px-3 py-3 text-sm font-semibold text-ink-soft'
 
   useEffect(() => {
     if (!profile) {
@@ -210,7 +210,7 @@ function ProfilePage() {
       }
     >
       {hasProfileError && (
-        <div className="mb-4 border border-[#c85f2f]/30 bg-[#fff5ef] px-4 py-3 text-sm font-semibold text-[#8f3f1d]">
+        <div className="mb-4 border border-copper/30 bg-clay-soft px-4 py-3 text-sm font-semibold text-clay">
           Failed to load profile. Showing locally saved account info.
         </div>
       )}

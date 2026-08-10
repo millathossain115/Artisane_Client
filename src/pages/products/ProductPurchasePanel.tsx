@@ -48,7 +48,7 @@ function ProductPurchasePanel({
     <aside className="lg:sticky lg:top-28">
       <div className="border border-black/10 bg-white p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#7a3f1d]">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-clay-deep">
             {getProductCategoryName(product)}
           </p>
           {canBuy ? (
@@ -59,21 +59,21 @@ function ProductPurchasePanel({
                   : `Add ${product.name} to wishlist`
               }
               aria-pressed={isWishlisted}
-              className="grid h-10 w-10 shrink-0 place-items-center border border-black/10 transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-50"
+              className="grid h-10 w-10 shrink-0 place-items-center border border-black/10 transition hover:border-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isWishlistLoading}
               onClick={onToggleWishlist}
               type="button"
             >
               <Heart
                 className={`h-4 w-4 ${
-                  isWishlisted ? 'fill-[#8f3f1d] text-[#8f3f1d]' : ''
+                  isWishlisted ? 'fill-clay text-clay' : ''
                 }`}
               />
             </button>
           ) : null}
         </div>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{product.name}</h1>
-        <p className="mt-3 text-sm font-semibold text-[#6b5f53]">
+        <p className="mt-3 text-sm font-semibold text-muted">
           {product.brand ?? 'Artisane Studio'}
         </p>
 
@@ -83,46 +83,46 @@ function ProductPurchasePanel({
               {formatPrice(priceInfo.finalPrice)}
             </span>
             {priceInfo.hasDiscount && (
-              <span className="text-lg font-semibold text-[#8a7d71] line-through">
+              <span className="text-lg font-semibold text-muted-light line-through">
                 {formatPrice(priceInfo.originalPrice)}
               </span>
             )}
           </div>
           {priceInfo.hasDiscount && (
-            <span className="bg-[#8f3f1d] px-2.5 py-1 text-xs font-bold text-white shadow">
+            <span className="bg-clay px-2.5 py-1 text-xs font-bold text-white shadow">
               -{priceInfo.discountPercent}% OFF
             </span>
           )}
-          <span className="inline-flex items-center gap-1 border border-[#7a3f1d]/15 bg-[#f8f3ea] px-3 py-1 text-xs font-bold text-[#7a3f1d]">
-            <PackageCheck className="h-3.5 w-3.5 text-[#8f3f1d]" />
+          <span className="inline-flex items-center gap-1 border border-clay-deep/15 bg-surface-muted px-3 py-1 text-xs font-bold text-clay-deep">
+            <PackageCheck className="h-3.5 w-3.5 text-clay" />
             {product.stock} in stock
           </span>
-          <span className="inline-flex items-center gap-1 bg-[#f8f3ea] px-3 py-1 text-xs font-bold text-[#4f463d]">
-            <Star className="h-3.5 w-3.5 fill-[#c85f2f] text-[#c85f2f]" />
+          <span className="inline-flex items-center gap-1 bg-surface-muted px-3 py-1 text-xs font-bold text-ink-soft">
+            <Star className="h-3.5 w-3.5 fill-copper text-copper" />
             New
           </span>
         </div>
 
-        <p className="mt-6 text-sm leading-7 text-[#6b5f53]">
+        <p className="mt-6 text-sm leading-7 text-muted">
           {product.description ||
             'Curated craft product for studio work, gifting, and creative weekends.'}
         </p>
 
         <div className="mt-6 grid gap-3 border-y border-black/10 py-5 sm:grid-cols-2">
           <div className="flex items-start gap-3">
-            <Truck className="mt-0.5 h-5 w-5 text-[#7a3f1d]" />
+            <Truck className="mt-0.5 h-5 w-5 text-clay-deep" />
             <div>
               <p className="font-bold">Ready dispatch</p>
-              <p className="mt-1 text-xs leading-5 text-[#6b5f53]">
+              <p className="mt-1 text-xs leading-5 text-muted">
                 Packed from current stock.
               </p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <BadgeCheck className="mt-0.5 h-5 w-5 text-[#7a3f1d]" />
+            <BadgeCheck className="mt-0.5 h-5 w-5 text-clay-deep" />
             <div>
               <p className="font-bold">Curated quality</p>
-              <p className="mt-1 text-xs leading-5 text-[#6b5f53]">
+              <p className="mt-1 text-xs leading-5 text-muted">
                 Selected for craft use.
               </p>
             </div>
@@ -135,7 +135,7 @@ function ProductPurchasePanel({
             <div className="mt-2 inline-grid grid-cols-[44px_64px_44px] overflow-hidden border border-black/10 bg-white">
               <button
                 aria-label="Decrease quantity"
-                className="grid h-11 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                className="grid h-11 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={quantity <= 1 || isOutOfStock}
                 onClick={() => onUpdateQuantity(-1)}
                 type="button"
@@ -147,7 +147,7 @@ function ProductPurchasePanel({
               </span>
               <button
                 aria-label="Increase quantity"
-                className="grid h-11 place-items-center transition hover:bg-[#f8f3ea] disabled:cursor-not-allowed disabled:opacity-45"
+                className="grid h-11 place-items-center transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={quantity >= product.stock || isOutOfStock}
                 onClick={() => onUpdateQuantity(1)}
                 type="button"
@@ -161,7 +161,7 @@ function ProductPurchasePanel({
         {canBuy ? (
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <button
-              className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isOutOfStock}
               onClick={onAddToCart}
               type="button"
@@ -170,7 +170,7 @@ function ProductPurchasePanel({
               Add to cart
             </button>
             <button
-              className="inline-flex min-h-12 items-center justify-center gap-2 border border-black/10 bg-[#f8f3ea] px-5 text-sm font-bold text-[#181512] transition hover:border-[#181512] hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-black/10 bg-surface-muted px-5 text-sm font-bold text-ink transition hover:border-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isOutOfStock}
               onClick={onBuyNow}
               type="button"
@@ -180,7 +180,7 @@ function ProductPurchasePanel({
             </button>
           </div>
         ) : (
-          <p className="mt-6 bg-[#f8f3ea] px-4 py-3 text-sm font-bold text-[#6b5f53]">
+          <p className="mt-6 bg-surface-muted px-4 py-3 text-sm font-bold text-muted">
             Admin account can manage products from dashboard. Cart and checkout
             are available for customer accounts only.
           </p>

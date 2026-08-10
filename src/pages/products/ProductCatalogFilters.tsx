@@ -46,17 +46,17 @@ function ProductCatalogFilters({
       <div className="flex items-center justify-between gap-3">
         <button
           aria-expanded={isMobileFilterOpen}
-          className="flex min-h-10 flex-1 items-center gap-2 text-left text-sm font-bold text-[#181512] lg:min-h-0 lg:cursor-default"
+          className="flex min-h-10 flex-1 items-center gap-2 text-left text-sm font-bold text-ink lg:min-h-0 lg:cursor-default"
           onClick={() => setIsMobileFilterOpen((current) => !current)}
           type="button"
         >
-          <SlidersHorizontal className="h-4 w-4 text-[#7a3f1d]" />
+          <SlidersHorizontal className="h-4 w-4 text-clay-deep" />
           Filters & sort
         </button>
         {hasActiveFilters ? (
           <button
             aria-label="Clear filters"
-            className="grid h-8 w-8 place-items-center border border-black/10 text-[#7a3f1d] transition hover:border-[#181512] hover:text-[#181512]"
+            className="grid h-8 w-8 place-items-center border border-black/10 text-clay-deep transition hover:border-ink hover:text-ink"
             onClick={onClearFilters}
             type="button"
           >
@@ -74,7 +74,7 @@ function ProductCatalogFilters({
           <label className="grid min-w-0 gap-2 text-sm font-bold">
             Min price
             <input
-              className="min-h-11 w-full min-w-0 border border-black/10 bg-[#f8f3ea]/45 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512] focus:bg-white"
+              className="min-h-11 w-full min-w-0 border border-black/10 bg-surface-muted/45 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink focus:bg-white"
               min="0"
               onChange={(event) =>
                 onFilterChange({ minPrice: event.target.value })
@@ -88,7 +88,7 @@ function ProductCatalogFilters({
           <label className="grid min-w-0 gap-2 text-sm font-bold">
             Max price
             <input
-              className="min-h-11 w-full min-w-0 border border-black/10 bg-[#f8f3ea]/45 px-3 text-sm font-medium outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512] focus:bg-white"
+              className="min-h-11 w-full min-w-0 border border-black/10 bg-surface-muted/45 px-3 text-sm font-medium outline-none transition placeholder:text-muted-light focus:border-ink focus:bg-white"
               min="0"
               onChange={(event) =>
                 onFilterChange({ maxPrice: event.target.value })
@@ -105,12 +105,12 @@ function ProductCatalogFilters({
           <div className="grid gap-2">
             {stockOptions.map((option) => (
               <label
-                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-[#6b5f53]"
+                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-muted"
                 key={option.value}
               >
                 <input
                   checked={filters.stock === option.value}
-                  className="h-4 w-4 accent-[#181512]"
+                  className="h-4 w-4 accent-ink"
                   name="productStock"
                   onChange={() => onFilterChange({ stock: option.value })}
                   type="radio"
@@ -127,12 +127,12 @@ function ProductCatalogFilters({
           <div className="grid gap-2">
             {SORT_VALUES.map((sortValue) => (
               <label
-                className="flex min-h-9 cursor-pointer items-center gap-2 text-sm font-semibold text-[#6b5f53]"
+                className="flex min-h-9 cursor-pointer items-center gap-2 text-sm font-semibold text-muted"
                 key={sortValue}
               >
                 <input
                   checked={sortOption === sortValue}
-                  className="h-4 w-4 accent-[#181512]"
+                  className="h-4 w-4 accent-ink"
                   name="productSort"
                   onChange={() => onSortChange(sortValue)}
                   type="radio"
@@ -149,12 +149,12 @@ function ProductCatalogFilters({
           <div className="grid gap-2">
             {ratingOptions.map((option) => (
               <label
-                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-[#6b5f53]"
+                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-muted"
                 key={option.value || 'any'}
               >
                 <input
                   checked={filters.minRating === option.value}
-                  className="h-4 w-4 accent-[#181512]"
+                  className="h-4 w-4 accent-ink"
                   name="productRating"
                   onChange={() => onFilterChange({ minRating: option.value })}
                   type="radio"
@@ -169,10 +169,10 @@ function ProductCatalogFilters({
         <fieldset className="grid gap-2">
           <legend className="text-sm font-bold">Brand</legend>
           <div className="grid gap-2">
-            <label className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-[#6b5f53]">
+            <label className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-muted">
               <input
                 checked={!filters.brand}
-                className="h-4 w-4 accent-[#181512]"
+                className="h-4 w-4 accent-ink"
                 name="productBrand"
                 onChange={() => onFilterChange({ brand: '' })}
                 type="radio"
@@ -182,12 +182,12 @@ function ProductCatalogFilters({
             </label>
             {brandOptions.map((brand) => (
               <label
-                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-[#6b5f53]"
+                className="flex min-h-8 cursor-pointer items-center gap-2 text-sm font-semibold text-muted"
                 key={brand}
               >
                 <input
                   checked={filters.brand === brand}
-                  className="h-4 w-4 accent-[#181512]"
+                  className="h-4 w-4 accent-ink"
                   name="productBrand"
                   onChange={() => onFilterChange({ brand })}
                   type="radio"

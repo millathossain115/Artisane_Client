@@ -14,22 +14,22 @@ function PromoBannerHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5">
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center bg-[#f8f3ea] text-[#8f3f1d]">
+        <span className="grid h-11 w-11 place-items-center bg-surface-muted text-clay">
           <Flame className="h-6 w-6" />
         </span>
         <div>
-          <h2 className="text-xl font-bold text-[#181512]">
+          <h2 className="text-xl font-bold text-ink">
             Promotional Banners Manager
           </h2>
-          <p className="text-xs text-[#6b5f53]">
+          <p className="text-xs text-muted">
             Customize separate configurations for Flash Sale Banner and
             Voucher Card.
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 border border-black/10 bg-[#f8f3ea] px-4 py-2.5">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#181512]">
+      <div className="flex items-center gap-3 border border-black/10 bg-surface-muted px-4 py-2.5">
+        <span className="text-xs font-bold uppercase tracking-wider text-ink">
           Global Master Status:
         </span>
         <label className="relative inline-flex cursor-pointer items-center">
@@ -41,7 +41,7 @@ function PromoBannerHeader({
             }
             type="checkbox"
           />
-          <div className="h-5 w-9 rounded-full bg-gray-300 transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#8f3f1d] peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none" />
+          <div className="h-5 w-9 rounded-full bg-gray-300 transition-all after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-clay peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none" />
         </label>
         <span
           className={`text-xs font-bold uppercase ${

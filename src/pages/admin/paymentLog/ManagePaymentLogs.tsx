@@ -95,7 +95,7 @@ function getStatusBadge(status: IPaymentLogItem['status']) {
   switch (status) {
     case 'Paid':
       return (
-        <span className="inline-flex items-center gap-1.5 bg-[#effaf3] px-2 py-1 text-xs font-bold text-[#1f6b43]">
+        <span className="inline-flex items-center gap-1.5 bg-success-soft px-2 py-1 text-xs font-bold text-success">
           <CheckCircle2 className="h-3.5 w-3.5" />
           Paid
         </span>
@@ -103,21 +103,21 @@ function getStatusBadge(status: IPaymentLogItem['status']) {
     case 'Failed':
     case 'Cancelled':
       return (
-        <span className="inline-flex items-center gap-1.5 bg-[#fff5ef] px-2 py-1 text-xs font-bold text-[#8f3f1d]">
+        <span className="inline-flex items-center gap-1.5 bg-clay-soft px-2 py-1 text-xs font-bold text-clay">
           <XCircle className="h-3.5 w-3.5" />
           {status}
         </span>
       )
     case 'Refunded':
       return (
-        <span className="inline-flex items-center gap-1.5 bg-[#eef3ff] px-2 py-1 text-xs font-bold text-[#27408b]">
+        <span className="inline-flex items-center gap-1.5 bg-info-soft px-2 py-1 text-xs font-bold text-info">
           <RefreshCw className="h-3.5 w-3.5" />
           Refunded
         </span>
       )
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+        <span className="inline-flex items-center gap-1.5 bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
           <Clock className="h-3.5 w-3.5" />
           Pending
         </span>
@@ -225,8 +225,8 @@ function ManagePaymentLogs() {
           <div
             className={`flex items-start justify-between gap-3 border px-5 py-3 text-sm font-bold ${
               message.type === 'success'
-                ? 'border-[#1f6b43]/25 bg-[#effaf3] text-[#1f6b43]'
-                : 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
+                ? 'border-success/25 bg-success-soft text-success'
+                : 'border-copper/30 bg-clay-soft text-clay'
             }`}
           >
             <span>{message.text}</span>
@@ -244,36 +244,36 @@ function ManagePaymentLogs() {
         <section className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
           <div className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">
                 Tracked payments
               </p>
-              <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
                 <Receipt className="h-5 w-5" />
               </span>
             </div>
             {isStatsLoading ? (
-              <div className="mt-4 h-8 w-20 animate-pulse bg-[#f1dfc8]" />
+              <div className="mt-4 h-8 w-20 animate-pulse bg-clay-paper" />
             ) : (
               <p className="mt-4 truncate text-3xl font-bold">
                 {stats?.totalLogs ?? 0}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               Rows from logs or orders.
             </p>
           </div>
 
           <div className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">
                 Paid revenue
               </p>
-              <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
                 <Coins className="h-5 w-5" />
               </span>
             </div>
             {isStatsLoading ? (
-              <div className="mt-4 h-8 w-28 animate-pulse bg-[#f1dfc8]" />
+              <div className="mt-4 h-8 w-28 animate-pulse bg-clay-paper" />
             ) : (
               <p
                 className="mt-4 truncate text-3xl font-bold"
@@ -282,47 +282,47 @@ function ManagePaymentLogs() {
                 {formatPaymentAmount(stats?.totalRevenue ?? 0)}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6b5f53]">Paid orders only.</p>
+            <p className="mt-1 text-sm text-muted">Paid orders only.</p>
           </div>
 
           <div className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">
                 Success rate
               </p>
-              <span className="grid h-10 w-10 place-items-center bg-[#effaf3] text-[#1f6b43]">
+              <span className="grid h-10 w-10 place-items-center bg-success-soft text-success">
                 <ShieldCheck className="h-5 w-5" />
               </span>
             </div>
             {isStatsLoading ? (
-              <div className="mt-4 h-8 w-24 animate-pulse bg-[#f1dfc8]" />
+              <div className="mt-4 h-8 w-24 animate-pulse bg-clay-paper" />
             ) : (
-              <p className="mt-4 truncate text-3xl font-bold text-[#1f6b43]">
+              <p className="mt-4 truncate text-3xl font-bold text-success">
                 {stats?.successRate ?? 0}%
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               {stats?.paidLogs ?? 0} paid records.
             </p>
           </div>
 
           <div className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6b5f53]">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">
                 Failed attempts
               </p>
-              <span className="grid h-10 w-10 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+              <span className="grid h-10 w-10 place-items-center bg-clay-soft text-clay">
                 <AlertCircle className="h-5 w-5" />
               </span>
             </div>
             {isStatsLoading ? (
-              <div className="mt-4 h-8 w-20 animate-pulse bg-[#f1dfc8]" />
+              <div className="mt-4 h-8 w-20 animate-pulse bg-clay-paper" />
             ) : (
-              <p className="mt-4 truncate text-3xl font-bold text-[#8f3f1d]">
+              <p className="mt-4 truncate text-3xl font-bold text-clay">
                 {stats?.failedLogs ?? 0}
               </p>
             )}
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               Refunded: {stats?.refundedLogs ?? 0}
             </p>
           </div>
@@ -331,12 +331,12 @@ function ManagePaymentLogs() {
         <section className="border border-black/10 bg-white">
           <div className="flex flex-col gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
                 <Database className="h-4 w-4" />
               </span>
               <div>
                 <h2 className="text-xl font-bold">Payment audit</h2>
-                <p className="mt-0.5 text-xs font-semibold text-[#6b5f53]">
+                <p className="mt-0.5 text-xs font-semibold text-muted">
                   {meta?.total ?? logs.length} payment records found.
                 </p>
               </div>
@@ -344,7 +344,7 @@ function ManagePaymentLogs() {
 
             <div className="flex flex-wrap gap-2">
               <button
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:cursor-wait disabled:opacity-60"
                 disabled={isFetching || isSyncing}
                 onClick={handleRefresh}
                 type="button"
@@ -355,7 +355,7 @@ function ManagePaymentLogs() {
                 Refresh
               </button>
               <button
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-[#181512] bg-[#181512] px-3 text-xs font-bold text-white transition hover:border-[#8f3f1d] hover:bg-[#8f3f1d] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-ink bg-ink px-3 text-xs font-bold text-white transition hover:border-clay hover:bg-clay disabled:cursor-wait disabled:opacity-60"
                 disabled={isSyncing}
                 onClick={handleSync}
                 type="button"
@@ -369,7 +369,7 @@ function ManagePaymentLogs() {
           </div>
 
           {isError ? (
-            <div className="border-b border-[#c85f2f]/30 bg-[#fff5ef] px-5 py-3 text-sm font-bold text-[#8f3f1d]">
+            <div className="border-b border-copper/30 bg-clay-soft px-5 py-3 text-sm font-bold text-clay">
               Failed to load payment logs.
             </div>
           ) : null}
@@ -378,9 +378,9 @@ function ManagePaymentLogs() {
             <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
               <span className="text-xs font-bold">Search payments</span>
               <span className="relative">
-                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7a3f1d]" />
+                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
                 <input
-                  className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+                  className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
                   onChange={(event) => {
                     setSearch(event.target.value)
                     setPage(1)
@@ -394,7 +394,7 @@ function ManagePaymentLogs() {
             <label className="grid gap-1.5">
               <span className="text-xs font-bold">Payment status</span>
               <select
-                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
                 onChange={(event) => {
                   setStatusFilter(event.target.value)
                   setPage(1)
@@ -413,7 +413,7 @@ function ManagePaymentLogs() {
             <label className="grid gap-1.5">
               <span className="text-xs font-bold">Payment method</span>
               <select
-                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
                 onChange={(event) => {
                   setPaymentMethodFilter(event.target.value)
                   setPage(1)
@@ -432,7 +432,7 @@ function ManagePaymentLogs() {
             <div className="grid gap-1.5">
               <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
               <button
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
                 onClick={resetFilters}
                 type="button"
               >
@@ -481,14 +481,14 @@ function ManagePaymentLogs() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <Link
-                          className="block truncate font-mono text-xs font-bold text-[#181512] hover:text-[#7a3f1d] hover:underline"
+                          className="block truncate font-mono text-xs font-bold text-ink hover:text-clay-deep hover:underline"
                           to={getPaymentLogDetailUrl(log)}
                         >
                           {log.transactionId}
                         </Link>
                         {log.orderId?.orderNumber ? (
                           <Link
-                            className="mt-1 block text-xs font-bold text-[#7a3f1d] hover:underline"
+                            className="mt-1 block text-xs font-bold text-clay-deep hover:underline"
                             to={getPaymentLogDetailUrl(log)}
                           >
                             {log.orderId.orderNumber}
@@ -504,23 +504,23 @@ function ManagePaymentLogs() {
                       <p className="truncate text-sm font-bold">
                         {getCustomerName(log)}
                       </p>
-                      <p className="truncate text-xs text-[#6b5f53]">
+                      <p className="truncate text-xs text-muted">
                         {getCustomerEmail(log) || 'No email'}
                       </p>
                     </div>
 
                     <div className="mt-3 flex flex-wrap gap-2">
                       {getStatusBadge(log.status)}
-                      <span className="inline-flex items-center gap-1.5 bg-[#f8f3ea] px-2 py-1 text-xs font-bold text-[#181512]">
-                        <CreditCard className="h-3.5 w-3.5 text-[#7a3f1d]" />
+                      <span className="inline-flex items-center gap-1.5 bg-surface-muted px-2 py-1 text-xs font-bold text-ink">
+                        <CreditCard className="h-3.5 w-3.5 text-clay-deep" />
                         {formatPaymentMethod(log.paymentMethod)}
                       </span>
-                      <span className="bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                      <span className="bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
                         {log.source === 'order' ? 'Order' : 'Payment log'}
                       </span>
                     </div>
 
-                    <p className="mt-3 border-t border-black/10 pt-3 text-xs font-semibold text-[#6b5f53]">
+                    <p className="mt-3 border-t border-black/10 pt-3 text-xs font-semibold text-muted">
                       {formatOrderDate(log.createdAt)}
                     </p>
                   </article>
@@ -529,7 +529,7 @@ function ManagePaymentLogs() {
 
               <div className="hidden overflow-hidden lg:block">
                 <table className="w-full table-fixed border-collapse text-left text-sm">
-                  <thead className="bg-[#f8f3ea] text-xs uppercase text-[#6b5f53]">
+                  <thead className="bg-surface-muted text-xs uppercase text-muted">
                     <tr>
                       <th className="w-[24%] px-3 py-3 2xl:px-5">
                         Transaction
@@ -544,12 +544,12 @@ function ManagePaymentLogs() {
                   <tbody>
                     {logs.map((log) => (
                       <tr
-                        className="border-t border-black/10 transition hover:bg-[#f8f3ea]"
+                        className="border-t border-black/10 transition hover:bg-surface-muted"
                         key={log._id}
                       >
                         <td className="min-w-0 px-3 py-4 2xl:px-5">
                           <Link
-                            className="block truncate font-mono text-xs font-bold text-[#181512] hover:text-[#7a3f1d] hover:underline"
+                            className="block truncate font-mono text-xs font-bold text-ink hover:text-clay-deep hover:underline"
                             title={log.transactionId}
                             to={getPaymentLogDetailUrl(log)}
                           >
@@ -557,7 +557,7 @@ function ManagePaymentLogs() {
                           </Link>
                           {log.orderId?.orderNumber ? (
                             <Link
-                              className="mt-1 block text-xs font-bold text-[#7a3f1d] hover:underline"
+                              className="mt-1 block text-xs font-bold text-clay-deep hover:underline"
                               to={getPaymentLogDetailUrl(log)}
                             >
                               {log.orderId.orderNumber}
@@ -572,7 +572,7 @@ function ManagePaymentLogs() {
                             {getCustomerName(log)}
                           </p>
                           <p
-                            className="mt-1 truncate text-xs text-[#6b5f53]"
+                            className="mt-1 truncate text-xs text-muted"
                             title={getCustomerEmail(log) || 'No email'}
                           >
                             {getCustomerEmail(log) || 'No email'}
@@ -580,10 +580,10 @@ function ManagePaymentLogs() {
                         </td>
                         <td className="min-w-0 px-2 py-4 2xl:px-4">
                           <span
-                            className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs font-bold text-[#181512]"
+                            className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs font-bold text-ink"
                             title={formatPaymentMethod(log.paymentMethod)}
                           >
-                            <CreditCard className="h-3.5 w-3.5 shrink-0 text-[#7a3f1d]" />
+                            <CreditCard className="h-3.5 w-3.5 shrink-0 text-clay-deep" />
                             <span className="truncate">
                               {formatPaymentMethod(log.paymentMethod)}
                             </span>
@@ -596,7 +596,7 @@ function ManagePaymentLogs() {
                           {formatPaymentAmount(log.amount, log.currency)}
                         </td>
                         <td
-                          className="truncate px-2 py-4 text-[#6b5f53] 2xl:px-4"
+                          className="truncate px-2 py-4 text-muted 2xl:px-4"
                           title={formatOrderDate(log.createdAt)}
                         >
                           {formatOrderDate(log.createdAt)}
@@ -610,12 +610,12 @@ function ManagePaymentLogs() {
           )}
 
           <div className="flex flex-col gap-2 border-t border-black/10 px-4 py-3 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs font-semibold text-[#6b5f53]">
+            <p className="text-xs font-semibold text-muted">
               Page {meta?.page ?? page} of {meta?.totalPage ?? 1}
             </p>
             <div className="flex gap-2">
               <button
-                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={page <= 1}
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 type="button"
@@ -623,7 +623,7 @@ function ManagePaymentLogs() {
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
-                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-8 w-8 items-center justify-center border border-black/10 transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
                 disabled={page >= (meta?.totalPage ?? 1)}
                 onClick={() => setPage((current) => current + 1)}
                 type="button"

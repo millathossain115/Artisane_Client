@@ -31,9 +31,9 @@ function CategoryTableFilters({
       <label className="grid gap-1.5 text-xs font-bold sm:col-span-2 xl:col-span-1">
         Search categories
         <span className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6b5f53]" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
           <input
-            className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
             onChange={(event) => onSearchTermChange(event.target.value)}
             placeholder="Name, slug, description, or ID"
             type="search"
@@ -45,7 +45,7 @@ function CategoryTableFilters({
       <label className="grid gap-1.5 text-xs font-bold">
         Sort
         <select
-          className="min-h-9 w-full border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+          className="min-h-9 w-full border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
           onChange={(event) =>
             onSortFilterChange(event.target.value as SortFilter)
           }
@@ -61,7 +61,7 @@ function CategoryTableFilters({
       <label className="grid gap-1.5 text-xs font-bold">
         Rows
         <select
-          className="min-h-9 w-full border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-[#181512]"
+          className="min-h-9 w-full border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
           onChange={(event) => onPageSizeChange(Number(event.target.value))}
           value={pageSize}
         >
@@ -76,7 +76,7 @@ function CategoryTableFilters({
       <div className="grid gap-1.5">
         <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
         <button
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold text-[#181512] transition hover:border-[#181512] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold text-ink transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-45"
           disabled={!hasActiveFilters}
           onClick={onResetFilters}
           type="button"

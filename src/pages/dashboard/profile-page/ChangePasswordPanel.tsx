@@ -64,12 +64,12 @@ function ChangePasswordPanel() {
     <section className="w-full border border-black/10 bg-white p-5 transition">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+          <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
             <h2 className="text-2xl font-bold">Security</h2>
-            <p className="mt-1 text-sm text-[#6b5f53]">
+            <p className="mt-1 text-sm text-muted">
               Change your account password.
             </p>
           </div>
@@ -79,10 +79,10 @@ function ChangePasswordPanel() {
       <form className="mt-5 grid gap-5 md:grid-cols-2" onSubmit={handleSubmit}>
         <label className="grid gap-2 text-sm font-bold md:col-span-2">
           Current password
-          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-[#181512]">
-            <LockKeyhole className="h-4 w-4 text-[#7a3f1d]" />
+          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
+            <LockKeyhole className="h-4 w-4 text-clay-deep" />
             <input
-              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-[#8a7d71]"
+              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
               onChange={(event) => setCurrentPassword(event.target.value)}
               placeholder="Enter current password"
               required
@@ -91,7 +91,7 @@ function ChangePasswordPanel() {
             />
             <button
               aria-label="Show password fields"
-              className="text-[#6b5f53] transition hover:text-[#181512]"
+              className="text-muted transition hover:text-ink"
               onClick={() => setShowPassword((current) => !current)}
               type="button"
             >
@@ -102,10 +102,10 @@ function ChangePasswordPanel() {
 
         <label className="grid gap-2 text-sm font-bold">
           New password
-          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-[#181512]">
-            <LockKeyhole className="h-4 w-4 text-[#7a3f1d]" />
+          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
+            <LockKeyhole className="h-4 w-4 text-clay-deep" />
             <input
-              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-[#8a7d71]"
+              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
               minLength={8}
               onChange={(event) => setNewPassword(event.target.value)}
               placeholder="Create password"
@@ -119,10 +119,10 @@ function ChangePasswordPanel() {
 
         <label className="grid gap-2 text-sm font-bold">
           Confirm password
-          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-[#181512]">
-            <LockKeyhole className="h-4 w-4 text-[#7a3f1d]" />
+          <span className="flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
+            <LockKeyhole className="h-4 w-4 text-clay-deep" />
             <input
-              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-[#8a7d71]"
+              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
               minLength={8}
               onChange={(event) => setConfirmPassword(event.target.value)}
               placeholder="Repeat password"
@@ -132,7 +132,7 @@ function ChangePasswordPanel() {
             />
           </span>
           {confirmPassword && !isConfirmValid ? (
-            <span className="text-xs font-bold text-red-700">
+            <span className="text-xs font-bold text-danger">
               Passwords do not match.
             </span>
           ) : null}
@@ -142,8 +142,8 @@ function ChangePasswordPanel() {
           <p
             className={`md:col-span-2 border px-3 py-2 text-xs font-semibold ${
               error
-                ? 'border-red-200 bg-red-50 text-red-700'
-                : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                ? 'border-danger/20 bg-danger-soft text-danger'
+                : 'border-success/20 bg-success-soft text-success'
             }`}
           >
             {error || status}
@@ -152,7 +152,7 @@ function ChangePasswordPanel() {
 
         <div className="md:col-span-2">
           <button
-            className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#181512] px-5 text-sm font-bold text-white transition hover:bg-[#7a3f1d] disabled:pointer-events-none disabled:opacity-60"
+            className="inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-sm font-bold text-white transition hover:bg-clay-deep disabled:pointer-events-none disabled:opacity-60"
             disabled={
               isSubmitting ||
               !currentPassword ||

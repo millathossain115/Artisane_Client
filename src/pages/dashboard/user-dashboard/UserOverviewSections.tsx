@@ -110,11 +110,11 @@ function UserOverviewSections({
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold">Current order</h2>
-              <p className="mt-1 text-sm text-[#6b5f53]">
+              <p className="mt-1 text-sm text-muted">
                 Latest order status at a glance.
               </p>
             </div>
-            <span className="grid h-10 w-10 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+            <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
               <Truck className="h-5 w-5" />
             </span>
           </div>
@@ -124,7 +124,7 @@ function UserOverviewSections({
           ) : currentOrder ? (
             <div className="mt-5 grid gap-5 border-t border-black/10 pt-5 md:grid-cols-[76px_1fr_auto] md:items-center">
               <Link
-                className="grid h-20 w-20 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d] transition hover:opacity-80"
+                className="grid h-20 w-20 place-items-center overflow-hidden bg-surface-muted text-clay-deep transition hover:opacity-80"
                 to={getOrderUrl(currentOrder)}
               >
                 {getAssetUrl(getOrderItemImage(currentOrder.items?.[0])) ? (
@@ -141,7 +141,7 @@ function UserOverviewSections({
               </Link>
               <div className="min-w-0">
                 <Link
-                  className="text-lg font-bold text-[#7a3f1d] hover:underline"
+                  className="text-lg font-bold text-clay-deep hover:underline"
                   to={getOrderUrl(currentOrder)}
                 >
                   {formatOrderId(currentOrder._id)}
@@ -150,23 +150,23 @@ function UserOverviewSections({
                   {getOrderItemName(currentOrder.items?.[0])}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="bg-[#f1dfc8] px-2 py-1 text-xs font-bold text-[#7a3f1d]">
+                  <span className="bg-clay-paper px-2 py-1 text-xs font-bold text-clay-deep">
                     {formatOrderStatus(currentOrder.orderStatus)}
                   </span>
-                  <span className="text-xs font-semibold text-[#6b5f53]">
+                  <span className="text-xs font-semibold text-muted">
                     Placed {formatOrderDate(currentOrder.createdAt)}
                   </span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 md:justify-end">
                 <Link
-                  className="inline-flex min-h-10 items-center justify-center bg-[#181512] px-4 text-xs font-bold text-white transition hover:bg-[#7a3f1d]"
+                  className="inline-flex min-h-10 items-center justify-center bg-ink px-4 text-xs font-bold text-white transition hover:bg-clay-deep"
                   to={getOrderUrl(currentOrder)}
                 >
                   Track order
                 </Link>
                 <Link
-                  className="inline-flex min-h-10 items-center justify-center border border-black/10 px-4 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                  className="inline-flex min-h-10 items-center justify-center border border-black/10 px-4 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
                   to="/dashboard/orders"
                 >
                   All orders
@@ -175,16 +175,16 @@ function UserOverviewSections({
             </div>
           ) : (
             <div className="mt-5 flex items-start gap-4 border-t border-black/10 pt-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center bg-surface-muted text-clay-deep">
                 <ReceiptText className="h-5 w-5" />
               </span>
               <div>
                 <p className="font-bold">No orders yet</p>
-                <p className="mt-1 text-sm text-[#6b5f53]">
+                <p className="mt-1 text-sm text-muted">
                   Your latest order will appear here after checkout.
                 </p>
                 <Link
-                  className="mt-4 inline-flex min-h-10 items-center justify-center bg-[#181512] px-4 text-xs font-bold text-white transition hover:bg-[#7a3f1d]"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center bg-ink px-4 text-xs font-bold text-white transition hover:bg-clay-deep"
                   to="/products"
                 >
                   Start shopping
@@ -198,12 +198,12 @@ function UserOverviewSections({
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold">Saved products</h2>
-              <p className="mt-1 text-sm text-[#6b5f53]">
+              <p className="mt-1 text-sm text-muted">
                 {formatCount(totalWishlistItems)} item(s) in wishlist.
               </p>
             </div>
             <Link
-              className="inline-flex items-center gap-2 border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+              className="inline-flex items-center gap-2 border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
               to="/dashboard/wishlist"
             >
               Wishlist
@@ -221,13 +221,13 @@ function UserOverviewSections({
 
                 return (
                   <Link
-                    className="grid grid-cols-[64px_1fr] gap-3 border border-black/10 p-3 transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+                    className="grid grid-cols-[64px_1fr] gap-3 border border-black/10 p-3 transition hover:border-ink hover:bg-surface-muted"
                     key={item._id}
                     to={
                       product ? getProductUrl(product) : '/dashboard/wishlist'
                     }
                   >
-                    <span className="grid h-16 w-16 place-items-center overflow-hidden bg-[#f8f3ea] text-[#7a3f1d]">
+                    <span className="grid h-16 w-16 place-items-center overflow-hidden bg-surface-muted text-clay-deep">
                       {imageUrl ? (
                         <img
                           alt={product?.name ?? 'Wishlist product'}
@@ -242,7 +242,7 @@ function UserOverviewSections({
                       <span className="line-clamp-2 text-sm font-bold">
                         {product?.name ?? 'Product unavailable'}
                       </span>
-                      <span className="mt-2 block text-sm font-bold text-[#7a3f1d]">
+                      <span className="mt-2 block text-sm font-bold text-clay-deep">
                         {formatPrice(product?.price ?? 0)}
                       </span>
                     </span>
@@ -251,12 +251,12 @@ function UserOverviewSections({
               })
             ) : (
               <div className="flex gap-4 border border-black/10 p-4 sm:col-span-2">
-                <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#f8f3ea] text-[#7a3f1d]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center bg-surface-muted text-clay-deep">
                   <Heart className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-bold">No saved products</p>
-                  <p className="mt-1 text-sm text-[#6b5f53]">
+                  <p className="mt-1 text-sm text-muted">
                     Save products from the shop to revisit them here.
                   </p>
                 </div>
@@ -265,14 +265,14 @@ function UserOverviewSections({
           </div>
 
           {hasWishlistError ? (
-            <p className="mt-4 border-t border-[#c85f2f]/30 pt-3 text-sm font-bold text-[#8f3f1d]">
+            <p className="mt-4 border-t border-copper/30 pt-3 text-sm font-bold text-clay">
               Wishlist preview unavailable.
             </p>
           ) : null}
         </section>
       </div>
 
-      <aside className="border border-black/10 bg-[#181512] p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
+      <aside className="border border-black/10 bg-ink p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
         <h2 className="text-2xl font-bold">Account shortcuts</h2>
         <p className="mt-1 text-sm text-white/65">
           Standard account pages in one place.
@@ -284,15 +284,15 @@ function UserOverviewSections({
 
             return (
               <Link
-                className="flex min-h-12 items-center justify-between gap-2 border border-white/10 px-3 text-sm font-bold transition hover:border-[#f1c9a6] hover:bg-white/10"
+                className="flex min-h-12 items-center justify-between gap-2 border border-white/10 px-3 text-sm font-bold transition hover:border-peach hover:bg-white/10"
                 key={link.href}
                 to={link.href}
               >
                 <span className="inline-flex min-w-0 items-center gap-2">
-                  <Icon className="h-4 w-4 text-[#f1c9a6]" />
+                  <Icon className="h-4 w-4 text-peach" />
                   <span className="truncate">{link.label}</span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#f1c9a6]" />
+                <ArrowUpRight className="h-4 w-4 text-peach" />
               </Link>
             )
           })}

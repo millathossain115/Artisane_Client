@@ -43,11 +43,11 @@ function ReviewableProductCard({
   }
 
   return (
-    <article className="border border-black/10 bg-white p-3.5">
+    <article className="border border-black/10 bg-white p-3.5 shadow-[0_14px_28px_rgba(24,21,18,0.05)] transition hover:border-clay-deep/35">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex gap-3">
           <Link
-            className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden bg-[#f8f3ea]"
+            className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden bg-surface-muted"
             to={getProductUrl(product)}
           >
             {imageUrl ? (
@@ -57,25 +57,25 @@ function ReviewableProductCard({
                 src={imageUrl}
               />
             ) : (
-              <ImageOff className="h-5 w-5 text-[#7a3f1d]" />
+              <ImageOff className="h-5 w-5 text-clay-deep" />
             )}
           </Link>
 
           <div>
             <Link
-              className="line-clamp-1 font-bold transition hover:text-[#7a3f1d]"
+              className="line-clamp-1 font-bold transition hover:text-clay-deep"
               to={getProductUrl(product)}
             >
               {product.name}
             </Link>
-            <p className="text-xs text-[#6b5f53]">
+            <p className="text-xs text-muted">
               {getProductCategoryName(product)}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="bg-[#effaf3] px-1.5 py-0.5 text-xs font-bold text-[#1f6b43]">
+              <span className="bg-success-soft px-1.5 py-0.5 text-xs font-bold text-success">
                 {formatPrice(product.price)}
               </span>
-              <span className="bg-[#f8f3ea] px-1.5 py-0.5 text-[11px] font-semibold text-[#6b5f53]">
+              <span className="bg-surface-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted">
                 Purchased & Delivered
               </span>
             </div>
@@ -83,7 +83,7 @@ function ReviewableProductCard({
         </div>
 
         <Link
-          className="inline-flex h-8 shrink-0 items-center justify-center border border-black/10 px-2.5 text-xs font-bold transition hover:border-[#181512] hover:bg-[#f8f3ea]"
+          className="inline-flex h-8 shrink-0 items-center justify-center border border-black/10 px-2.5 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
           to={getOrderUrl(orderId)}
         >
           View order details
@@ -97,7 +97,7 @@ function ReviewableProductCard({
             {Array.from({ length: 5 }).map((_, index) => (
               <button
                 aria-label={`Rate ${index + 1} star`}
-                className="grid h-7 w-7 place-items-center border border-black/10 transition hover:border-[#181512]"
+                className="grid h-7 w-7 place-items-center border border-black/10 transition hover:border-ink"
                 key={index}
                 onClick={() => onChangeRating(index + 1)}
                 type="button"
@@ -105,8 +105,8 @@ function ReviewableProductCard({
                 <Star
                   className={`h-3.5 w-3.5 ${
                     index < draftRating
-                      ? 'fill-[#7a3f1d] text-[#7a3f1d]'
-                      : 'text-[#d2c5b5]'
+                      ? 'fill-clay-deep text-clay-deep'
+                      : 'text-line'
                   }`}
                 />
               </button>
@@ -117,7 +117,7 @@ function ReviewableProductCard({
         <label className="mt-2.5 grid gap-1">
           <span className="text-xs font-bold">Comment</span>
           <textarea
-            className="min-h-16 resize-y border border-black/10 px-2.5 py-2 text-xs font-medium leading-5 outline-none transition placeholder:text-[#8a7d71] focus:border-[#181512]"
+            className="min-h-16 resize-y border border-black/10 px-2.5 py-2 text-xs font-medium leading-5 outline-none transition placeholder:text-muted-light focus:border-ink"
             maxLength={1000}
             onChange={(event) => onChangeComment(event.target.value)}
             placeholder="Share how the product felt, looked, and shipped."
@@ -128,7 +128,7 @@ function ReviewableProductCard({
 
         <div className="mt-2.5 flex justify-end">
           <button
-            className="inline-flex min-h-9 items-center justify-center gap-2 bg-[#181512] px-3.5 text-xs font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-9 items-center justify-center gap-2 bg-ink px-3.5 text-xs font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-50"
             disabled={saving}
             onClick={() => setShowConfirmModal(true)}
             type="button"
@@ -149,9 +149,9 @@ function ReviewableProductCard({
             className="fixed inset-0 bg-black/50 transition-opacity"
             onClick={() => setShowConfirmModal(false)}
           />
-          <div className="relative w-full max-w-md border border-black/10 bg-[#f6f0e5] p-6 text-[#181512] shadow-2xl">
+          <div className="relative w-full max-w-md border border-black/10 bg-canvas p-6 text-ink shadow-2xl">
             <button
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-[#181512] transition hover:bg-[#181512] hover:text-white"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center border border-black/10 bg-white text-ink transition hover:bg-ink hover:text-white"
               onClick={() => setShowConfirmModal(false)}
               type="button"
             >
@@ -159,12 +159,12 @@ function ReviewableProductCard({
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#8f3f1d] text-white">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-clay text-white">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="text-lg font-bold">Submit Public Review?</h3>
-                <p className="text-xs text-[#6b5f53]">
+                <p className="text-xs text-muted">
                   Your review will be publicly visible to all shoppers.
                 </p>
               </div>
@@ -174,16 +174,16 @@ function ReviewableProductCard({
               <p className="font-bold text-sm">{product.name}</p>
               <div className="mt-2 flex items-center gap-2">
                 <div className="flex gap-1">{renderStars(draftRating)}</div>
-                <span className="text-xs font-bold text-[#8f3f1d]">
+                <span className="text-xs font-bold text-clay">
                   {draftRating}/5
                 </span>
               </div>
               {draftComment.trim() ? (
-                <p className="mt-2 border border-black/10 bg-white p-3 text-xs italic leading-relaxed text-[#4f463d]">
+                <p className="mt-2 border border-black/10 bg-white p-3 text-xs italic leading-relaxed text-ink-soft">
                   &ldquo;{draftComment.trim()}&rdquo;
                 </p>
               ) : (
-                <p className="mt-2 text-xs italic text-[#8a7d71]">
+                <p className="mt-2 text-xs italic text-muted-light">
                   (No comment provided)
                 </p>
               )}
@@ -191,14 +191,14 @@ function ReviewableProductCard({
 
             <div className="mt-6 flex justify-end gap-2">
               <button
-                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-[#181512]"
+                className="min-h-11 border border-black/10 bg-white px-4 text-sm font-bold transition hover:border-ink"
                 onClick={() => setShowConfirmModal(false)}
                 type="button"
               >
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#8f3f1d] px-4 text-sm font-bold text-white transition hover:bg-[#181512]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 bg-clay px-4 text-sm font-bold text-white transition hover:bg-ink"
                 onClick={handleConfirmSubmit}
                 type="button"
               >

@@ -13,11 +13,11 @@ type OrderCustomerReceiptProps = {
 function OrderCustomerReceipt({ order }: OrderCustomerReceiptProps) {
   return (
     <section className="mt-5 border border-black/10 bg-white">
-      <div className="flex items-center gap-2 border-b border-black/10 bg-[#f8f3ea] px-3 py-2">
-        <span className="grid h-7 w-7 place-items-center bg-white text-[#7a3f1d]">
+      <div className="flex items-center gap-2 border-b border-black/10 bg-surface-muted px-3 py-2">
+        <span className="grid h-7 w-7 place-items-center bg-white text-clay-deep">
           <UserRound className="h-3.5 w-3.5" />
         </span>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
           Customer receipt
         </p>
       </div>

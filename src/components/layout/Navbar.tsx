@@ -20,13 +20,13 @@ function Navbar({ fullWidth = false }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#fffaf2]/92 shadow-[0_10px_30px_rgba(24,21,18,0.06)] backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-paper/92 shadow-[0_10px_30px_rgba(24,21,18,0.06)] backdrop-blur">
         <div className={containerClass}>
           <button
             aria-controls="mobile-navigation"
             aria-expanded={isMobileMenuOpen}
             aria-label="Open menu"
-            className="grid h-10 w-10 place-items-center border border-black/10 bg-white/70 text-[#181512] transition hover:bg-white lg:hidden"
+            className="grid h-10 w-10 place-items-center border border-black/10 bg-white/70 text-ink transition hover:bg-white lg:hidden"
             onClick={() => setIsMobileMenuOpen(true)}
             type="button"
           >
@@ -34,7 +34,7 @@ function Navbar({ fullWidth = false }: NavbarProps) {
           </button>
 
           <Link className="flex items-center gap-3" to="/">
-            <span className="grid h-10 w-10 place-items-center bg-[#181512] text-base font-bold text-white">
+            <span className="grid h-10 w-10 place-items-center bg-ink text-base font-bold text-white">
               A
             </span>
             <span className="font-display text-2xl font-bold">Artisane</span>

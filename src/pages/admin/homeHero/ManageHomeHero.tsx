@@ -287,16 +287,16 @@ function ManageHomeHero() {
       <form className="space-y-4" onSubmit={handleSubmit}>
         <section className="border border-black/10 bg-white p-3 sm:p-4">
           <div className="grid gap-2 md:grid-cols-3">
-            <label className="flex items-center justify-between gap-3 border border-black/10 bg-[#f8f3ea] px-3 py-2 text-xs font-bold">
+            <label className="flex items-center justify-between gap-3 border border-black/10 bg-surface-muted px-3 py-2 text-xs font-bold">
               <span>
                 <span className="block">Hero status</span>
-                <span className="mt-0.5 block text-[11px] font-semibold text-[#6b5f53]">
+                <span className="mt-0.5 block text-[11px] font-semibold text-muted">
                   {isActive ? 'Visible on homepage' : 'Fallback hero shown'}
                 </span>
               </span>
               <input
                 checked={isActive}
-                className="h-4 w-4 accent-[#181512]"
+                className="h-4 w-4 accent-ink"
                 onChange={(event) => setIsActive(event.target.checked)}
                 type="checkbox"
               />
@@ -305,7 +305,7 @@ function ManageHomeHero() {
             <label className="grid gap-1.5 text-xs font-bold">
               Autoplay seconds
               <input
-                className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-[#181512]"
+                className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-ink"
                 max="10"
                 min="1"
                 onChange={(event) =>
@@ -321,7 +321,7 @@ function ManageHomeHero() {
             <label className="grid gap-1.5 text-xs font-bold">
               Fade milliseconds
               <input
-                className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-[#181512]"
+                className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-ink"
                 max="1500"
                 min="300"
                 onChange={(event) => setFadeMs(Number(event.target.value))}
@@ -335,8 +335,8 @@ function ManageHomeHero() {
             <div
               className={`mt-3 flex items-center justify-between gap-3 border px-3 py-2 text-xs font-semibold ${
                 message.type === 'success'
-                  ? 'border-[#1f7a4d]/20 bg-[#effaf3] text-[#1f6b43]'
-                  : 'border-[#c85f2f]/30 bg-[#fff5ef] text-[#8f3f1d]'
+                  ? 'border-success-strong/20 bg-success-soft text-success'
+                  : 'border-copper/30 bg-clay-soft text-clay'
               }`}
             >
               <span>{message.text}</span>
@@ -354,7 +354,7 @@ function ManageHomeHero() {
 
         <div className="space-y-4">
           {isLoading ? (
-            <div className="border border-black/10 bg-white p-5 text-center text-sm font-bold text-[#6b5f53]">
+            <div className="border border-black/10 bg-white p-5 text-center text-sm font-bold text-muted">
               Loading hero content...
             </div>
           ) : (
@@ -369,17 +369,17 @@ function ManageHomeHero() {
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
                       <div>
-                        <p className="text-xs font-bold text-[#7a3f1d]">
+                        <p className="text-xs font-bold text-clay-deep">
                           Slide {index + 1}
                         </p>
-                        <p className="mt-0.5 text-[11px] font-semibold text-[#6b5f53]">
+                        <p className="mt-0.5 text-[11px] font-semibold text-muted">
                           {slide.isActive ? 'Active' : 'Hidden'} on storefront
                         </p>
                       </div>
 
                       <div className="flex flex-wrap gap-2">
                         <button
-                          className="grid h-8 w-8 place-items-center border border-black/10 transition hover:border-[#181512]"
+                          className="grid h-8 w-8 place-items-center border border-black/10 transition hover:border-ink"
                           disabled={index === 0}
                           onClick={() => moveSlide(index, 'up')}
                           type="button"
@@ -387,7 +387,7 @@ function ManageHomeHero() {
                           <ArrowUp className="h-4 w-4" />
                         </button>
                         <button
-                          className="grid h-8 w-8 place-items-center border border-black/10 transition hover:border-[#181512]"
+                          className="grid h-8 w-8 place-items-center border border-black/10 transition hover:border-ink"
                           disabled={index === slides.length - 1}
                           onClick={() => moveSlide(index, 'down')}
                           type="button"
@@ -395,7 +395,7 @@ function ManageHomeHero() {
                           <ArrowDown className="h-4 w-4" />
                         </button>
                         <button
-                          className="grid h-8 w-8 place-items-center border border-[#c85f2f]/25 text-[#8f3f1d] transition hover:bg-[#fff5ef]"
+                          className="grid h-8 w-8 place-items-center border border-copper/25 text-clay transition hover:bg-clay-soft"
                           disabled={slides.length === 1}
                           onClick={() => removeSlide(index)}
                           type="button"
@@ -409,7 +409,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Eyebrow
                         <input
-                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-[#181512]"
+                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-ink"
                           onChange={(event) =>
                             updateSlide(index, { eyebrow: event.target.value })
                           }
@@ -421,7 +421,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Title
                         <input
-                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-[#181512]"
+                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-ink"
                           onChange={(event) =>
                             updateSlide(index, { title: event.target.value })
                           }
@@ -434,7 +434,7 @@ function ManageHomeHero() {
                     <label className="grid gap-1.5 text-xs font-bold">
                       Description
                       <textarea
-                        className="min-h-20 resize-y border border-black/10 px-2 py-2 text-xs font-semibold leading-5 outline-none transition focus:border-[#181512]"
+                        className="min-h-20 resize-y border border-black/10 px-2 py-2 text-xs font-semibold leading-5 outline-none transition focus:border-ink"
                         onChange={(event) =>
                           updateSlide(index, {
                             description: event.target.value,
@@ -449,7 +449,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Primary text
                         <input
-                          className="min-h-9 cursor-not-allowed border border-black/10 bg-[#f8f3ea] px-2 text-xs font-semibold text-[#6b5f53] outline-none"
+                          className="min-h-9 cursor-not-allowed border border-black/10 bg-surface-muted px-2 text-xs font-semibold text-muted outline-none"
                           disabled
                           value={FIXED_HERO_BUTTONS.primaryButtonText}
                         />
@@ -458,7 +458,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Primary link
                         <input
-                          className="min-h-9 cursor-not-allowed border border-black/10 bg-[#f8f3ea] px-2 text-xs font-semibold text-[#6b5f53] outline-none"
+                          className="min-h-9 cursor-not-allowed border border-black/10 bg-surface-muted px-2 text-xs font-semibold text-muted outline-none"
                           disabled
                           value={FIXED_HERO_BUTTONS.primaryButtonLink}
                         />
@@ -467,7 +467,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Secondary text
                         <input
-                          className="min-h-9 cursor-not-allowed border border-black/10 bg-[#f8f3ea] px-2 text-xs font-semibold text-[#6b5f53] outline-none"
+                          className="min-h-9 cursor-not-allowed border border-black/10 bg-surface-muted px-2 text-xs font-semibold text-muted outline-none"
                           disabled
                           value={FIXED_HERO_BUTTONS.secondaryButtonText}
                         />
@@ -476,7 +476,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Secondary link
                         <input
-                          className="min-h-9 cursor-not-allowed border border-black/10 bg-[#f8f3ea] px-2 text-xs font-semibold text-[#6b5f53] outline-none"
+                          className="min-h-9 cursor-not-allowed border border-black/10 bg-surface-muted px-2 text-xs font-semibold text-muted outline-none"
                           disabled
                           value={FIXED_HERO_BUTTONS.secondaryButtonLink}
                         />
@@ -487,7 +487,7 @@ function ManageHomeHero() {
                       <label className="grid gap-1.5 text-xs font-bold">
                         Image alt text
                         <input
-                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-[#181512]"
+                          className="min-h-9 border border-black/10 px-2 text-xs font-semibold outline-none transition focus:border-ink"
                           onChange={(event) =>
                             updateSlide(index, { imageAlt: event.target.value })
                           }
@@ -496,7 +496,7 @@ function ManageHomeHero() {
                         />
                       </label>
 
-                      <label className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 bg-[#181512] px-3 text-xs font-bold text-white transition hover:bg-[#7a3f1d]">
+                      <label className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 bg-ink px-3 text-xs font-bold text-white transition hover:bg-clay-deep">
                         <Upload className="h-4 w-4" />
                         Upload image
                         <input
@@ -510,11 +510,11 @@ function ManageHomeHero() {
                       </label>
                     </div>
 
-                    <label className="flex items-center justify-between gap-3 border border-black/10 bg-[#f8f3ea] px-3 py-2 text-xs font-bold">
+                    <label className="flex items-center justify-between gap-3 border border-black/10 bg-surface-muted px-3 py-2 text-xs font-bold">
                       <span>Show this slide</span>
                       <input
                         checked={slide.isActive}
-                        className="h-4 w-4 accent-[#181512]"
+                        className="h-4 w-4 accent-ink"
                         onChange={(event) =>
                           updateSlide(index, {
                             isActive: event.target.checked,
@@ -525,8 +525,8 @@ function ManageHomeHero() {
                     </label>
                   </div>
 
-                  <aside className="bg-[#181512] p-3 text-white xl:sticky xl:top-[132px] xl:max-h-[calc(100dvh-132px)] xl:self-start xl:overflow-y-auto">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f1c9a6]">
+                  <aside className="bg-ink p-3 text-white xl:sticky xl:top-[132px] xl:max-h-[calc(100dvh-132px)] xl:self-start xl:overflow-y-auto">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-peach">
                       Live preview
                     </p>
                     <div className="relative mt-3 aspect-[4/3] overflow-hidden bg-white/10">
@@ -543,7 +543,7 @@ function ManageHomeHero() {
                       )}
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.08),rgba(24,21,18,0.9))]" />
                       <div className="absolute inset-x-0 bottom-0 p-3">
-                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#f1c9a6]">
+                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-peach">
                           {slide.eyebrow}
                         </p>
                         <h3 className="mt-1.5 text-3xl font-bold">
@@ -563,7 +563,7 @@ function ManageHomeHero() {
 
         <div className="flex flex-wrap justify-between gap-2 border border-black/10 bg-white p-3 sm:p-4">
           <button
-            className="inline-flex min-h-9 items-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-[#181512]"
+            className="inline-flex min-h-9 items-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink"
             disabled={slides.length >= MAX_SLIDES}
             onClick={addSlide}
             type="button"
@@ -573,7 +573,7 @@ function ManageHomeHero() {
           </button>
 
           <button
-            className="inline-flex min-h-9 items-center gap-1.5 bg-[#181512] px-3 text-xs font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-9 items-center gap-1.5 bg-ink px-3 text-xs font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
             disabled={isSaving}
             type="submit"
           >
@@ -589,7 +589,7 @@ function ManageHomeHero() {
 
       {isConfirmOpen ? (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[#181512]/55 px-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/55 px-4"
           role="presentation"
         >
           <div
@@ -598,11 +598,11 @@ function ManageHomeHero() {
             role="dialog"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#fff5ef] text-[#8f3f1d]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-clay-soft text-clay">
                 <AlertTriangle className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-xs font-bold text-[#8f3f1d]">
+                <p className="text-xs font-bold text-clay">
                   Confirm hero update
                 </p>
                 <h2 className="mt-1 text-xl font-bold">
@@ -611,13 +611,13 @@ function ManageHomeHero() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-5 text-[#6b5f53]">
+            <p className="mt-3 text-xs leading-5 text-muted">
               Saving will update public homepage hero slides immediately.
             </p>
 
             <div className="mt-4 flex flex-wrap justify-end gap-2">
               <button
-                className="min-h-9 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-[#181512]"
+                className="min-h-9 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink"
                 disabled={isSaving}
                 onClick={() => setIsConfirmOpen(false)}
                 type="button"
@@ -625,7 +625,7 @@ function ManageHomeHero() {
                 Cancel
               </button>
               <button
-                className="inline-flex min-h-9 items-center gap-1.5 bg-[#181512] px-3 text-xs font-bold text-white transition hover:bg-[#7a3f1d] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-9 items-center gap-1.5 bg-ink px-3 text-xs font-bold text-white transition hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={isSaving}
                 onClick={handleConfirmSave}
                 type="button"

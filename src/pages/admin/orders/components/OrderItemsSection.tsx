@@ -15,17 +15,17 @@ type OrderItemsSectionProps = {
 
 function OrderItemsSection({ order }: OrderItemsSectionProps) {
   return (
-    <section className="mt-5 border border-black/10 bg-[#fdfaf5]">
+    <section className="mt-5 border border-black/10 bg-surface">
       <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-white px-3 py-2">
         <div className="flex items-center gap-2">
-          <span className="grid h-7 w-7 place-items-center bg-[#181512] text-white">
+          <span className="grid h-7 w-7 place-items-center bg-ink text-white">
             <ShoppingBag className="h-3.5 w-3.5" />
           </span>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7a3f1d]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
             Order items
           </p>
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6b5f53]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
           Manifest
         </span>
       </div>
@@ -42,7 +42,7 @@ function OrderItemsSection({ order }: OrderItemsSectionProps) {
             >
               {productUrl ? (
                 <Link
-                  className="h-14 overflow-hidden bg-[#f8f3ea] transition hover:opacity-80"
+                  className="h-14 overflow-hidden bg-surface-muted transition hover:opacity-80"
                   to={productUrl}
                 >
                   {imageUrl ? (
@@ -54,7 +54,7 @@ function OrderItemsSection({ order }: OrderItemsSectionProps) {
                   ) : null}
                 </Link>
               ) : (
-                <div className="h-14 overflow-hidden bg-[#f8f3ea]">
+                <div className="h-14 overflow-hidden bg-surface-muted">
                   {imageUrl ? (
                     <img
                       alt={getOrderItemName(item)}
@@ -72,7 +72,7 @@ function OrderItemsSection({ order }: OrderItemsSectionProps) {
                 ) : (
                   <p className="font-bold">{getOrderItemName(item)}</p>
                 )}
-                <p className="mt-1 text-[#6b5f53]">
+                <p className="mt-1 text-muted">
                   Qty {item.quantity ?? 1}
                 </p>
               </div>

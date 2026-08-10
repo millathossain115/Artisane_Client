@@ -96,12 +96,12 @@ function HomeHero({ fallbackImage, heroContent, isLoading }: HomeHeroProps) {
 
   return (
     <section
-      className="hero-enter relative isolate overflow-hidden bg-[#181512]"
+      className="hero-enter relative isolate overflow-hidden bg-ink"
       onBlur={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
     >
       {isWaitingForHeroContent ? (
-        <div className="absolute inset-0 bg-[#181512]">
+        <div className="absolute inset-0 bg-ink">
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,21,18,0.96),rgba(24,21,18,0.82),rgba(24,21,18,0.64))]" />
         </div>
       ) : null}
@@ -129,8 +129,8 @@ function HomeHero({ fallbackImage, heroContent, isLoading }: HomeHeroProps) {
           <div className="absolute inset-0 flex items-center px-4 py-16 sm:px-6 lg:px-8">
             <div className="w-full max-w-2xl animate-pulse">
               <div className="mb-5 flex items-center gap-2">
-                <div className="h-4 w-4 bg-[#f1c9a6]/70" />
-                <div className="h-3 w-44 bg-[#f1c9a6]/55" />
+                <div className="h-4 w-4 bg-peach/70" />
+                <div className="h-3 w-44 bg-peach/55" />
               </div>
               <div className="h-14 w-72 bg-white/75 sm:h-16 sm:w-[30rem] lg:h-20" />
               <div className="mt-4 h-14 w-56 bg-white/60 sm:h-16 sm:w-[24rem] lg:h-20" />
@@ -157,7 +157,7 @@ function HomeHero({ fallbackImage, heroContent, isLoading }: HomeHeroProps) {
             style={{ transitionDuration: `${fadeMs}ms` }}
           >
             <div className="max-w-2xl text-white">
-              <p className="mb-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#f1c9a6]">
+              <p className="mb-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-peach">
                 <Sparkles className="h-4 w-4" />
                 {slide.eyebrow}
               </p>
@@ -169,7 +169,7 @@ function HomeHero({ fallbackImage, heroContent, isLoading }: HomeHeroProps) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-bold text-[#181512] transition hover:bg-[#f1dfc8]"
+                  className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:bg-clay-paper"
                   to={slide.primaryButtonLink}
                 >
                   {slide.primaryButtonText}
