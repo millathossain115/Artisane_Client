@@ -33,9 +33,9 @@ function MyOrdersPage() {
   } = useGetMyOrdersQuery(
     {
       limit: 5,
+      orderStatus: selectedTab.orderStatus,
       page,
       paymentStatus: selectedTab.paymentStatus,
-      status: selectedTab.orderStatus,
     },
     { refetchOnMountOrArgChange: true },
   )

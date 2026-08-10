@@ -110,12 +110,12 @@ export type OrderListResult = {
 
 export type OrderQueryParams = {
   limit?: number
+  orderStatus?: OrderStatus
   page?: number
   paymentStatus?: PaymentStatus
   searchTerm?: string
   sortBy?: 'createdAt' | 'totalPrice' | 'updatedAt'
   sortOrder?: 'asc' | 'desc'
-  status?: OrderStatus
 }
 
 export type UpdateOrderStatusPayload = {
