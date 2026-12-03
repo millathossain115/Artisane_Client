@@ -11,12 +11,15 @@ type UserStatsCardsProps = {
 
 function UserStatsCards({ isLoading, kpis }: UserStatsCardsProps) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 2xl:grid-cols-4">
       {kpis.map((item) => {
         const Icon = item.icon
 
         return (
-          <div className="border border-black/10 bg-white p-5" key={item.label}>
+          <div
+            className="border border-black/10 bg-white p-3.5 sm:p-5"
+            key={item.label}
+          >
             <div className="flex min-w-0 items-center justify-between gap-3">
               <span className="min-w-0 truncate text-sm font-bold text-muted">
                 {item.label}
@@ -25,7 +28,7 @@ function UserStatsCards({ isLoading, kpis }: UserStatsCardsProps) {
                 <Icon className="h-5 w-5" />
               </span>
             </div>
-            <p className="mt-4 truncate text-4xl font-bold">
+            <p className="mt-2.5 truncate text-2xl font-bold sm:mt-4 sm:text-4xl">
               {isLoading ? '...' : item.value}
             </p>
           </div>

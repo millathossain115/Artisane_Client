@@ -1,5 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+
+import {
+  MobileFilterButton,
+  MobileFilterModal,
+} from '../../../components/layout/MobileFilterModal'
+import ViewModeToggle, {
+  type ViewMode,
+} from '../../../components/layout/ViewModeToggle'
 import {
   AlertCircle,
   ChevronLeft,
@@ -147,6 +155,8 @@ function ManagePaymentLogs() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [paymentMethodFilter, setPaymentMethodFilter] = useState('')
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
   const [message, setMessage] = useState<MessageState | null>(null)
 
   const {
@@ -241,7 +251,7 @@ function ManagePaymentLogs() {
           </div>
         ) : null}
 
-        <section className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+        <section className="grid grid-cols-2 gap-2.5 sm:gap-3 2xl:grid-cols-4">
           <div className="border border-black/10 bg-white p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-bold uppercase tracking-wider text-muted">
@@ -342,7 +352,8 @@ function ManagePaymentLogs() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <ViewModeToggle onChange={setViewMode} value={viewMode} />
               <button
                 className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 bg-white px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:cursor-wait disabled:opacity-60"
                 disabled={isFetching || isSyncing}
@@ -375,71 +386,127 @@ function ManagePaymentLogs() {
           ) : null}
 
           <div className="grid gap-2 border-b border-black/10 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-[minmax(18rem,1fr)_minmax(10rem,0.45fr)_minmax(10rem,0.45fr)_auto] xl:items-end">
-            <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
-              <span className="text-xs font-bold">Search payments</span>
-              <span className="relative">
-                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
-                <input
-                  className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
+            <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-1">
+              <label className="grid flex-1 gap-1.5">
+                <span className="text-xs font-bold">Search payments</span>
+                <span className="relative">
+                  <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
+                  <input
+                    className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
+                    onChange={(event) => {
+                      setSearch(event.target.value)
+                      setPage(1)
+                    }}
+                    placeholder="Transaction, order, customer"
+                    value={search}
+                  />
+                </span>
+              </label>
+              <MobileFilterButton
+                activeCount={
+                  (statusFilter !== '' ? 1 : 0) +
+                  (paymentMethodFilter !== '' ? 1 : 0)
+                }
+                onClick={() => setIsMobileFilterOpen(true)}
+              />
+            </div>
+
+            <div className="hidden sm:contents">
+              <label className="grid gap-1.5">
+                <span className="text-xs font-bold">Payment status</span>
+                <select
+                  className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
                   onChange={(event) => {
-                    setSearch(event.target.value)
+                    setStatusFilter(event.target.value)
                     setPage(1)
                   }}
-                  placeholder="Transaction, order, customer"
-                  value={search}
-                />
-              </span>
-            </label>
+                  value={statusFilter}
+                >
+                  <option value="">All statuses</option>
+                  {statusOptions.map((status) => (
+                    <option key={status} value={status}>
+                      {status}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="grid gap-1.5">
-              <span className="text-xs font-bold">Payment status</span>
-              <select
-                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
-                onChange={(event) => {
-                  setStatusFilter(event.target.value)
-                  setPage(1)
-                }}
-                value={statusFilter}
-              >
-                <option value="">All statuses</option>
-                {statusOptions.map((status) => (
-                  <option key={status} value={status}>
-                    {status}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <label className="grid gap-1.5">
+                <span className="text-xs font-bold">Payment method</span>
+                <select
+                  className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
+                  onChange={(event) => {
+                    setPaymentMethodFilter(event.target.value)
+                    setPage(1)
+                  }}
+                  value={paymentMethodFilter}
+                >
+                  <option value="">All methods</option>
+                  {paymentMethodOptions.map((method) => (
+                    <option key={method} value={method}>
+                      {formatPaymentMethod(method)}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-            <label className="grid gap-1.5">
-              <span className="text-xs font-bold">Payment method</span>
-              <select
-                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
-                onChange={(event) => {
-                  setPaymentMethodFilter(event.target.value)
-                  setPage(1)
-                }}
-                value={paymentMethodFilter}
-              >
-                <option value="">All methods</option>
-                {paymentMethodOptions.map((method) => (
-                  <option key={method} value={method}>
-                    {formatPaymentMethod(method)}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <div className="grid gap-1.5">
-              <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
-              <button
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
-                onClick={resetFilters}
-                type="button"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Reset
-              </button>
+              <div className="grid gap-1.5">
+                <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
+                <button
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
+                  onClick={resetFilters}
+                  type="button"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset
+                </button>
+              </div>
             </div>
+
+            <MobileFilterModal
+              isOpen={isMobileFilterOpen}
+              onClose={() => setIsMobileFilterOpen(false)}
+              onReset={resetFilters}
+              title="Filter payments"
+            >
+              <label className="grid gap-1.5">
+                <span className="text-xs font-bold">Payment status</span>
+                <select
+                  className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
+                  onChange={(event) => {
+                    setStatusFilter(event.target.value)
+                    setPage(1)
+                  }}
+                  value={statusFilter}
+                >
+                  <option value="">All statuses</option>
+                  {statusOptions.map((status) => (
+                    <option key={status} value={status}>
+                      {status}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="grid gap-1.5">
+                <span className="text-xs font-bold">Payment method</span>
+                <select
+                  className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
+                  onChange={(event) => {
+                    setPaymentMethodFilter(event.target.value)
+                    setPage(1)
+                  }}
+                  value={paymentMethodFilter}
+                >
+                  <option value="">All methods</option>
+                  {paymentMethodOptions.map((method) => (
+                    <option key={method} value={method}>
+                      {formatPaymentMethod(method)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </MobileFilterModal>
           </div>
 
           {isError ? (
@@ -472,7 +539,13 @@ function ManagePaymentLogs() {
             />
           ) : (
             <>
-              <div className="grid gap-3 p-4 lg:hidden">
+              <div
+                className={
+                  viewMode === 'card'
+                    ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+                    : 'grid gap-3 p-4 lg:hidden'
+                }
+              >
                 {logs.map((log) => (
                   <article
                     className="border border-black/10 bg-white p-4"
@@ -527,7 +600,13 @@ function ManagePaymentLogs() {
                 ))}
               </div>
 
-              <div className="hidden overflow-hidden lg:block">
+              <div
+                className={
+                  viewMode === 'card'
+                    ? 'hidden'
+                    : 'hidden overflow-hidden lg:block'
+                }
+              >
                 <table className="w-full table-fixed border-collapse text-left text-sm">
                   <thead className="bg-surface-muted text-xs uppercase text-muted">
                     <tr>

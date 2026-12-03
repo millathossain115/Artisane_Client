@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff, Globe2, Pencil, Trash2 } from 'lucide-react'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
 import type { Category } from '../../../../features/categories/categoryApi'
 import { getCategoryProductsUrl } from '../../../../utils/productDisplay'
 import {
@@ -18,6 +19,7 @@ type CategoryDesktopTableProps = {
   onEdit: (category: Category) => void
   onToggleStatus: (category: Category) => void
   totalCategories: number
+  viewMode?: ViewMode
 }
 
 function CategoryDesktopTable({
@@ -27,7 +29,12 @@ function CategoryDesktopTable({
   onEdit,
   onToggleStatus,
   totalCategories,
+  viewMode = 'table',
 }: CategoryDesktopTableProps) {
+  if (viewMode === 'card') {
+    return null
+  }
+
   return (
     <div className="hidden overflow-hidden lg:block">
       <table className="w-full table-fixed border-collapse text-left text-sm">

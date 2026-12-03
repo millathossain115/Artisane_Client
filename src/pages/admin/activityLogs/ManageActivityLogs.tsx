@@ -73,9 +73,9 @@ function ManageActivityLogs() {
   return (
     <DashboardLayout
       eyebrow="Audit trail"
-      helperText="Review admin, user, and system events with actor, device, IP, and changed-field context."
+      helperText="Inspect system events with actor, device, and IP context."
       sidebarItems={adminNavItems}
-      subtitle="Monitor important sitewide actions across orders, payments, users, catalog, content, shipping, and reviews."
+      subtitle="Track sitewide actions across orders, payments, users, and catalog."
       title="Activity logs"
       workspaceLabel="Marketplace studio"
     >

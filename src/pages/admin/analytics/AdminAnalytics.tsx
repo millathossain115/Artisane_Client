@@ -40,9 +40,9 @@ function AdminAnalytics() {
   return (
     <DashboardLayout
       eyebrow="Analytics"
-      helperText="Track sales, payment, inventory, customer, shipping, and activity health from live store data."
+      helperText="Live sales, payment, inventory, and shipping metrics."
       sidebarItems={adminNavItems}
-      subtitle="Use filters to compare operational performance across time, fulfillment, payment, and catalog segments."
+      subtitle="Compare sales, fulfillment, payment, and catalog performance."
       title="Admin analytics"
       workspaceLabel="Marketplace studio"
     >

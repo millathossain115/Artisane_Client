@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ErrorState, SkeletonTable } from '../../../components/loaders'
+import ViewModeToggle, {
+  type ViewMode,
+} from '../../../components/layout/ViewModeToggle'
 import { Package } from 'lucide-react'
 
 import { useGetCategoriesQuery } from '../../../features/categories/categoryApi'
@@ -212,6 +215,8 @@ function ProductTable() {
     setImageWarning('')
   }
 
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+
   function handleResetFilters() {
     setSearchTerm('')
     setCategoryFilter('')
@@ -326,16 +331,19 @@ function ProductTable() {
 
   return (
     <section className="mt-6 border border-black/10 bg-white" id="products">
-      <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5">
-        <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
-          <Package className="h-4 w-4" />
-        </span>
-        <div>
-          <h2 className="text-xl font-bold">Current products</h2>
-          <p className="mt-0.5 text-xs font-semibold text-muted">
-            Products currently stored in the marketplace database.
-          </p>
+      <div className="flex items-center justify-between gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
+            <Package className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-xl font-bold">Current products</h2>
+            <p className="mt-0.5 text-xs font-semibold text-muted">
+              Products currently stored in the marketplace database.
+            </p>
+          </div>
         </div>
+        <ViewModeToggle onChange={setViewMode} value={viewMode} />
       </div>
 
       <ProductStatusBanner
@@ -383,6 +391,7 @@ function ProductTable() {
           setCurrentPage={setCurrentPage}
           totalPages={totalPages}
           totalProducts={totalProducts}
+          viewMode={viewMode}
         />
       )}
 

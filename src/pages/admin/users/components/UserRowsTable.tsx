@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import type { Dispatch, SetStateAction } from 'react'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
 import { isAdminRole } from '../../../../features/auth/authApi'
 import type { AdminUser } from '../../../../features/users/userApi'
 import UserRow from './UserRow'
@@ -31,6 +32,7 @@ type UserRowsTableProps = {
   totalPages: number
   totalUsers: number
   users: AdminUser[]
+  viewMode?: ViewMode
 }
 
 function UserRowsTable({
@@ -44,10 +46,17 @@ function UserRowsTable({
   totalPages,
   totalUsers,
   users,
+  viewMode = 'table',
 }: UserRowsTableProps) {
   return (
     <>
-      <div className="grid gap-3 p-4 lg:hidden">
+      <div
+        className={
+          viewMode === 'card'
+            ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+            : 'grid gap-3 p-4 lg:hidden'
+        }
+      >
         {users.length ? (
           users.map((user) => {
             const isAdmin = isAdminRole(user.role)
@@ -155,7 +164,11 @@ function UserRowsTable({
         )}
       </div>
 
-      <div className="hidden overflow-hidden lg:block">
+      <div
+        className={
+          viewMode === 'card' ? 'hidden' : 'hidden overflow-hidden lg:block'
+        }
+      >
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>

@@ -2,6 +2,14 @@ import { Eye, EyeOff, MoreVertical, Search, Trash2 } from 'lucide-react'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { Link } from 'react-router-dom'
 
+import {
+  MobileFilterButton,
+  MobileFilterModal,
+} from '../../../../components/layout/MobileFilterModal'
+import ViewModeToggle, {
+  type ViewMode,
+} from '../../../../components/layout/ViewModeToggle'
+
 import type {
   Review,
   ReviewListMeta,
@@ -54,63 +62,100 @@ function AdminReviewsSection({
   visibleReviews,
 }: AdminReviewsSectionProps) {
   const [openActionId, setOpenActionId] = useState('')
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false)
 
   return (
     <section className="border border-black/10 bg-white">
       <div className="flex flex-col gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5 xl:flex-row xl:items-end xl:justify-between">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
-            Review monitor
-          </p>
-          <h2 className="mt-1.5 text-xl font-bold">
-            {meta?.total ?? reviews.length} reviews
-          </h2>
-          <p className="mt-0.5 text-xs font-semibold text-muted">
-            Visible and hidden reviews stay in admin view unless deleted.
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep">
+              Review monitor
+            </p>
+            <h2 className="mt-1.5 text-xl font-bold">
+              {meta?.total ?? reviews.length} reviews
+            </h2>
+            <p className="mt-0.5 text-xs font-semibold text-muted">
+              Visible and hidden reviews stay in admin view unless deleted.
+            </p>
+          </div>
+          <ViewModeToggle onChange={setViewMode} value={viewMode} />
         </div>
 
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(18rem,1fr)_minmax(9rem,0.34fr)_auto] xl:items-end">
-          <label className="grid gap-1.5 sm:col-span-2 xl:col-span-1">
-            <span className="text-xs font-bold">Search</span>
-            <span className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
-              <input
-                className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Product, user, comment"
-                value={searchTerm}
-              />
-            </span>
-          </label>
-
-          <label className="grid gap-1.5">
-            <span className="text-xs font-bold">Visibility</span>
-            <select
-              className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
-              onChange={(event) =>
-                setVisibilityFilter(
-                  event.target.value as ReviewVisibilityFilter,
-                )
-              }
-              value={visibilityFilter}
-            >
-              <option value="all">All</option>
-              <option value="visible">Visible</option>
-              <option value="hidden">Hidden</option>
-            </select>
-          </label>
-
-          <div className="grid gap-1.5">
-            <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
-            <button
-              className="inline-flex min-h-9 items-center justify-center border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
-              onClick={onResetFilters}
-              type="button"
-            >
-              Reset
-            </button>
+          <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-1">
+            <label className="grid flex-1 gap-1.5">
+              <span className="text-xs font-bold">Search</span>
+              <span className="relative">
+                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-clay-deep" />
+                <input
+                  className="min-h-9 w-full border border-black/10 pl-8 pr-2 text-xs font-semibold outline-none transition placeholder:text-muted-light focus:border-ink"
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="Product, user, comment"
+                  value={searchTerm}
+                />
+              </span>
+            </label>
+            <MobileFilterButton
+              activeCount={visibilityFilter !== 'all' ? 1 : 0}
+              onClick={() => setIsMobileFilterOpen(true)}
+            />
           </div>
+
+          <div className="hidden sm:contents">
+            <label className="grid gap-1.5">
+              <span className="text-xs font-bold">Visibility</span>
+              <select
+                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
+                onChange={(event) =>
+                  setVisibilityFilter(
+                    event.target.value as ReviewVisibilityFilter,
+                  )
+                }
+                value={visibilityFilter}
+              >
+                <option value="all">All</option>
+                <option value="visible">Visible</option>
+                <option value="hidden">Hidden</option>
+              </select>
+            </label>
+
+            <div className="grid gap-1.5">
+              <span className="hidden text-xs font-bold xl:block">&nbsp;</span>
+              <button
+                className="inline-flex min-h-9 items-center justify-center border border-black/10 px-3 text-xs font-bold transition hover:border-ink hover:bg-surface-muted"
+                onClick={onResetFilters}
+                type="button"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <MobileFilterModal
+            isOpen={isMobileFilterOpen}
+            onClose={() => setIsMobileFilterOpen(false)}
+            onReset={onResetFilters}
+            title="Filter reviews"
+          >
+            <label className="grid gap-1.5">
+              <span className="text-xs font-bold">Visibility</span>
+              <select
+                className="min-h-9 border border-black/10 bg-white px-2 text-xs font-bold outline-none transition focus:border-ink"
+                onChange={(event) =>
+                  setVisibilityFilter(
+                    event.target.value as ReviewVisibilityFilter,
+                  )
+                }
+                value={visibilityFilter}
+              >
+                <option value="all">All</option>
+                <option value="visible">Visible</option>
+                <option value="hidden">Hidden</option>
+              </select>
+            </label>
+          </MobileFilterModal>
         </div>
       </div>
 
@@ -120,7 +165,7 @@ function AdminReviewsSection({
         </div>
       ) : null}
 
-      <div className="lg:hidden">
+      <div className={viewMode === 'card' ? 'block' : 'lg:hidden'}>
         {isLoading ? (
           <div className="grid gap-3 p-4">
             {Array.from({ length: 4 }).map((_, index) => (
@@ -131,7 +176,13 @@ function AdminReviewsSection({
             ))}
           </div>
         ) : visibleReviews.length ? (
-          <div className="grid gap-3 p-4">
+          <div
+            className={
+              viewMode === 'card'
+                ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+                : 'grid gap-3 p-4'
+            }
+          >
             {visibleReviews.map((review) => (
               <article
                 className="border border-black/10 bg-white p-4"
@@ -216,7 +267,11 @@ function AdminReviewsSection({
         )}
       </div>
 
-      <div className="hidden overflow-visible lg:block">
+      <div
+        className={
+          viewMode === 'card' ? 'hidden' : 'hidden overflow-visible lg:block'
+        }
+      >
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>

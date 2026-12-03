@@ -2,6 +2,8 @@ import type { Dispatch, SetStateAction } from 'react'
 import { Link } from 'react-router-dom'
 import { Download } from 'lucide-react'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
+
 import type { Order } from '../../../../features/orders/orderApi'
 import { downloadOrderInvoice } from '../../../../utils/invoicePdf'
 import {
@@ -21,15 +23,23 @@ type OrdersMobileListProps = {
   getDetailUrl: (order: Order) => string
   orders: Order[]
   setConfirmTarget: Dispatch<SetStateAction<ConfirmTarget | null>>
+  viewMode?: ViewMode
 }
 
 function OrdersMobileList({
   getDetailUrl,
   orders,
   setConfirmTarget,
+  viewMode = 'table',
 }: OrdersMobileListProps) {
   return (
-    <div className="grid gap-3 p-4 lg:hidden">
+    <div
+      className={
+        viewMode === 'card'
+          ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+          : 'grid gap-3 p-4 lg:hidden'
+      }
+    >
       {orders.map((order) => (
         <article className="border border-black/10 bg-white p-4" key={order._id}>
           <div className="flex items-start justify-between gap-3">

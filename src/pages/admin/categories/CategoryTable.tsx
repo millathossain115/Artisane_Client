@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ChevronLeft, ChevronRight, FolderTree, X } from 'lucide-react'
 
 import { ErrorState, SkeletonTable } from '../../../components/loaders'
+import ViewModeToggle, {
+  type ViewMode,
+} from '../../../components/layout/ViewModeToggle'
 import {
   type Category,
   useDeleteCategoryMutation,
@@ -272,6 +275,8 @@ function CategoryTable() {
     setCategoryToDelete(category)
   }
 
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+
   function handleResetFilters() {
     setSearchTerm('')
     setSortFilter('newest')
@@ -281,16 +286,19 @@ function CategoryTable() {
 
   return (
     <section className="mt-6 border border-black/10 bg-white" id="categories">
-      <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5">
-        <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
-          <FolderTree className="h-4 w-4" />
-        </span>
-        <div>
-          <h2 className="text-xl font-bold">Current categories</h2>
-          <p className="mt-0.5 text-xs font-semibold text-muted">
-            All category records currently stored in the database.
-          </p>
+      <div className="flex items-center justify-between gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center bg-surface-muted text-clay-deep">
+            <FolderTree className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-xl font-bold">Current categories</h2>
+            <p className="mt-0.5 text-xs font-semibold text-muted">
+              All category records currently stored in the database.
+            </p>
+          </div>
         </div>
+        <ViewModeToggle onChange={setViewMode} value={viewMode} />
       </div>
 
       {(status || error) && (
@@ -360,6 +368,7 @@ function CategoryTable() {
             onEdit={openEditModal}
             onToggleStatus={handleToggleCategoryStatus}
             totalCategories={totalCategories}
+            viewMode={viewMode}
           />
           <CategoryDesktopTable
             categories={categories}
@@ -368,6 +377,7 @@ function CategoryTable() {
             onEdit={openEditModal}
             onToggleStatus={handleToggleCategoryStatus}
             totalCategories={totalCategories}
+            viewMode={viewMode}
           />
         </>
       )}

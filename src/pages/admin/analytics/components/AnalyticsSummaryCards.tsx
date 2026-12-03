@@ -34,10 +34,10 @@ function AnalyticsSummaryCards({ kpis }: AnalyticsSummaryCardsProps) {
   ]
 
   return (
-    <section className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+    <section className="grid grid-cols-2 gap-2.5 sm:gap-3 2xl:grid-cols-4">
       {cards.map(([label, value, Icon]) => (
         <div
-          className="border border-black/10 bg-white p-5"
+          className="border border-black/10 bg-white p-3.5 sm:p-5"
           key={label}
         >
           <div className="flex items-center justify-between gap-3">

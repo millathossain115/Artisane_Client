@@ -1,3 +1,5 @@
+import { AlertTriangle } from 'lucide-react'
+
 type PromoConfirmModalProps = {
   isSaving: boolean
   onCancel: () => void
@@ -11,10 +13,10 @@ function PromoConfirmModal({
 }: PromoConfirmModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md border border-black/10 bg-white p-6 shadow-2xl space-y-4">
+      <div className="w-full max-w-md space-y-4 border border-black/10 bg-white p-6 shadow-2xl">
         <div className="flex items-center gap-3 text-warning">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-warning-soft text-xl font-bold">
-            ⚠️
+          <span className="grid h-10 w-10 shrink-0 place-items-center bg-warning-soft">
+            <AlertTriangle className="h-5 w-5" />
           </span>
           <div>
             <h3 className="text-lg font-bold text-ink">

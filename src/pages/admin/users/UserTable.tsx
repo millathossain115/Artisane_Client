@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { CircleSlash, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
 
+import ViewModeToggle, {
+  type ViewMode,
+} from '../../../components/layout/ViewModeToggle'
+
 import {
   type AdminUser,
   type UserRole,
@@ -198,6 +202,8 @@ function UserTable() {
     }
   }
 
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+
   async function handleConfirmDelete() {
     if (!userToDelete) {
       return
@@ -222,11 +228,14 @@ function UserTable() {
       <UserStatsCards isLoading={isStatsLoading} kpis={kpis} />
 
       <section className="mt-6 border border-black/10 bg-white" id="users">
-        <div className="border-b border-black/10 p-5">
-          <h2 className="text-2xl font-bold">Current users</h2>
-          <p className="mt-1 text-sm text-muted">
-            All customer and admin records currently stored in the database.
-          </p>
+        <div className="flex items-center justify-between gap-3 border-b border-black/10 p-5">
+          <div>
+            <h2 className="text-2xl font-bold">Current users</h2>
+            <p className="mt-1 text-sm text-muted">
+              All customer and admin records currently stored in the database.
+            </p>
+          </div>
+          <ViewModeToggle onChange={setViewMode} value={viewMode} />
         </div>
 
         {(isUsersLoading || hasUsersError || hasStatsError) && (
@@ -279,6 +288,7 @@ function UserTable() {
           totalPages={totalPages}
           totalUsers={totalUsers}
           users={users}
+          viewMode={viewMode}
         />
 
         {userToDelete ? (

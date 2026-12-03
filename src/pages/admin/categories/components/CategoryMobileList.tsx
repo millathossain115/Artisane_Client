@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff, Globe2, Pencil, Trash2 } from 'lucide-react'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
 import type { Category } from '../../../../features/categories/categoryApi'
 import { getCategoryProductsUrl } from '../../../../utils/productDisplay'
 import {
@@ -17,6 +18,7 @@ type CategoryMobileListProps = {
   onEdit: (category: Category) => void
   onToggleStatus: (category: Category) => void
   totalCategories: number
+  viewMode?: ViewMode
 }
 
 function CategoryMobileList({
@@ -26,9 +28,16 @@ function CategoryMobileList({
   onEdit,
   onToggleStatus,
   totalCategories,
+  viewMode = 'table',
 }: CategoryMobileListProps) {
   return (
-    <div className="grid gap-3 p-4 lg:hidden">
+    <div
+      className={
+        viewMode === 'card'
+          ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+          : 'grid gap-3 p-4 lg:hidden'
+      }
+    >
       {categories.length ? (
         categories.map((category) => {
           const imageUrl = getCategoryImageUrl(category)

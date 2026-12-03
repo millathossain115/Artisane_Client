@@ -46,14 +46,14 @@ function DashboardAdminTopbar({
         </Link>
 
         <div className="ml-auto flex items-center gap-2">
-          <button
+          <Link
+            aria-label="Activity logs"
             className="relative grid h-10 w-10 place-items-center border border-black/10 bg-white transition hover:border-ink"
-            aria-label="Notifications"
-            type="button"
+            to="/dashboard/admin/activity-logs"
           >
             <Bell className="h-5 w-5" />
             <span className="absolute right-2 top-2 h-2 w-2 bg-copper" />
-          </button>
+          </Link>
 
           {!isAdmin ? <CartButton /> : null}
 

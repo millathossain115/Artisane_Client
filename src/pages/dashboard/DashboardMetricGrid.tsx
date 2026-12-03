@@ -16,13 +16,13 @@ function DashboardMetricGrid({ metrics }: DashboardMetricGridProps) {
     metrics.length === 5 ? '2xl:grid-cols-5' : '2xl:grid-cols-4'
 
   return (
-    <section className={`grid gap-4 md:grid-cols-2 ${desktopGridClass}`}>
+    <section className={`grid grid-cols-2 gap-2.5 sm:gap-4 ${desktopGridClass}`}>
       {metrics.map((metric) => {
         const Icon = metric.icon
 
         return (
           <article
-            className="border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-[0_18px_32px_rgba(24,21,18,0.08)]"
+            className="border border-black/10 bg-white p-3.5 transition hover:-translate-y-0.5 hover:shadow-[0_18px_32px_rgba(24,21,18,0.08)] sm:p-4"
             key={metric.label}
           >
             <div className="flex min-w-0 items-center justify-between gap-4">
@@ -34,7 +34,7 @@ function DashboardMetricGrid({ metrics }: DashboardMetricGridProps) {
               </span>
             </div>
             <p
-              className="mt-3 truncate text-2xl font-bold"
+              className="mt-2 truncate text-xl font-bold sm:mt-3 sm:text-2xl"
               title={metric.value}
             >
               {metric.value}

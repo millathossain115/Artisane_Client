@@ -88,9 +88,12 @@ function ManagePromoBanner() {
 
   return (
     <DashboardLayout
+      eyebrow="Promotions"
+      helperText="Configure flash sale and voucher banner settings."
       sidebarItems={adminNavItems}
-      subtitle="Configure independent flash sale banner & coupon voucher card settings"
-      title="Flash Sale & Voucher Banners"
+      subtitle="Manage flash sale countdowns and coupon voucher banners."
+      title="Promo banners"
+      workspaceLabel="Marketplace studio"
     >
       <div className="w-full space-y-6">
         <div className="border border-black/10 bg-white p-6 sm:p-7">

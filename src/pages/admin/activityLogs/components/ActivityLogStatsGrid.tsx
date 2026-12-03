@@ -12,7 +12,7 @@ function ActivityLogStatsGrid({
   stats,
 }: ActivityLogStatsGridProps) {
   return (
-    <section className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+    <section className="grid grid-cols-2 gap-2.5 sm:gap-3 2xl:grid-cols-4">
       {[
         {
           icon: Activity,

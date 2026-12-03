@@ -8,6 +8,7 @@ import {
 import type { Dispatch, SetStateAction } from 'react'
 import { Link } from 'react-router-dom'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
 import type { Product } from '../../../../features/products/productApi'
 import { getProductUrl } from '../../../../utils/productDisplay'
 import {
@@ -27,6 +28,7 @@ type ProductRowsTableProps = {
   setCurrentPage: Dispatch<SetStateAction<number>>
   totalPages: number
   totalProducts: number
+  viewMode?: ViewMode
 }
 
 function ProductRowsTable({
@@ -39,10 +41,17 @@ function ProductRowsTable({
   setCurrentPage,
   totalPages,
   totalProducts,
+  viewMode = 'table',
 }: ProductRowsTableProps) {
   return (
     <div>
-      <div className="grid gap-3 p-4 lg:hidden">
+      <div
+        className={
+          viewMode === 'card'
+            ? 'grid gap-3 p-4 md:grid-cols-2 2xl:grid-cols-3'
+            : 'grid gap-3 p-4 lg:hidden'
+        }
+      >
         {products.length ? (
           products.map((product) => {
             const imageUrl = getProductImageUrl(product.images?.[0])
@@ -133,7 +142,11 @@ function ProductRowsTable({
         )}
       </div>
 
-      <div className="hidden overflow-hidden lg:block">
+      <div
+        className={
+          viewMode === 'card' ? 'hidden' : 'hidden overflow-hidden lg:block'
+        }
+      >
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead className="bg-surface-muted text-xs uppercase text-muted">
             <tr>

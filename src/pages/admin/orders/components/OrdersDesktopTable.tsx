@@ -2,6 +2,8 @@ import type { Dispatch, SetStateAction } from 'react'
 import { Link } from 'react-router-dom'
 import { Download } from 'lucide-react'
 
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
+
 import type { Order } from '../../../../features/orders/orderApi'
 import { downloadOrderInvoice } from '../../../../utils/invoicePdf'
 import {
@@ -21,13 +23,19 @@ type OrdersDesktopTableProps = {
   getDetailUrl: (order: Order) => string
   orders: Order[]
   setConfirmTarget: Dispatch<SetStateAction<ConfirmTarget | null>>
+  viewMode?: ViewMode
 }
 
 function OrdersDesktopTable({
   getDetailUrl,
   orders,
   setConfirmTarget,
+  viewMode = 'table',
 }: OrdersDesktopTableProps) {
+  if (viewMode === 'card') {
+    return null
+  }
+
   return (
     <div className="hidden overflow-hidden lg:block">
       <table className="w-full table-fixed border-collapse text-left text-sm">

@@ -1,5 +1,7 @@
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { Package } from 'lucide-react'
+
+import type { ViewMode } from '../../../../components/layout/ViewModeToggle'
 
 import {
   EmptyState,
@@ -54,6 +56,8 @@ function OrdersTableSection({
   setSearchTerm,
   visibleOrders,
 }: OrdersTableSectionProps) {
+  const [viewMode, setViewMode] = useState<ViewMode>('table')
+
   function getAdminOrderDetailUrl(order: Order) {
     return `/dashboard/admin/orders/${getAdminOrderRouteRef(order)}`
   }
@@ -63,6 +67,7 @@ function OrdersTableSection({
       <OrdersTableHeaderFilters
         meta={meta}
         onResetFilters={onResetFilters}
+        onViewModeChange={setViewMode}
         orders={orders}
         orderStatusFilter={orderStatusFilter}
         paymentStatusFilter={paymentStatusFilter}
@@ -70,6 +75,7 @@ function OrdersTableSection({
         setOrderStatusFilter={setOrderStatusFilter}
         setPaymentStatusFilter={setPaymentStatusFilter}
         setSearchTerm={setSearchTerm}
+        viewMode={viewMode}
       />
 
       {isError ? (
@@ -100,7 +106,7 @@ function OrdersTableSection({
             <button
               onClick={onResetFilters}
               type="button"
-              className="inline-flex items-center justify-center rounded-xl bg-ink-soft px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink"
+              className="btn-secondary"
             >
               Reset Filters
             </button>
@@ -112,11 +118,13 @@ function OrdersTableSection({
             getDetailUrl={getAdminOrderDetailUrl}
             orders={visibleOrders}
             setConfirmTarget={setConfirmTarget}
+            viewMode={viewMode}
           />
           <OrdersDesktopTable
             getDetailUrl={getAdminOrderDetailUrl}
             orders={visibleOrders}
             setConfirmTarget={setConfirmTarget}
+            viewMode={viewMode}
           />
         </>
       )}
