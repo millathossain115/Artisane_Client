@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import {
@@ -154,19 +153,6 @@ function DashboardLayout({
           </aside>
 
           <div className="min-w-0">
-            <div className="mb-4 border border-black/10 bg-white px-3 py-3 shadow-sm backdrop-blur lg:hidden">
-              <button
-                className="inline-flex min-h-10 items-center gap-2 border border-black/10 bg-white px-3 text-sm font-bold text-ink transition hover:border-ink"
-                aria-label="Open dashboard menu"
-                aria-expanded={isSidebarOpen}
-                onClick={() => setIsSidebarOpen(true)}
-                type="button"
-              >
-                <Menu className="h-5 w-5" />
-                Account menu
-              </button>
-            </div>
-
             <main className="min-w-0">
               {pageHeading}
               {children}

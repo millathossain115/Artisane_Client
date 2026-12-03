@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Menu } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import MobileBottomNav from './navbar/MobileBottomNav'
 import NavbarCategoryNav from './navbar/NavbarCategoryNav'
 import NavbarMobileDrawer from './navbar/NavbarMobileDrawer'
 import NavbarProfileMenu from './navbar/NavbarProfileMenu'
@@ -22,17 +22,6 @@ function Navbar({ fullWidth = false }: NavbarProps) {
     <>
       <header className="sticky top-0 z-50 border-b border-black/10 bg-paper/92 shadow-[0_10px_30px_rgba(24,21,18,0.06)] backdrop-blur">
         <div className={containerClass}>
-          <button
-            aria-controls="mobile-navigation"
-            aria-expanded={isMobileMenuOpen}
-            aria-label="Open menu"
-            className="grid h-10 w-10 place-items-center border border-black/10 bg-white/70 text-ink transition hover:bg-white lg:hidden"
-            onClick={() => setIsMobileMenuOpen(true)}
-            type="button"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-
           <Link className="flex items-center gap-3" to="/">
             <span className="grid h-10 w-10 place-items-center bg-ink text-base font-bold text-white">
               A
@@ -54,6 +43,10 @@ function Navbar({ fullWidth = false }: NavbarProps) {
       <NavbarMobileDrawer
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
+      />
+      <MobileBottomNav
+        isMenuOpen={isMobileMenuOpen}
+        onOpenMenu={() => setIsMobileMenuOpen(true)}
       />
     </>
   )

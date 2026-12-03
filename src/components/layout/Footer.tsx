@@ -84,7 +84,7 @@ function Footer() {
   }, [])
 
   return (
-    <footer className="bg-ink px-4 py-10 text-white sm:px-6 lg:px-8">
+    <footer className="bg-ink px-4 pt-10 pb-24 text-white sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto grid max-w-7xl gap-8 border-t border-white/10 pt-8 md:grid-cols-[1.15fr_0.75fr_0.85fr_1fr_0.95fr]">
         <div>
           <div className="flex items-center gap-3">

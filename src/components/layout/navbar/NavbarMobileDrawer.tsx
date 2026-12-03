@@ -1,8 +1,14 @@
-import { ChevronRight, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ChevronRight, LayoutDashboard, LogIn, UserPlus, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
-import { useGetCategoriesQuery } from '../../../features/categories/categoryApi'
-import { getCategoryProductsUrl } from '../../../utils/productDisplay'
+import {
+  clearAuthSession,
+  getStoredUser,
+  isAdminRole,
+} from '../../../features/auth/authApi'
+import { syncCartForCurrentUser } from '../../../features/cart/cartSlice'
+import { userNavItems } from '../../../pages/dashboard/user-dashboard/userNavItems'
+import { useAppDispatch } from '../../../redux/hooks'
 import {
   prefetchCategoriesPage,
   prefetchProductsPage,
@@ -14,16 +20,18 @@ type NavbarMobileDrawerProps = {
 }
 
 function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
-  const { data: categoryList, isLoading: isCategoriesLoading } =
-    useGetCategoriesQuery({
-      limit: 100,
-      page: 1,
-      sortBy: 'name',
-      sortOrder: 'asc',
-    })
-  const categories = (categoryList?.data ?? []).filter(
-    (category) => category.isActive !== false,
-  )
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const user = getStoredUser()
+  const isAdmin = isAdminRole(user?.role)
+
+  function handleLogout() {
+    clearAuthSession()
+    dispatch(syncCartForCurrentUser())
+    onClose()
+    navigate('/login')
+  }
 
   if (!isOpen) {
     return null
@@ -86,24 +94,86 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
 
           <section className="mt-6">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay-deep">
-              Categories
+              {user ? 'Account' : 'Get started'}
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {isCategoriesLoading
-                ? Array.from({ length: 6 }).map((_, index) => (
-                    <div className="h-16 animate-pulse bg-white" key={index} />
-                  ))
-                : categories.map((category) => (
+            <nav className="mt-3 grid gap-1.5" aria-label="Mobile account links">
+              {!user ? (
+                <>
+                  <Link
+                    className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
+                    onClick={onClose}
+                    to="/login"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <LogIn className="h-4 w-4 text-clay-deep" />
+                      Sign in
+                    </span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
+                    onClick={onClose}
+                    to="/register"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <UserPlus className="h-4 w-4 text-clay-deep" />
+                      Create account
+                    </span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
+                </>
+              ) : isAdmin ? (
+                <Link
+                  className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
+                  onClick={onClose}
+                  to="/dashboard"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <LayoutDashboard className="h-4 w-4 text-clay-deep" />
+                    Admin dashboard
+                  </span>
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                userNavItems.map((item) => {
+                  const Icon = item.icon
+                  if (item.action === 'logout') {
+                    return (
+                      <button
+                        className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-left text-sm font-bold text-clay transition hover:border-clay"
+                        key={item.label}
+                        onClick={handleLogout}
+                        type="button"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <Icon className="h-4 w-4" />
+                          {item.label}
+                        </span>
+                      </button>
+                    )
+                  }
+                  const isActive = pathname === item.to
+                  return (
                     <Link
-                      className="flex min-h-16 items-center border border-black/10 bg-white px-3 text-sm font-bold transition hover:border-ink hover:bg-surface-muted"
-                      key={category._id}
+                      className={`flex min-h-11 items-center justify-between border px-4 text-sm font-bold transition ${
+                        isActive
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-black/10 bg-white text-ink hover:border-ink'
+                      }`}
+                      key={item.to}
                       onClick={onClose}
-                      to={getCategoryProductsUrl(category)}
+                      to={item.to}
                     >
-                      <span className="line-clamp-2">{category.name}</span>
+                      <span className="inline-flex items-center gap-2.5">
+                        <Icon className="h-4 w-4" />
+                        {item.label}
+                      </span>
+                      <ChevronRight className="h-4 w-4 opacity-60" />
                     </Link>
-                  ))}
-            </div>
+                  )
+                })
+              )}
+            </nav>
           </section>
         </div>
       </aside>
