@@ -242,7 +242,7 @@ function Footer() {
             •
           </span>
           <p>
-            Built by{' '}
+            Developed by{' '}
             <a
               className="text-white/80 underline decoration-white/25 underline-offset-4 transition hover:text-peach hover:decoration-peach"
               href={portfolioUrl}
