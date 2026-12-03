@@ -1,7 +1,7 @@
-import artistImage from '../../assets/home-banners/artist-optimized.jpg'
-import brushLineImage from '../../assets/home-banners/brush-line-optimized.jpg'
-import paintTableImage from '../../assets/home-banners/paint-table-optimized.jpg'
-import paletteImage from '../../assets/home-banners/palette-optimized.jpg'
+import artistImage from '../../assets/home-banners/artist-optimized.webp'
+import brushLineImage from '../../assets/home-banners/brush-line-optimized.webp'
+import paintTableImage from '../../assets/home-banners/paint-table-optimized.webp'
+import paletteImage from '../../assets/home-banners/palette-optimized.webp'
 
 export const categoryFallbackImages = [
   paletteImage,

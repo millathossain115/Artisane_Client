@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 
 import type { Category } from '../../features/categories/categoryApi'
 import { getAssetUrl, getCategoryProductsUrl } from '../../utils/productDisplay'
+import { prefetchProductsPage } from '../../utils/routePrefetch'
 import { categoryFallbackImages, craftNotes } from './homeContent'
 import { HomeCategoryRailSkeleton } from './HomeSkeletons'
 
@@ -16,7 +17,7 @@ type HomeCategoriesProps = {
 
 function getCategoryImage(category: Category, index: number) {
   return (
-    getAssetUrl(category.image) ??
+    getAssetUrl(category.image, 600) ??
     categoryFallbackImages[index % categoryFallbackImages.length]
   )
 }
@@ -130,11 +131,15 @@ function HomeCategories({
               <Link
                 className="group relative h-72 w-72 shrink-0 overflow-hidden bg-ink"
                 key={category._id}
+                onFocus={prefetchProductsPage}
+                onMouseEnter={prefetchProductsPage}
                 to={getCategoryProductsUrl(category)}
               >
                 <img
                   alt={`${category.name} category`}
                   className="absolute inset-0 h-full w-full object-cover opacity-76 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+                  decoding="async"
+                  loading="lazy"
                   src={getCategoryImage(category, index)}
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.04),rgba(24,21,18,0.84))]" />

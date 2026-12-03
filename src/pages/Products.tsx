@@ -108,6 +108,7 @@ function Products() {
     isLoading: isProductsLoading,
   } = useGetProductsQuery(
     {
+      compact: true,
       limit: DEFAULT_LIMIT,
       page: currentPage,
       brand: brandFilter || undefined,

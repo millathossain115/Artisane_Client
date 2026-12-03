@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 
-import artistImage from '../../assets/home-banners/artist-optimized.jpg'
+import artistImage from '../../assets/home-banners/artist-optimized.webp'
 import Footer from '../../components/layout/Footer'
 import Navbar from '../../components/layout/Navbar'
 import { forgotPassword } from '../../features/auth/authApi'

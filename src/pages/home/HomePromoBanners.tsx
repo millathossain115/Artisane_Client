@@ -19,6 +19,8 @@ function HomePromoBanners({
         <img
           alt="Starter kit promotion"
           className="absolute inset-0 h-full w-full object-cover opacity-58 transition duration-500 group-hover:scale-105 group-hover:opacity-72"
+          decoding="async"
+          loading="lazy"
           src={firstImage}
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,21,18,0.9),rgba(24,21,18,0.34))]" />
@@ -47,6 +49,8 @@ function HomePromoBanners({
         <img
           alt="Latest craft supplies"
           className="absolute inset-0 h-full w-full object-cover opacity-48 transition duration-500 group-hover:scale-105 group-hover:opacity-64"
+          decoding="async"
+          loading="lazy"
           src={secondImage}
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(122,63,29,0.92),rgba(122,63,29,0.34))]" />

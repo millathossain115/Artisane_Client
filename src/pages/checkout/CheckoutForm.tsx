@@ -11,8 +11,8 @@ import {
 import type { UserAddress } from '../../features/address/addressApi'
 import type { LocationOption } from '../../features/locations/locationApi'
 import type { PaymentMethod } from '../../features/orders/orderApi'
-import bkashLogo from '../../assets/Payment Partner/Bkash.png'
-import nagadLogo from '../../assets/Payment Partner/Nagad.png'
+import bkashLogo from '../../assets/Payment Partner/Bkash.webp'
+import nagadLogo from '../../assets/Payment Partner/Nagad.webp'
 import rocketLogo from '../../assets/Payment Partner/Rocket.webp'
 import { paymentOptions } from './checkoutUtils'
 

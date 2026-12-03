@@ -18,6 +18,7 @@ import {
 import { useGetActivePromoQuery } from '../../features/promo/promoApi'
 import { useAppDispatch } from '../../redux/hooks'
 import { getProductPriceInfo } from '../../utils/priceUtils'
+import { prefetchProductDetailsPage } from '../../utils/routePrefetch'
 import {
   formatPrice,
   getCategoryName,
@@ -131,7 +132,9 @@ function ProductTile({
           : 'border-black/10 bg-white hover:shadow-[0_22px_40px_rgba(24,21,18,0.12)]'
       }`}
       onClick={handleOpenProduct}
+      onFocus={prefetchProductDetailsPage}
       onKeyDown={handleCardKeyDown}
+      onMouseEnter={prefetchProductDetailsPage}
       role="link"
       tabIndex={0}
     >
@@ -140,6 +143,8 @@ function ProductTile({
           <img
             alt={product.name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            decoding="async"
+            loading="lazy"
             src={imageUrl}
           />
         ) : (

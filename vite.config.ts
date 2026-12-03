@@ -11,4 +11,29 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (
+              id.includes('/react/') ||
+              id.includes('\\react\\') ||
+              id.includes('/react-dom/') ||
+              id.includes('\\react-dom\\') ||
+              id.includes('react-router')
+            ) {
+              return 'react-vendor'
+            }
+            if (id.includes('@reduxjs/toolkit') || id.includes('react-redux')) {
+              return 'redux-vendor'
+            }
+            if (id.includes('lucide-react') || id.includes('sonner')) {
+              return 'ui-vendor'
+            }
+          }
+        },
+      },
+    },
+  },
 })

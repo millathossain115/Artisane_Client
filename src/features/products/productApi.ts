@@ -56,6 +56,7 @@ export type ProductListResult = {
 export type ProductQueryParams = {
   brand?: string
   category?: string
+  compact?: boolean
   limit?: number
   maxPrice?: number
   minPrice?: number
@@ -72,7 +73,7 @@ function createProductParams(params?: ProductQueryParams | void) {
     return undefined
   }
 
-  const searchParams: Record<string, number | string> = {}
+  const searchParams: Record<string, boolean | number | string> = {}
 
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {

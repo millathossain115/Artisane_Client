@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 
 import { useGetCategoriesQuery } from '../../../features/categories/categoryApi'
 import { getCategoryProductsUrl } from '../../../utils/productDisplay'
+import {
+  prefetchCategoriesPage,
+  prefetchProductsPage,
+} from '../../../utils/routePrefetch'
 
 type NavbarMobileDrawerProps = {
   isOpen: boolean
@@ -61,6 +65,8 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
             <Link
               className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
               onClick={onClose}
+              onFocus={prefetchProductsPage}
+              onMouseEnter={prefetchProductsPage}
               to="/products"
             >
               All products
@@ -69,6 +75,8 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
             <Link
               className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
               onClick={onClose}
+              onFocus={prefetchCategoriesPage}
+              onMouseEnter={prefetchCategoriesPage}
               to="/categories"
             >
               All categories

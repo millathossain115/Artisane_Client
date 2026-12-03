@@ -1,12 +1,26 @@
 import type { Product } from '../features/products/productApi'
 
-export function getAssetUrl(value?: string) {
+function optimizeCloudinaryUrl(url: string, width?: number) {
+  if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
+    return url
+  }
+
+  const [, afterUpload] = url.split('/upload/')
+  if (!afterUpload || afterUpload.includes('f_auto') || afterUpload.includes('q_auto')) {
+    return url
+  }
+
+  const transforms = width ? `f_auto,q_auto,w_${width},c_limit` : 'f_auto,q_auto'
+  return url.replace('/upload/', `/upload/${transforms}/`)
+}
+
+export function getAssetUrl(value?: string, width?: number) {
   if (!value) {
     return undefined
   }
 
   if (value.startsWith('http://') || value.startsWith('https://')) {
-    return value
+    return optimizeCloudinaryUrl(value, width)
   }
 
   const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace('/api/v1', '')
@@ -58,8 +72,8 @@ export function formatPrice(value?: number | null) {
   return `$${safeValue.toFixed(safeValue % 1 === 0 ? 0 : 2)}`
 }
 
-export function getProductImage(product?: Product) {
-  return getAssetUrl(product?.images?.[0])
+export function getProductImage(product?: Product, width = 600) {
+  return getAssetUrl(product?.images?.[0], width)
 }
 
 export function getProductBadge(product: Product) {

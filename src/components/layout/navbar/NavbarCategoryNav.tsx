@@ -14,6 +14,10 @@ import {
   getProductImage,
   getProductUrl,
 } from '../../../utils/productDisplay'
+import {
+  prefetchCategoriesPage,
+  prefetchProductsPage,
+} from '../../../utils/routePrefetch'
 
 const FEATURED_CATEGORY_LIMIT = 6
 
@@ -121,8 +125,14 @@ function NavbarCategoryNav({ fullWidth = false }: NavbarCategoryNavProps) {
         <Link
           className="group relative inline-flex shrink-0 items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-ink-soft transition-colors duration-200 hover:text-ink"
           onClick={() => setActivePanel('')}
-          onFocus={() => setActivePanel('all-categories')}
-          onMouseEnter={() => setActivePanel('all-categories')}
+          onFocus={() => {
+            setActivePanel('all-categories')
+            prefetchCategoriesPage()
+          }}
+          onMouseEnter={() => {
+            setActivePanel('all-categories')
+            prefetchCategoriesPage()
+          }}
           to="/categories"
         >
           <span>Categories</span>
@@ -148,8 +158,14 @@ function NavbarCategoryNav({ fullWidth = false }: NavbarCategoryNavProps) {
                 className="group relative hidden shrink-0 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-ink-soft transition-colors duration-200 hover:text-ink sm:block"
                 key={category._id}
                 onClick={() => setActivePanel('')}
-                onFocus={() => setActivePanel(category._id)}
-                onMouseEnter={() => setActivePanel(category._id)}
+                onFocus={() => {
+                  setActivePanel(category._id)
+                  prefetchProductsPage()
+                }}
+                onMouseEnter={() => {
+                  setActivePanel(category._id)
+                  prefetchProductsPage()
+                }}
                 to={getCategoryProductsUrl(category)}
               >
                 <span>{category.name}</span>

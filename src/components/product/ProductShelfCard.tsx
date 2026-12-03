@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useGetActivePromoQuery } from '../../features/promo/promoApi'
 import type { Product } from '../../features/products/productApi'
 import { getProductPriceInfo } from '../../utils/priceUtils'
+import { prefetchProductDetailsPage } from '../../utils/routePrefetch'
 import ProductBadge from './ProductBadge'
 import {
   formatPrice,
@@ -16,13 +17,15 @@ type ProductShelfCardProps = {
 }
 
 function ProductShelfCard({ product }: ProductShelfCardProps) {
-  const imageUrl = getAssetUrl(product.images?.[0])
+  const imageUrl = getAssetUrl(product.images?.[0], 600)
   const { data: activePromo } = useGetActivePromoQuery()
   const priceInfo = getProductPriceInfo(product.price, activePromo)
 
   return (
     <Link
       className="group block overflow-hidden border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(24,21,18,0.12)]"
+      onFocus={prefetchProductDetailsPage}
+      onMouseEnter={prefetchProductDetailsPage}
       to={getProductUrl(product)}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-surface-muted">
@@ -30,6 +33,8 @@ function ProductShelfCard({ product }: ProductShelfCardProps) {
           <img
             alt={product.name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            decoding="async"
+            loading="lazy"
             src={imageUrl}
           />
         ) : (

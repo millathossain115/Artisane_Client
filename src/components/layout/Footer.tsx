@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { FileText, Lock, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import steadfastLogo from '../../assets/Delivery partner/SteadFast.png'
-import amexLogo from '../../assets/Payment Partner/American Express.png'
-import bkashLogo from '../../assets/Payment Partner/Bkash.png'
-import nagadLogo from '../../assets/Payment Partner/Nagad.png'
+import amexLogo from '../../assets/Payment Partner/American Express.webp'
+import bkashLogo from '../../assets/Payment Partner/Bkash.webp'
+import nagadLogo from '../../assets/Payment Partner/Nagad.webp'
 import rocketLogo from '../../assets/Payment Partner/Rocket.webp'
-import visaLogo from '../../assets/Payment Partner/VISA.png'
+import visaLogo from '../../assets/Payment Partner/VISA.webp'
 
 function FacebookIcon() {
   return (

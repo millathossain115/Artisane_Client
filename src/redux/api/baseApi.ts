@@ -17,6 +17,7 @@ export const baseApi = createApi({
     },
   }),
   endpoints: () => ({}),
+  keepUnusedDataFor: 300,
   reducerPath: 'baseApi',
   tagTypes: [
     'ActivityLog',

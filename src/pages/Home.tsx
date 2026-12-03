@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import brushLineImage from '../assets/home-banners/brush-line-optimized.jpg'
-import homeWallArtBanner from '../assets/home-banners/home-wall-art-banner.jpg'
-import paintTableImage from '../assets/home-banners/paint-table-optimized.jpg'
+import brushLineImage from '../assets/home-banners/brush-line-optimized.webp'
+import homeWallArtBanner from '../assets/home-banners/home-wall-art-banner.webp'
+import paintTableImage from '../assets/home-banners/paint-table-optimized.webp'
 import Footer from '../components/layout/Footer'
 import Navbar from '../components/layout/Navbar'
 import { useGetCategoriesQuery } from '../features/categories/categoryApi'
@@ -88,7 +88,8 @@ function Home() {
     isError: hasProductsError,
     isLoading: isProductsLoading,
   } = useGetProductsQuery({
-    limit: 40,
+    compact: true,
+    limit: 30,
     page: 1,
   })
 

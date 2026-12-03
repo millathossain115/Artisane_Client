@@ -117,6 +117,9 @@ function HomeHero({ fallbackImage, heroContent, isLoading }: HomeHeroProps) {
           <img
             alt={slide.imageAlt}
             className="h-full w-full object-cover opacity-72"
+            decoding="async"
+            fetchPriority={index === currentActiveIndex ? 'high' : 'low'}
+            loading={index === currentActiveIndex ? 'eager' : 'lazy'}
             src={getAssetUrl(slide.image) || fallbackImage}
           />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,21,18,0.94),rgba(24,21,18,0.64),rgba(24,21,18,0.18))]" />

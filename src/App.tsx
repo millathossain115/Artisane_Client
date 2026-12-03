@@ -1,47 +1,50 @@
+import { lazy, Suspense } from 'react'
 import { Toaster } from 'sonner'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
+import PageSpinner from './components/loaders/PageSpinner'
+import { PageTitleUpdater } from './components/routes/PageTitleUpdater'
 import AdminRoute from './components/routes/AdminRoute'
 import ProtectedRoute from './components/routes/ProtectedRoute'
 import ScrollToTop from './components/routes/ScrollToTop'
 import SuperAdminRoute from './components/routes/SuperAdminRoute'
-import CreateCategory from './pages/admin/categories/CreateCategory'
-import ManageCategories from './pages/admin/categories/ManageCategories'
-import AdminOrderDetailPage from './pages/admin/orders/AdminOrderDetailPage'
-import ManageOrders from './pages/admin/orders/ManageOrders'
-import CreateProduct from './pages/admin/products/CreateProduct'
-import ManageProducts from './pages/admin/products/ManageProducts'
-import ManageUsers from './pages/admin/users/ManageUsers'
-import Login from './pages/auth/Login'
-import Register from './pages/auth/Register'
-import ForgotPassword from './pages/auth/ForgotPassword'
-import ResetPassword from './pages/auth/ResetPassword'
-import Categories from './pages/Categories'
-import Checkout from './pages/checkout/Checkout'
-import Dashboard from './pages/dashboard/Dashboard'
-import MyOrdersPage from './pages/dashboard/MyOrdersPage'
-import OrderDetailPage from './pages/dashboard/OrderDetailPage'
-import SupportPage from './pages/dashboard/SupportPage'
-import AddressesPage from './pages/dashboard/profile-page/AddressesPage'
-import ProfilePage from './pages/dashboard/profile-page/ProfilePage'
-import SecuritySettingsPage from './pages/dashboard/settings/SecuritySettingsPage'
-import UserReviewsPage from './pages/dashboard/reviews/ReviewsPage'
-import WishlistPage from './pages/dashboard/user-dashboard/WishlistPage'
-import AdminReviewsPage from './pages/admin/reviews/ReviewsPage'
-import ManagePromoBanner from './pages/admin/promo/ManagePromoBanner'
-import ManageHomeHero from './pages/admin/homeHero/ManageHomeHero'
-import ManagePaymentLogs from './pages/admin/paymentLog/ManagePaymentLogs'
-import PaymentLogDetailPage from './pages/admin/paymentLog/PaymentLogDetailPage'
-import ManageActivityLogs from './pages/admin/activityLogs/ManageActivityLogs'
-import AdminAnalytics from './pages/admin/analytics/AdminAnalytics'
-import AdminMaintenancePage from './pages/admin/AdminMaintenancePage'
 import Home from './pages/Home'
-import InfoPage from './pages/info/InfoPage'
-import NotFound from './pages/NotFound'
-import PaymentResult from './pages/payment/PaymentResult'
-import ProductDetails from './pages/ProductDetails'
-import { PageTitleUpdater } from './components/routes/PageTitleUpdater'
-import Products from './pages/Products'
+
+const CreateCategory = lazy(() => import('./pages/admin/categories/CreateCategory'))
+const ManageCategories = lazy(() => import('./pages/admin/categories/ManageCategories'))
+const AdminOrderDetailPage = lazy(() => import('./pages/admin/orders/AdminOrderDetailPage'))
+const ManageOrders = lazy(() => import('./pages/admin/orders/ManageOrders'))
+const CreateProduct = lazy(() => import('./pages/admin/products/CreateProduct'))
+const ManageProducts = lazy(() => import('./pages/admin/products/ManageProducts'))
+const ManageUsers = lazy(() => import('./pages/admin/users/ManageUsers'))
+const Login = lazy(() => import('./pages/auth/Login'))
+const Register = lazy(() => import('./pages/auth/Register'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
+const Categories = lazy(() => import('./pages/Categories'))
+const Checkout = lazy(() => import('./pages/checkout/Checkout'))
+const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'))
+const MyOrdersPage = lazy(() => import('./pages/dashboard/MyOrdersPage'))
+const OrderDetailPage = lazy(() => import('./pages/dashboard/OrderDetailPage'))
+const SupportPage = lazy(() => import('./pages/dashboard/SupportPage'))
+const AddressesPage = lazy(() => import('./pages/dashboard/profile-page/AddressesPage'))
+const ProfilePage = lazy(() => import('./pages/dashboard/profile-page/ProfilePage'))
+const SecuritySettingsPage = lazy(() => import('./pages/dashboard/settings/SecuritySettingsPage'))
+const UserReviewsPage = lazy(() => import('./pages/dashboard/reviews/ReviewsPage'))
+const WishlistPage = lazy(() => import('./pages/dashboard/user-dashboard/WishlistPage'))
+const AdminReviewsPage = lazy(() => import('./pages/admin/reviews/ReviewsPage'))
+const ManagePromoBanner = lazy(() => import('./pages/admin/promo/ManagePromoBanner'))
+const ManageHomeHero = lazy(() => import('./pages/admin/homeHero/ManageHomeHero'))
+const ManagePaymentLogs = lazy(() => import('./pages/admin/paymentLog/ManagePaymentLogs'))
+const PaymentLogDetailPage = lazy(() => import('./pages/admin/paymentLog/PaymentLogDetailPage'))
+const ManageActivityLogs = lazy(() => import('./pages/admin/activityLogs/ManageActivityLogs'))
+const AdminAnalytics = lazy(() => import('./pages/admin/analytics/AdminAnalytics'))
+const AdminMaintenancePage = lazy(() => import('./pages/admin/AdminMaintenancePage'))
+const InfoPage = lazy(() => import('./pages/info/InfoPage'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const PaymentResult = lazy(() => import('./pages/payment/PaymentResult'))
+const ProductDetails = lazy(() => import('./pages/ProductDetails'))
+const Products = lazy(() => import('./pages/Products'))
 
 function App() {
   return (
@@ -77,7 +80,8 @@ function App() {
       />
       <ScrollToTop />
       <PageTitleUpdater />
-      <Routes>
+      <Suspense fallback={<PageSpinner fullScreen />}>
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/products" element={<Products />} />
@@ -320,7 +324,8 @@ function App() {
           element={<Navigate replace to="/dashboard/products" />}
         />
         <Route path="*" element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

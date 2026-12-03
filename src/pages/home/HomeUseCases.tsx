@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
-import artistImage from '../../assets/home-banners/artist-optimized.jpg'
-import brushLineImage from '../../assets/home-banners/brush-line-optimized.jpg'
-import paintTableImage from '../../assets/home-banners/paint-table-optimized.jpg'
-import paletteImage from '../../assets/home-banners/palette-optimized.jpg'
+import artistImage from '../../assets/home-banners/artist-optimized.webp'
+import brushLineImage from '../../assets/home-banners/brush-line-optimized.webp'
+import paintTableImage from '../../assets/home-banners/paint-table-optimized.webp'
+import paletteImage from '../../assets/home-banners/palette-optimized.webp'
 
 const useCases = [
   {
@@ -65,6 +65,8 @@ function HomeUseCases() {
             <img
               alt={`${useCase.label} collection`}
               className="absolute inset-0 h-full w-full object-cover opacity-76 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+              decoding="async"
+              loading="lazy"
               src={useCase.image}
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(24,21,18,0.04),rgba(24,21,18,0.9))]" />
