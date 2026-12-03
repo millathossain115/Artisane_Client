@@ -3,12 +3,12 @@ import { ArrowRight, Check, Copy, Flame, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useGetActivePromoQuery } from '../../features/promo/promoApi'
 
-function calculateTimeLeft(endsAt?: string) {
+function calculateTimeLeft(endsAt: string | undefined, now: number) {
   if (!endsAt) {
     return { days: 2, hours: 14, minutes: 30, seconds: 0, isExpired: false }
   }
 
-  const difference = new Date(endsAt).getTime() - new Date().getTime()
+  const difference = new Date(endsAt).getTime() - now
   if (difference <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: true }
   }
@@ -26,19 +26,22 @@ function FlashDealModal() {
   const { data: promo, isLoading } = useGetActivePromoQuery()
   const [isDismissed, setIsDismissed] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
 
   // Derive promo validity
   const isPromoValid = Boolean(promo && promo.isActive !== false)
-
-  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(promo?.endsAt))
+  const timeLeft = calculateTimeLeft(promo?.endsAt, now)
 
   useEffect(() => {
     if (!promo?.endsAt) return
 
+    const endsAtMs = new Date(promo.endsAt).getTime()
+    if (endsAtMs <= Date.now()) return
+
     const timer = setInterval(() => {
-      const nextTime = calculateTimeLeft(promo.endsAt)
-      setTimeLeft(nextTime)
-      if (nextTime.isExpired) {
+      const current = Date.now()
+      setNow(current)
+      if (endsAtMs <= current) {
         clearInterval(timer)
       }
     }, 1000)

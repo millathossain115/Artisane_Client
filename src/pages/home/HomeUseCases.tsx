@@ -30,12 +30,6 @@ const useCases = [
     label: 'Home decor',
     to: '/products?search=decor',
   },
-  {
-    description: 'Tools and materials for creative work.',
-    image: paintTableImage,
-    label: 'Art supplies',
-    to: '/products?search=supplies',
-  },
 ]
 
 function HomeUseCases() {
@@ -55,7 +49,7 @@ function HomeUseCases() {
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-4 xl:grid-cols-5">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {useCases.map((useCase) => (
           <Link
             className="group relative aspect-[3/4] overflow-hidden bg-ink text-white"

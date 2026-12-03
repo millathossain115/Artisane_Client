@@ -12,19 +12,13 @@ import {
 import { useGetHomeHeroQuery } from '../features/homeContent/homeContentApi'
 import FeaturedProducts from './home/FeaturedProducts'
 import FlashDealBanner from './home/FlashDealBanner'
-import VoucherBanner from './home/VoucherBanner'
 import FlashDealModal from './home/FlashDealModal'
+import HomeBrands from './home/HomeBrands'
 import HomeCategories from './home/HomeCategories'
 import HomeHero from './home/HomeHero'
-import HomeNewsletter from './home/HomeNewsletter'
 import HomePromoBanners from './home/HomePromoBanners'
-import HomeStats from './home/HomeStats'
-import HomeTrustStrip from './home/HomeTrustStrip'
 import HomeUseCases from './home/HomeUseCases'
-import KitProducts from './home/KitProducts'
-import LatestProducts from './home/LatestProducts'
 import TopRatedProducts from './home/TopRatedProducts'
-import WhyChooseUs from './home/WhyChooseUs'
 import RecentlyViewedSection from './products/RecentlyViewedSection'
 import {
   loadRecentProducts,
@@ -89,7 +83,7 @@ function Home() {
     isLoading: isProductsLoading,
   } = useGetProductsQuery({
     compact: true,
-    limit: 30,
+    limit: 20,
     page: 1,
   })
 
@@ -98,17 +92,11 @@ function Home() {
   )
   const products = useMemo(() => productList?.data ?? [], [productList?.data])
   const shuffledProducts = useMemo(() => shuffleProducts(products), [products])
-  const totalProducts = productList?.meta.total ?? products.length
-  const totalCategories = categoryList?.meta.total ?? categories.length
-  const kitCategory =
-    categories.find((category) => /kit/i.test(category.name)) ?? categories[0]
-  const featuredProducts = shuffledProducts.slice(0, 10)
+  const featuredProducts = shuffledProducts.slice(0, 8)
   const topRatedProducts = useMemo(
     () => sortTopRatedProducts(products).slice(0, 5),
     [products],
   )
-  const latestProducts = shuffledProducts.slice(10, 20)
-  const moreProducts = shuffledProducts.slice(20, 29)
   const bannerProducts = shuffledProducts.filter((product) =>
     getProductImage(product),
   )
@@ -127,46 +115,27 @@ function Home() {
           isLoading={isHeroLoading}
         />
         <FlashDealBanner />
-        <VoucherBanner />
-        <HomeStats
-          isCategoriesLoading={isCategoriesLoading}
-          isProductsLoading={isProductsLoading}
-          totalCategories={totalCategories}
-          totalProducts={totalProducts}
-        />
         <HomeCategories
           categories={categories}
           hasError={hasCategoriesError}
           isLoading={isCategoriesLoading}
         />
-        <HomePromoBanners
-          firstImage={firstBannerImage}
-          secondImage={secondBannerImage}
-        />
-        <HomeTrustStrip />
         <FeaturedProducts
           hasError={hasProductsError}
           isLoading={isProductsLoading}
           products={featuredProducts}
         />
-        <RecentlyViewedSection products={recentProducts} />
+        <HomeBrands products={products} />
+        <HomePromoBanners
+          firstImage={firstBannerImage}
+          secondImage={secondBannerImage}
+        />
         <TopRatedProducts
           isLoading={isProductsLoading}
           products={topRatedProducts}
         />
-        <LatestProducts
-          isLoading={isProductsLoading}
-          products={latestProducts}
-        />
-        <KitProducts
-          fallbackProducts={featuredProducts}
-          isLoading={isProductsLoading}
-          kitCategory={kitCategory}
-          products={moreProducts}
-        />
+        <RecentlyViewedSection products={recentProducts} />
         <HomeUseCases />
-        <WhyChooseUs />
-        <HomeNewsletter />
       </main>
 
       <Footer />

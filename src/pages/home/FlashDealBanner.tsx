@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Flame, ArrowRight } from 'lucide-react'
+import { ArrowRight, Check, Copy, Flame } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useGetActivePromoQuery } from '../../features/promo/promoApi'
 
-function calculateTimeLeft(endsAt?: string) {
+function calculateTimeLeft(endsAt: string | undefined, now: number) {
   if (!endsAt) return { days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: true }
 
-  const difference = new Date(endsAt).getTime() - new Date().getTime()
+  const difference = new Date(endsAt).getTime() - now
   if (difference <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: true }
   }
@@ -22,15 +22,20 @@ function calculateTimeLeft(endsAt?: string) {
 
 function FlashDealBanner() {
   const { data: promo, isLoading } = useGetActivePromoQuery()
-  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(promo?.endsAt))
+  const [now, setNow] = useState(() => Date.now())
+  const [copied, setCopied] = useState(false)
+  const timeLeft = calculateTimeLeft(promo?.endsAt, now)
 
   useEffect(() => {
     if (!promo?.endsAt) return
 
+    const endsAtMs = new Date(promo.endsAt).getTime()
+    if (endsAtMs <= Date.now()) return
+
     const timer = setInterval(() => {
-      const nextTime = calculateTimeLeft(promo.endsAt)
-      setTimeLeft(nextTime)
-      if (nextTime.isExpired) {
+      const current = Date.now()
+      setNow(current)
+      if (endsAtMs <= current) {
         clearInterval(timer)
       }
     }, 1000)
@@ -46,6 +51,18 @@ function FlashDealBanner() {
     timeLeft.isExpired
   ) {
     return null
+  }
+
+  const voucherCode =
+    promo.enableVoucher !== false
+      ? promo.voucherCode || promo.code
+      : undefined
+
+  const handleCopyVoucher = () => {
+    if (!voucherCode) return
+    navigator.clipboard.writeText(voucherCode)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
   }
 
   return (
@@ -93,6 +110,21 @@ function FlashDealBanner() {
               {String(timeLeft.seconds).padStart(2, '0')}s
             </span>
           </div>
+
+          {voucherCode && (
+            <button
+              className="inline-flex items-center gap-1.5 border border-dashed border-peach/50 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wider text-peach transition hover:bg-white/20"
+              onClick={handleCopyVoucher}
+              type="button"
+            >
+              <span>{voucherCode}</span>
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-green-400" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+            </button>
+          )}
 
 
 
