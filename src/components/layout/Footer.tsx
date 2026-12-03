@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { FileText, Lock, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import steadfastLogo from '../../assets/Delivery partner/SteadFast.png'
@@ -49,7 +50,39 @@ const paymentMethods = [
   { label: 'SSLCommerz', src: '/payment-logos/sslcommerz.png' },
 ] as const
 
+const PRIMARY_PORTFOLIO_URL = 'https://www.millathossain.me/'
+const FALLBACK_PORTFOLIO_URL = 'https://millathossain.vercel.app/'
+
 function Footer() {
+  const [portfolioUrl, setPortfolioUrl] = useState(PRIMARY_PORTFOLIO_URL)
+
+  useEffect(() => {
+    let isMounted = true
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => {
+      controller.abort()
+    }, 3000)
+
+    fetch(PRIMARY_PORTFOLIO_URL, {
+      mode: 'no-cors',
+      signal: controller.signal,
+    })
+      .catch(() => {
+        if (isMounted) {
+          setPortfolioUrl(FALLBACK_PORTFOLIO_URL)
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId)
+      })
+
+    return () => {
+      isMounted = false
+      window.clearTimeout(timeoutId)
+      controller.abort()
+    }
+  }, [])
+
   return (
     <footer className="bg-ink px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 border-t border-white/10 pt-8 md:grid-cols-[1.15fr_0.75fr_0.85fr_1fr_0.95fr]">
@@ -202,8 +235,24 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 pt-5 text-sm text-white/60 sm:flex-row">
-        <p>© 2026 Artisane. All rights reserved.</p>
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 pt-5 text-sm text-white/60 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p>© 2026 Artisane. All rights reserved.</p>
+          <span aria-hidden="true" className="hidden text-white/30 sm:inline">
+            •
+          </span>
+          <p>
+            Built by{' '}
+            <a
+              className="text-white/80 underline decoration-white/25 underline-offset-4 transition hover:text-peach hover:decoration-peach"
+              href={portfolioUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Millat Hossain
+            </a>
+          </p>
+        </div>
         <div className="flex gap-5">
           <Link
             className="inline-flex items-center gap-1.5 transition hover:text-white"
