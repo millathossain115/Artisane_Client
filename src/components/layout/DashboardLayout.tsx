@@ -13,6 +13,7 @@ import DashboardAdminTopbar from './DashboardAdminTopbar'
 import DashboardPageHeading from './DashboardPageHeading'
 import DashboardSidebar from './DashboardSidebar'
 import Footer from './Footer'
+import MobileBottomNav from './navbar/MobileBottomNav'
 import Navbar from './Navbar'
 import type { DashboardLayoutProps } from './dashboardLayoutTypes'
 
@@ -166,7 +167,7 @@ function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-canvas text-ink">
+    <div className="min-h-screen overflow-x-clip bg-canvas pb-20 text-ink lg:pb-0">
       <aside className="fixed bottom-0 left-0 top-0 z-40 hidden w-72 border-r border-black/10 bg-ink text-white lg:flex lg:flex-col">
         {sidebar()}
       </aside>
@@ -200,9 +201,7 @@ function DashboardLayout({
           displayName={displayName}
           isAdmin={isAdmin}
           isProfileOpen={isProfileOpen}
-          isSidebarOpen={isSidebarOpen}
           onLogout={handleLogout}
-          onOpenSidebar={() => setIsSidebarOpen(true)}
           onToggleProfile={() => setIsProfileOpen((current) => !current)}
           profileMenuRef={profileMenuRef}
           setIsProfileOpen={setIsProfileOpen}
@@ -213,6 +212,11 @@ function DashboardLayout({
           {children}
         </main>
       </div>
+
+      <MobileBottomNav
+        isMenuOpen={isSidebarOpen}
+        onOpenMenu={() => setIsSidebarOpen(true)}
+      />
     </div>
   )
 }

@@ -5,7 +5,6 @@ import {
   ChevronDown,
   LayoutDashboard,
   LogOut,
-  Menu,
   Package,
   UserRound,
 } from 'lucide-react'
@@ -18,9 +17,7 @@ type DashboardAdminTopbarProps = {
   displayName: string
   isAdmin: boolean
   isProfileOpen: boolean
-  isSidebarOpen: boolean
   onLogout: () => void
-  onOpenSidebar: () => void
   onToggleProfile: () => void
   profileMenuRef: RefObject<HTMLDivElement | null>
   setIsProfileOpen: (isOpen: boolean) => void
@@ -31,9 +28,7 @@ function DashboardAdminTopbar({
   displayName,
   isAdmin,
   isProfileOpen,
-  isSidebarOpen,
   onLogout,
-  onOpenSidebar,
   onToggleProfile,
   profileMenuRef,
   setIsProfileOpen,
@@ -41,16 +36,6 @@ function DashboardAdminTopbar({
   return (
     <header className="sticky top-0 z-30 border-b border-black/10 bg-paper/95 backdrop-blur">
       <div className="flex min-h-20 items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <button
-          className="grid h-10 w-10 shrink-0 place-items-center border border-black/10 bg-white text-ink transition hover:border-ink lg:hidden"
-          aria-label="Open dashboard menu"
-          aria-expanded={isSidebarOpen}
-          onClick={onOpenSidebar}
-          type="button"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
-
         <Link className="flex items-center gap-3 lg:hidden" to="/">
           <span className="grid h-10 w-10 place-items-center bg-ink text-base font-bold text-white">
             A

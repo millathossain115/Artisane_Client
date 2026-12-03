@@ -1,4 +1,4 @@
-import { ChevronRight, LayoutDashboard, LogIn, UserPlus, X } from 'lucide-react'
+import { ChevronRight, LogIn, LogOut, UserPlus, X } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import {
@@ -7,6 +7,7 @@ import {
   isAdminRole,
 } from '../../../features/auth/authApi'
 import { syncCartForCurrentUser } from '../../../features/cart/cartSlice'
+import { adminNavItems } from '../../../pages/admin/adminNavItems'
 import { userNavItems } from '../../../pages/dashboard/user-dashboard/userNavItems'
 import { useAppDispatch } from '../../../redux/hooks'
 import {
@@ -70,6 +71,16 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
 
         <div className="dashboard-sidebar-scroll flex-1 overflow-y-auto px-4 py-5">
           <nav className="grid gap-2">
+            {isAdmin ? (
+              <Link
+                className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
+                onClick={onClose}
+                to="/"
+              >
+                View store
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            ) : null}
             <Link
               className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
               onClick={onClose}
@@ -123,17 +134,47 @@ function NavbarMobileDrawer({ isOpen, onClose }: NavbarMobileDrawerProps) {
                   </Link>
                 </>
               ) : isAdmin ? (
-                <Link
-                  className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-sm font-bold"
-                  onClick={onClose}
-                  to="/dashboard"
-                >
-                  <span className="inline-flex items-center gap-2.5">
-                    <LayoutDashboard className="h-4 w-4 text-clay-deep" />
-                    Admin dashboard
-                  </span>
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
+                <>
+                  {adminNavItems
+                    .flatMap((entry) => ('items' in entry ? entry.items : [entry]))
+                    .filter(
+                      (item): item is Extract<typeof item, { to: string }> =>
+                        'to' in item &&
+                        (!item.requiredRole || item.requiredRole === user?.role),
+                    )
+                    .map((item) => {
+                      const Icon = item.icon
+                      const isActive = pathname === item.to
+                      return (
+                        <Link
+                          className={`flex min-h-11 items-center justify-between border px-4 text-sm font-bold transition ${
+                            isActive
+                              ? 'border-ink bg-ink text-white'
+                              : 'border-black/10 bg-white text-ink hover:border-ink'
+                          }`}
+                          key={item.to}
+                          onClick={onClose}
+                          to={item.to}
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <Icon className="h-4 w-4" />
+                            {item.label}
+                          </span>
+                          <ChevronRight className="h-4 w-4 opacity-60" />
+                        </Link>
+                      )
+                    })}
+                  <button
+                    className="flex min-h-11 items-center justify-between border border-black/10 bg-white px-4 text-left text-sm font-bold text-clay transition hover:border-clay"
+                    onClick={handleLogout}
+                    type="button"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <LogOut className="h-4 w-4" />
+                      Logout
+                    </span>
+                  </button>
+                </>
               ) : (
                 userNavItems.map((item) => {
                   const Icon = item.icon

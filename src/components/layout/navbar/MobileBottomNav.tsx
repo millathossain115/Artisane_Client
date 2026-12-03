@@ -1,13 +1,17 @@
 import {
+  BarChart3,
+  Boxes,
   CircleUserRound,
+  ClipboardList,
   Heart,
   Home,
+  LayoutDashboard,
   Menu,
   ShoppingBag,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
-import { getStoredUser } from '../../../features/auth/authApi'
+import { getStoredUser, isAdminRole } from '../../../features/auth/authApi'
 import { prefetchProductsPage } from '../../../utils/routePrefetch'
 
 type MobileBottomNavProps = {
@@ -18,37 +22,65 @@ type MobileBottomNavProps = {
 function MobileBottomNav({ isMenuOpen, onOpenMenu }: MobileBottomNavProps) {
   const { pathname } = useLocation()
   const user = getStoredUser()
+  const isAdmin = isAdminRole(user?.role)
 
-  const items = [
-    {
-      active: pathname === '/',
-      icon: Home,
-      label: 'Home',
-      to: '/',
-    },
-    {
-      active: pathname.startsWith('/products'),
-      icon: ShoppingBag,
-      label: 'Shop',
-      onPrefetch: prefetchProductsPage,
-      to: '/products',
-    },
-    {
-      active: pathname === '/dashboard/wishlist',
-      icon: Heart,
-      label: 'Wishlist',
-      to: user ? '/dashboard/wishlist' : '/login',
-    },
-    {
-      active:
-        (pathname.startsWith('/dashboard') &&
-          pathname !== '/dashboard/wishlist') ||
-        pathname === '/login',
-      icon: CircleUserRound,
-      label: user ? 'Account' : 'Sign in',
-      to: user ? '/dashboard' : '/login',
-    },
-  ]
+  const items = isAdmin
+    ? [
+        {
+          active: pathname === '/dashboard',
+          icon: LayoutDashboard,
+          label: 'Overview',
+          to: '/dashboard',
+        },
+        {
+          active: pathname.startsWith('/dashboard/admin/orders'),
+          icon: ClipboardList,
+          label: 'Orders',
+          to: '/dashboard/admin/orders',
+        },
+        {
+          active: pathname.startsWith('/dashboard/products'),
+          icon: Boxes,
+          label: 'Products',
+          to: '/dashboard/products',
+        },
+        {
+          active: pathname === '/dashboard/admin/analytics',
+          icon: BarChart3,
+          label: 'Analytics',
+          to: '/dashboard/admin/analytics',
+        },
+      ]
+    : [
+        {
+          active: pathname === '/',
+          icon: Home,
+          label: 'Home',
+          to: '/',
+        },
+        {
+          active: pathname.startsWith('/products'),
+          icon: ShoppingBag,
+          label: 'Shop',
+          onPrefetch: prefetchProductsPage,
+          to: '/products',
+        },
+        {
+          active: pathname === '/dashboard/wishlist',
+          icon: Heart,
+          label: 'Wishlist',
+          to: user ? '/dashboard/wishlist' : '/login',
+        },
+        {
+          active:
+            (pathname.startsWith('/dashboard') &&
+              pathname !== '/dashboard/wishlist') ||
+            pathname === '/login',
+          icon: CircleUserRound,
+          label: user ? 'Account' : 'Sign in',
+          to: user ? '/dashboard' : '/login',
+        },
+      ]
 
   return (
     <nav
