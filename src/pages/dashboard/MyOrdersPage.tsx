@@ -70,6 +70,8 @@ function MyOrdersPage() {
 
   return (
     <DashboardLayout
+      actions={[{ label: 'Continue shopping', to: '/' }]}
+      eyebrow="Order history"
       helperText="Review order status and cancel orders before shipping starts."
       layoutVariant="customer"
       sidebarItems={userNavItems}

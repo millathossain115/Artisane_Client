@@ -19,6 +19,7 @@ function WishlistPage() {
   const dispatch = useAppDispatch()
   const [page, setPage] = useState(1)
   const [removingId, setRemovingId] = useState('')
+  const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false)
   const [selectedWishlistIds, setSelectedWishlistIds] = useState<string[]>([])
   const [wishlistQuantities, setWishlistQuantities] = useState<
     Record<string, number>
@@ -153,19 +154,15 @@ function WishlistPage() {
     }
   }
 
-  async function handleClearWishlist() {
+  function handleClearWishlist() {
     if (!wishlistItems.length) {
       return
     }
+    setIsClearConfirmOpen(true)
+  }
 
-    const shouldClear = window.confirm(
-      'Clear every product from your wishlist?',
-    )
-
-    if (!shouldClear) {
-      return
-    }
-
+  async function confirmClearWishlist() {
+    setIsClearConfirmOpen(false)
     try {
       await clearMyWishlist().unwrap()
       setPage(1)
@@ -179,6 +176,7 @@ function WishlistPage() {
   return (
     <DashboardLayout
       actions={[{ label: 'Continue shopping', to: '/', variant: 'primary' }]}
+      eyebrow="Saved items"
       helperText="Saved products stay here until you remove them or buy them."
       layoutVariant="customer"
       sidebarItems={userNavItems}
@@ -208,6 +206,40 @@ function WishlistPage() {
         wishlistQuantities={wishlistQuantities}
         wishlistItems={wishlistItems}
       />
+
+      {isClearConfirmOpen ? (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+          role="dialog"
+        >
+          <div className="w-full max-w-sm border border-black/10 bg-white p-6 shadow-2xl">
+            <h2 className="text-xl font-bold text-ink">Clear wishlist?</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Remove all {wishlistItems.length} saved product(s) from your
+              wishlist.
+            </p>
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                className="btn-secondary"
+                disabled={isClearing}
+                onClick={() => setIsClearConfirmOpen(false)}
+                type="button"
+              >
+                Cancel
+              </button>
+              <button
+                className="btn-primary bg-clay hover:bg-ink"
+                disabled={isClearing}
+                onClick={confirmClearWishlist}
+                type="button"
+              >
+                {isClearing ? 'Clearing...' : 'Clear all'}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </DashboardLayout>
   )
 }

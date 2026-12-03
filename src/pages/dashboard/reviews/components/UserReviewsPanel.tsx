@@ -74,7 +74,7 @@ function UserReviewsPanel({
             type="button"
           >
             <span>To Review</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1.5 text-xs font-bold text-white">
+            <span className="flex h-5 min-w-5 items-center justify-center bg-clay px-1.5 text-xs font-bold text-white">
               {reviewableItems.length}
             </span>
             {mode === 'to-review' && (

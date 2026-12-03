@@ -1,12 +1,8 @@
 import {
   ArrowUpRight,
-  CircleHelp,
-  CircleUserRound,
   Heart,
   ImageOff,
-  MapPin,
   ReceiptText,
-  Star,
   Truck,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -43,39 +39,6 @@ type UserOverviewSectionsProps = {
   stats: UserDashboardStats | null
 }
 
-const accountLinks = [
-  {
-    href: '/dashboard/orders',
-    icon: ReceiptText,
-    label: 'Orders',
-  },
-  {
-    href: '/dashboard/wishlist',
-    icon: Heart,
-    label: 'Wishlist',
-  },
-  {
-    href: '/dashboard/addresses',
-    icon: MapPin,
-    label: 'Addresses',
-  },
-  {
-    href: '/dashboard/profile',
-    icon: CircleUserRound,
-    label: 'Profile',
-  },
-  {
-    href: '/dashboard/reviews',
-    icon: Star,
-    label: 'Reviews',
-  },
-  {
-    href: '/dashboard/support',
-    icon: CircleHelp,
-    label: 'Support',
-  },
-]
-
 function getCurrentOrder(orders: Order[]) {
   return (
     orders.find((order) =>
@@ -104,9 +67,8 @@ function UserOverviewSections({
     wishlistItems.length
 
   return (
-    <section className="mt-6 grid gap-6 2xl:grid-cols-[1.2fr_0.8fr]">
-      <div className="space-y-6">
-        <section className="border border-black/10 bg-white p-5">
+    <section className="mt-6 grid gap-6 2xl:grid-cols-2">
+      <section className="border border-black/10 bg-white p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold">Current order</h2>
@@ -270,41 +232,6 @@ function UserOverviewSections({
             </p>
           ) : null}
         </section>
-      </div>
-
-      <aside className="border border-black/10 bg-ink p-5 text-white 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
-        <h2 className="text-2xl font-bold">Account shortcuts</h2>
-        <p className="mt-1 text-sm text-white/65">
-          Standard account pages in one place.
-        </p>
-
-        <div className="mt-5 grid grid-cols-2 gap-2">
-          {accountLinks.map((link) => {
-            const Icon = link.icon
-
-            return (
-              <Link
-                className="flex min-h-12 items-center justify-between gap-2 border border-white/10 px-3 text-sm font-bold transition hover:border-peach hover:bg-white/10"
-                key={link.href}
-                to={link.href}
-              >
-                <span className="inline-flex min-w-0 items-center gap-2">
-                  <Icon className="h-4 w-4 text-peach" />
-                  <span className="truncate">{link.label}</span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-peach" />
-              </Link>
-            )
-          })}
-        </div>
-
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="text-sm leading-6 text-white/72">
-            Use this page for quick checks. Orders, wishlist, addresses, and
-            profile pages hold the full details.
-          </p>
-        </div>
-      </aside>
     </section>
   )
 }

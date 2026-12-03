@@ -340,7 +340,7 @@ function OrderDetailPage() {
 
                 return (
                   <article
-                    className="grid grid-cols-[64px_1fr_auto_auto] items-center gap-4 border border-black/10 p-3 text-sm"
+                    className="grid grid-cols-[64px_1fr] items-center gap-3 border border-black/10 p-3 text-sm sm:grid-cols-[64px_1fr_auto_auto] sm:gap-4"
                     key={item._id ?? index}
                   >
                     {productUrl ? (
@@ -382,22 +382,24 @@ function OrderDetailPage() {
                         Quantity: {item.quantity ?? 1}
                       </p>
                     </div>
-                    <p className="text-base font-bold text-ink">
-                      {formatPrice(item.subtotal ?? 0)}
-                    </p>
-                    <button
-                      className="inline-flex min-h-8 items-center gap-1 border border-black/10 bg-white px-2.5 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:opacity-50"
-                      disabled={isItemReordering}
-                      onClick={() => handleReorderSingle(item)}
-                      type="button"
-                    >
-                      {isItemReordering ? (
-                        <LoaderCircle className="h-3.5 w-3.5 animate-spin text-clay-deep" />
-                      ) : (
-                        <ShoppingBag className="h-3.5 w-3.5 text-clay-deep" />
-                      )}
-                      <span>Buy again</span>
-                    </button>
+                    <div className="col-span-2 flex items-center justify-between gap-3 border-t border-black/10 pt-3 sm:contents">
+                      <p className="text-base font-bold text-ink">
+                        {formatPrice(item.subtotal ?? 0)}
+                      </p>
+                      <button
+                        className="inline-flex min-h-8 items-center gap-1 border border-black/10 bg-white px-2.5 text-xs font-bold transition hover:border-ink hover:bg-surface-muted disabled:opacity-50"
+                        disabled={isItemReordering}
+                        onClick={() => handleReorderSingle(item)}
+                        type="button"
+                      >
+                        {isItemReordering ? (
+                          <LoaderCircle className="h-3.5 w-3.5 animate-spin text-clay-deep" />
+                        ) : (
+                          <ShoppingBag className="h-3.5 w-3.5 text-clay-deep" />
+                        )}
+                        <span>Buy again</span>
+                      </button>
+                    </div>
                   </article>
                 )
               })}

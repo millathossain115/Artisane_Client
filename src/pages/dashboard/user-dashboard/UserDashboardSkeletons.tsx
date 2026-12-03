@@ -87,7 +87,7 @@ export function OrderDetailSkeleton() {
         <div className="mt-5 grid gap-3 sm:grid-cols-5">
           {Array.from({ length: 5 }).map((_, index) => (
             <div className="flex items-center gap-2" key={index}>
-              <SkeletonBlock className="h-8 w-8 rounded-full" />
+              <SkeletonBlock className="h-8 w-8" />
               <SkeletonBlock className="h-2 flex-1" />
             </div>
           ))}

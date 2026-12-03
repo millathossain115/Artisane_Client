@@ -87,9 +87,9 @@ function ProductReviewsSection({
                   <div className="flex gap-0.5">
                     {renderStars(starLevel, 'text-xs', 'text-rating')}
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-rating-soft">
+                  <div className="h-2 w-full overflow-hidden bg-rating-soft">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-clay-deep to-rating transition-all duration-500"
+                      className="h-full bg-clay-deep transition-all duration-500"
                       style={{
                         width: `${count > 0 ? Math.max(5, percent) : 0}%`,
                       }}

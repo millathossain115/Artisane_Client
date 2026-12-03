@@ -91,7 +91,7 @@ function ProductDetailsSkeleton() {
                   key={index}
                 >
                   <ProductDetailsSkeletonBlock className="h-3 w-full" />
-                  <ProductDetailsSkeletonBlock className="h-2 w-full rounded-full" />
+                  <ProductDetailsSkeletonBlock className="h-2 w-full" />
                   <ProductDetailsSkeletonBlock className="h-3 w-full" />
                 </div>
               ))}

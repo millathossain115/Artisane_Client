@@ -1,44 +1,19 @@
 import {
-  ArrowRight,
   CircleHelp,
   Clock,
   CreditCard,
   Mail,
-  PackageSearch,
   Phone,
   RefreshCw,
   ShieldQuestion,
   Truck,
-  UserRound,
   XCircle,
 } from 'lucide-react'
-import { Link, Navigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 
 import DashboardLayout from '../../components/layout/DashboardLayout'
 import { getStoredUser, isAdminRole } from '../../features/auth/authApi'
 import { userNavItems } from './user-dashboard/userNavItems'
-
-const quickHelpItems = [
-  {
-    description:
-      'Track status, cancel eligible orders, and view order details.',
-    icon: PackageSearch,
-    label: 'Order help',
-    to: '/dashboard/orders',
-  },
-  {
-    description: 'Read delivery, return, replacement, and refund basics.',
-    icon: Truck,
-    label: 'Shipping & returns',
-    to: '/shipping-returns',
-  },
-  {
-    description: 'Update profile, phone, and saved account details.',
-    icon: UserRound,
-    label: 'Account help',
-    to: '/dashboard/profile',
-  },
-]
 
 const faqItems = [
   {
@@ -82,33 +57,6 @@ function SupportPage() {
       workspaceLabel="Collector account"
     >
       <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="grid gap-6">
-          <section className="grid gap-4 sm:grid-cols-3">
-            {quickHelpItems.map((item) => {
-              const ItemIcon = item.icon
-
-              return (
-                <Link
-                  className="group border border-black/10 bg-white p-5 transition hover:border-ink"
-                  key={item.label}
-                  to={item.to}
-                >
-                  <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep transition group-hover:bg-ink group-hover:text-white">
-                    <ItemIcon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-4 text-lg font-bold">{item.label}</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {item.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-clay-deep">
-                    Open
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              )
-            })}
-          </section>
-
           <section className="border border-black/10 bg-white p-5">
             <div className="flex items-center gap-3 border-b border-black/10 pb-4">
               <span className="grid h-10 w-10 place-items-center bg-surface-muted text-clay-deep">
@@ -147,7 +95,6 @@ function SupportPage() {
               })}
             </div>
           </section>
-        </div>
 
         <aside className="border border-black/10 bg-white p-5 2xl:sticky 2xl:top-[132px] 2xl:max-h-[calc(100dvh-132px)] 2xl:self-start 2xl:overflow-y-auto">
           <span className="grid h-11 w-11 place-items-center bg-surface-muted text-clay-deep">

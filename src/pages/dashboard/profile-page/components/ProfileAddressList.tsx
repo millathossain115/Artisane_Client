@@ -48,7 +48,7 @@ function ProfileAddressList({
                 {addr.label}
               </span>
               {addr.isDefault ? (
-                <span className="inline-flex items-center gap-1 rounded bg-clay-deep px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="inline-flex items-center gap-1 bg-clay-deep px-2 py-0.5 text-xs font-semibold text-white">
                   <Check className="h-3 w-3" /> Default
                 </span>
               ) : null}
