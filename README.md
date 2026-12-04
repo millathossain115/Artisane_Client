@@ -36,13 +36,16 @@ Admin tables become stacked record cards on mobile and tablet.
 
 ## Main Features
 
-- Public storefront home, category browsing, product catalog, product detail pages, search, cart, promo content, and info pages.
+- Public storefront home (hero, categories, featured products with quick filters, flash deal banner/modal, brand strip, promo banners, newsletter), category browsing, product catalog, product detail pages (gallery, purchase panel, wishlist, reviews, recommendations), search, slide-out cart, and info pages.
+- Authentication flow with login, registration, password recovery (`forgot-password` / `reset-password`), and customer security settings for password updates.
 - Customer checkout with saved addresses, district and zone selection, payment method choice, order confirmation, and payment result pages.
-- Customer dashboard for overview, orders, order detail, wishlist, reviews, profile, addresses, and support.
+- Customer dashboard for overview, orders, order detail, wishlist, reviews, profile, addresses, security settings, and support.
 - Admin dashboard for order, product, category, review, promo banner, home hero, payment log, activity log, analytics, messages, and settings areas.
+- Admin list views with a table/card view toggle, mobile filter sheets, and 2-column KPI summary grids on smaller screens.
 - Super-admin user management page for user records, role/status edits, deletion, and account stats.
 - Role-aware routing for guest, customer, admin, and super admin.
-- Responsive UI with mobile product cards and admin record-card views for table-heavy pages.
+- Unified mobile navigation with a sitewide bottom navbar and account side drawer across storefront and dashboard.
+- Performance optimizations including route-level code splitting, manual vendor chunking, route prefetching, and WebP image assets.
 - Steadfast shipment UI visible to admins, with real shipment creation restricted to super admins.
 - PDF invoice download from admin order rows.
 
@@ -179,7 +182,7 @@ Customer:
 - Orders and order detail
 - Wishlist
 - Reviews
-- Profile
+- Profile and security settings
 - Addresses
 - Support
 
@@ -217,6 +220,13 @@ Public:
 /shipping-returns
 /terms
 /privacy
+/login
+/register
+/forgot-password
+/reset-password
+/payment/success
+/payment/fail
+/payment/cancel
 ```
 
 Customer:
@@ -230,6 +240,7 @@ Customer:
 /dashboard/reviews
 /dashboard/profile
 /dashboard/addresses
+/dashboard/settings/security
 /dashboard/support
 ```
 
@@ -249,6 +260,8 @@ Admin:
 /dashboard/admin/payment-logs/:ref
 /dashboard/admin/activity-logs
 /dashboard/admin/analytics
+/dashboard/admin/messages
+/dashboard/admin/settings
 ```
 
 Super admin:
@@ -307,8 +320,8 @@ artisane_user
 - Product card metadata is reduced on mobile for scan speed.
 - Catalog filters collapse into a mobile filter and sort panel.
 - Checkout avoids horizontal overflow with `min-w-0`, wrapping, and stacked address cards.
-- Admin table-heavy pages use mobile/tablet record cards below `lg`; desktop keeps full data tables.
-- Dashboard sidebars collapse into drawer menus on small screens.
+- Admin table-heavy pages support a table/card view toggle, mobile filter sheets, 2-column KPI cards, and stacked record cards on mobile/tablet.
+- Sitewide mobile bottom navigation bar and unified account side drawer work consistently across storefront and dashboard (including admin views).
 
 ## Quality Checks
 
