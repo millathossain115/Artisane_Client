@@ -52,6 +52,43 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --scrollbar-thumb: var(--color-muted-light);
+  --scrollbar-track: var(--color-paper);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+:where(*) {
+  scrollbar-width: thin;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: var(--color-ink);
+    --scrollbar-track: var(--color-paper);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root,
+  :where(*) {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 999px;
+  }
 }
 
 * {

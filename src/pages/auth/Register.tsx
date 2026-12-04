@@ -1,4 +1,12 @@
-import { Eye, LockKeyhole, Mail, ShieldCheck, UserRound } from 'lucide-react'
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  Phone,
+  ShieldCheck,
+  UserRound,
+} from 'lucide-react'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -98,30 +106,34 @@ function Register() {
       <Navbar />
 
       <main>
-        <section className="w-full pb-10 lg:pb-14">
-          <div className="grid overflow-hidden border border-black/10 bg-white shadow-[0_18px_45px_rgba(24,21,18,0.08)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+        <section className="w-full pb-6 lg:pb-14">
+          <div className="grid overflow-hidden border-b border-black/10 bg-white lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:border lg:shadow-[0_18px_45px_rgba(24,21,18,0.08)]">
             <section className="flex items-center bg-white">
-              <div className="mx-auto w-full max-w-lg p-5 sm:p-8 lg:p-10">
+              <div className="mx-auto w-full max-w-lg px-4 py-6 sm:p-8 lg:p-10">
               <div>
-                <p className="text-sm font-bold text-clay-deep">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-clay-deep sm:text-sm sm:normal-case sm:tracking-normal">
                   Join the marketplace
                 </p>
-                <h1 className="mt-1 text-3xl font-bold">Register</h1>
-                <p className="mt-2 text-sm leading-6 text-muted">
+                <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Register</h1>
+                <p className="mt-1 text-sm leading-6 text-muted sm:mt-2">
                   Create an account to save favorite pieces, checkout faster,
                   and follow maker drops.
                 </p>
               </div>
 
-              <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
-                <label className="block">
+              <form className="mt-4 space-y-3.5 sm:mt-5 sm:space-y-4" onSubmit={handleSubmit}>
+                <label className="block" htmlFor="register-name">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
                     Full name
                   </span>
-                  <span className="mt-2 flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
-                    <UserRound className="h-4 w-4 text-clay-deep" />
+                  <span className="mt-1.5 flex min-h-11 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink sm:mt-2 sm:min-h-12">
+                    <UserRound className="h-4 w-4 shrink-0 text-clay-deep" />
                     <input
-                      className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
+                      autoComplete="name"
+                      className="w-full min-w-0 bg-transparent text-base font-medium outline-none placeholder:text-muted-light sm:text-sm"
+                      enterKeyHint="next"
+                      id="register-name"
+                      name="name"
                       onChange={(event) => setName(event.target.value)}
                       placeholder="Your name"
                       required
@@ -131,31 +143,41 @@ function Register() {
                   </span>
                 </label>
 
-                <label className="block">
+                <label className="block" htmlFor="register-email">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
                     Email address
                   </span>
-                  <span className="mt-2 flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
-                    <Mail className="h-4 w-4 text-clay-deep" />
+                  <span className="mt-1.5 flex min-h-11 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink sm:mt-2 sm:min-h-12">
+                    <Mail className="h-4 w-4 shrink-0 text-clay-deep" />
                     <input
-                      className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
+                      autoComplete="username"
+                      className="w-full min-w-0 bg-transparent text-base font-medium outline-none placeholder:text-muted-light sm:text-sm"
+                      enterKeyHint="next"
+                      id="register-email"
+                      name="email"
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="you@example.com"
                       required
+                      spellCheck={false}
                       type="email"
                       value={email}
                     />
                   </span>
                 </label>
 
-                <label className="block">
+                <label className="block" htmlFor="register-phone">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
                     Phone number
                   </span>
-                  <span className="mt-2 flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
-                    <UserRound className="h-4 w-4 text-clay-deep" />
+                  <span className="mt-1.5 flex min-h-11 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink sm:mt-2 sm:min-h-12">
+                    <Phone className="h-4 w-4 shrink-0 text-clay-deep" />
                     <input
-                      className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
+                      autoComplete="tel"
+                      className="w-full min-w-0 bg-transparent text-base font-medium outline-none placeholder:text-muted-light sm:text-sm"
+                      enterKeyHint="next"
+                      id="register-phone"
+                      inputMode="tel"
+                      name="phone"
                       onChange={(event) => setPhone(event.target.value)}
                       placeholder="01700000000"
                       required
@@ -165,15 +187,19 @@ function Register() {
                   </span>
                 </label>
 
-                <label className="block">
+                <label className="block" htmlFor="register-password">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
                     Password
                   </span>
-                  <span className="mt-2 flex min-h-12 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink">
-                    <LockKeyhole className="h-4 w-4 text-clay-deep" />
+                  <span className="mt-1.5 flex min-h-11 items-center gap-3 border border-black/10 bg-white px-3 transition focus-within:border-ink sm:mt-2 sm:min-h-12">
+                    <LockKeyhole className="h-4 w-4 shrink-0 text-clay-deep" />
                     <input
-                      className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-muted-light"
+                      autoComplete="new-password"
+                      className="w-full min-w-0 bg-transparent text-base font-medium outline-none placeholder:text-muted-light sm:text-sm"
+                      enterKeyHint="done"
+                      id="register-password"
                       minLength={8}
+                      name="password"
                       onChange={(event) => setPassword(event.target.value)}
                       placeholder="Create password"
                       required
@@ -181,20 +207,27 @@ function Register() {
                       value={password}
                     />
                     <button
-                      aria-label="Show password"
-                      className="text-muted transition hover:text-ink"
+                      aria-label={
+                        showPassword ? 'Hide password' : 'Show password'
+                      }
+                      aria-pressed={showPassword}
+                      className="-mr-1.5 flex h-9 w-9 shrink-0 items-center justify-center text-muted transition hover:text-ink"
                       onClick={() => setShowPassword((current) => !current)}
                       type="button"
                     >
-                      <Eye className="h-4 w-4" />
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
                     </button>
                   </span>
                   <PasswordStrengthMeter password={password} />
                 </label>
 
-                <label className="inline-flex items-start gap-2.5 text-xs font-medium leading-6 text-muted">
+                <label className="inline-flex min-h-10 items-start gap-2.5 text-xs font-medium leading-6 text-muted">
                   <input
-                    className="mt-1 h-4 w-4 accent-ink"
+                    className="mt-1 h-4 w-4 shrink-0 accent-ink"
                     type="checkbox"
                   />
                   I agree to receive order updates and accept the Artisane
@@ -247,18 +280,18 @@ function Register() {
               </div>
             </section>
 
-            <aside className="relative min-h-[20rem] overflow-hidden bg-ink text-white lg:min-h-[42rem]">
+            <aside className="relative hidden overflow-hidden bg-ink text-white lg:block lg:min-h-[42rem]">
               <img
                 alt="Handmade color palette"
                 className="absolute inset-0 h-full w-full object-cover opacity-72 transition duration-700 hover:scale-[1.02]"
                 src={paletteImage}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/36 to-ink/8" />
-              <div className="relative flex h-full min-h-[20rem] flex-col justify-end p-6 sm:p-8 lg:min-h-[42rem] lg:p-10">
+              <div className="relative flex h-full flex-col justify-end lg:min-h-[42rem] lg:p-10">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-peach">
                   Maker-first shopping
                 </p>
-                <h2 className="mt-3 max-w-md font-display text-4xl font-bold leading-tight sm:text-5xl">
+                <h2 className="mt-3 max-w-md font-display text-5xl font-bold leading-tight">
                   Create your Artisane account.
                 </h2>
                 <p className="mt-4 max-w-md text-sm leading-6 text-white/78">
